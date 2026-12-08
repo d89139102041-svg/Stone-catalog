@@ -6,7 +6,7 @@
   "items": [
     {
       "sku": "A-401",
-      "name": null,
+      "name": "Cloudy Mount",
       "series": "A",
       "image": "A-401-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-401-sl%20wall.jpg",
@@ -16,7 +16,7 @@
     },
     {
       "sku": "A-403",
-      "name": null,
+      "name": "Asphalt Material",
       "series": "A",
       "image": "A-403-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-403-sl%20wall.jpg",
@@ -26,7 +26,7 @@
     },
     {
       "sku": "A-405",
-      "name": null,
+      "name": "Peach Fruit",
       "series": "A",
       "image": "A-405-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-405-sl%20wall.jpg",
@@ -36,7 +36,7 @@
     },
     {
       "sku": "A-406",
-      "name": null,
+      "name": "Space Galaxy",
       "series": "A",
       "image": "A-406-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-406-sl%20wall.jpg",
@@ -46,7 +46,7 @@
     },
     {
       "sku": "A-409",
-      "name": null,
+      "name": "South Coast",
       "series": "A",
       "image": "A-409-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-409-sl%20wall.jpg",
@@ -56,7 +56,7 @@
     },
     {
       "sku": "A-410",
-      "name": null,
+      "name": "Cotton Wool",
       "series": "A",
       "image": "A-410-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-410-sl%20wall.jpg",
@@ -66,7 +66,7 @@
     },
     {
       "sku": "A-411",
-      "name": null,
+      "name": "Precious Stone",
       "series": "A",
       "image": "A-411.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-411.jpg",
@@ -76,7 +76,7 @@
     },
     {
       "sku": "A-412",
-      "name": null,
+      "name": "Citron Blossom",
       "series": "A",
       "image": "A-412-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-412-sl%20wall.jpg",
@@ -86,7 +86,7 @@
     },
     {
       "sku": "A-414",
-      "name": null,
+      "name": "Historical Spot",
       "series": "A",
       "image": "A-414-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-414-sl%20wall.jpg",
@@ -96,7 +96,7 @@
     },
     {
       "sku": "A-415",
-      "name": null,
+      "name": "Endless Desert",
       "series": "A",
       "image": "A-415-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-415-sl%20wall.jpg",
@@ -106,7 +106,7 @@
     },
     {
       "sku": "A-416",
-      "name": null,
+      "name": "Visible Horizon",
       "series": "A",
       "image": "A-416-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-416-sl%20wall.jpg",
@@ -116,7 +116,7 @@
     },
     {
       "sku": "A-417",
-      "name": null,
+      "name": "Global Cruise",
       "series": "A",
       "image": "A-417-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-417-sl%20wall.jpg",
@@ -126,7 +126,7 @@
     },
     {
       "sku": "A-418",
-      "name": null,
+      "name": "Oak Wood",
       "series": "A",
       "image": "A-418-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-418-sl%20wall.jpg",
@@ -136,7 +136,7 @@
     },
     {
       "sku": "A-419",
-      "name": null,
+      "name": "Cromium Atom",
       "series": "A",
       "image": "A-419-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-419-sl%20wall.jpg",
@@ -146,7 +146,7 @@
     },
     {
       "sku": "A-421",
-      "name": null,
+      "name": "Coal Mine",
       "series": "A",
       "image": "A-421-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-421-sl%20wall.jpg",
@@ -156,7 +156,7 @@
     },
     {
       "sku": "A-422",
-      "name": null,
+      "name": "Snow Pile",
       "series": "A",
       "image": "A-422-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-422-sl%20wall.jpg",
@@ -166,7 +166,7 @@
     },
     {
       "sku": "A-423",
-      "name": null,
+      "name": "Industrial Draft",
       "series": "A",
       "image": "A-423-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-423-sl%20wall.jpg",
@@ -176,7 +176,7 @@
     },
     {
       "sku": "A-424",
-      "name": null,
+      "name": "Loft Design",
       "series": "A",
       "image": "A-424-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-424-sl%20wall.jpg",
@@ -186,7 +186,7 @@
     },
     {
       "sku": "A-425",
-      "name": null,
+      "name": "Urban Project",
       "series": "A",
       "image": "A-425-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/A-425-sl%20wall.jpg",
@@ -276,7 +276,7 @@
     },
     {
       "sku": "D-301",
-      "name": null,
+      "name": "Poppy Seed",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-301.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-301.webp",
@@ -286,7 +286,7 @@
     },
     {
       "sku": "D-302",
-      "name": null,
+      "name": "Morning Coffee",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-302.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-302.webp",
@@ -296,7 +296,7 @@
     },
     {
       "sku": "D-303",
-      "name": null,
+      "name": "Raisined Chocolate",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-303.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-303.webp",
@@ -306,7 +306,7 @@
     },
     {
       "sku": "D-304",
-      "name": null,
+      "name": "Ice-Cream",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-304.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-304.webp",
@@ -316,7 +316,7 @@
     },
     {
       "sku": "D-305",
-      "name": null,
+      "name": "Melted Butter",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-305.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-305.webp",
@@ -326,7 +326,7 @@
     },
     {
       "sku": "D-307",
-      "name": null,
+      "name": "Aspen Pie",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-307.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-307.webp",
@@ -336,7 +336,7 @@
     },
     {
       "sku": "D-308",
-      "name": null,
+      "name": "Cubic Mint",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-308.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-308.webp",
@@ -346,7 +346,7 @@
     },
     {
       "sku": "D-309",
-      "name": null,
+      "name": "Mushroom Soup",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-309.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-309.webp",
@@ -356,7 +356,7 @@
     },
     {
       "sku": "D-310",
-      "name": null,
+      "name": "Herbal Ash",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-310.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-310.webp",
@@ -366,7 +366,7 @@
     },
     {
       "sku": "D-312",
-      "name": null,
+      "name": "Pietra Absorb",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-312.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-312.webp",
@@ -376,7 +376,7 @@
     },
     {
       "sku": "D-313",
-      "name": null,
+      "name": "Milky Way",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-313.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-313.webp",
@@ -386,7 +386,7 @@
     },
     {
       "sku": "D-314",
-      "name": null,
+      "name": "Arctic Ice",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-314.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-314.webp",
@@ -396,7 +396,7 @@
     },
     {
       "sku": "D-315",
-      "name": null,
+      "name": "Spacemen Food",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-315.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-315.webp",
@@ -406,7 +406,7 @@
     },
     {
       "sku": "D-318",
-      "name": null,
+      "name": "Velvet Bean",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-318.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-318.webp",
@@ -416,7 +416,7 @@
     },
     {
       "sku": "D-320",
-      "name": null,
+      "name": "Soil",
       "series": "D",
       "image": "SABLON_WALL_SOLID_SURFACE_D-320.webp",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-320.webp",
@@ -426,7 +426,7 @@
     },
     {
       "sku": "E-603",
-      "name": null,
+      "name": "Snowy Moscow",
       "series": "E",
       "image": "E-603-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/E-603-sl%20wall.jpg",
@@ -436,7 +436,7 @@
     },
     {
       "sku": "E-605",
-      "name": null,
+      "name": "Indian Mantra",
       "series": "E",
       "image": "E-605-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/E-605-sl%20wall.jpg",
@@ -446,7 +446,7 @@
     },
     {
       "sku": "E-609",
-      "name": null,
+      "name": "Business Tokio",
       "series": "E",
       "image": "E-609-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/E-609-sl%20wall.jpg",
@@ -456,7 +456,7 @@
     },
     {
       "sku": "E-613",
-      "name": null,
+      "name": "English Tea",
       "series": "E",
       "image": "E-613-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/E-613-sl%20wall.jpg",
@@ -476,7 +476,7 @@
     },
     {
       "sku": "J-504",
-      "name": null,
+      "name": "Cut Diamond",
       "series": "J",
       "image": "J-504-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/J-504-sl%20wall.jpg",
@@ -486,7 +486,7 @@
     },
     {
       "sku": "J-505",
-      "name": null,
+      "name": "Pearl Necklace",
       "series": "J",
       "image": "J-505-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/J-505-sl%20wall.jpg",
@@ -496,7 +496,7 @@
     },
     {
       "sku": "J-509",
-      "name": null,
+      "name": "American Obsidian",
       "series": "J",
       "image": "J-509-SL wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/J-509-SL%20wall.jpg",
@@ -506,7 +506,7 @@
     },
     {
       "sku": "J-510",
-      "name": null,
+      "name": "Terazzo Bianco",
       "series": "J",
       "image": "J-510-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/J-510-sl%20wall.jpg",
@@ -756,7 +756,7 @@
     },
     {
       "sku": "P-101",
-      "name": null,
+      "name": "Pure Vanilla",
       "series": "P",
       "image": "P-101-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/P-101-sl%20wall.jpg",
@@ -766,7 +766,7 @@
     },
     {
       "sku": "P-102",
-      "name": null,
+      "name": "Pure Beige",
       "series": "P",
       "image": "P-102-SL wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/P-102-SL%20wall.jpg",
@@ -786,7 +786,7 @@
     },
     {
       "sku": "P-104",
-      "name": null,
+      "name": "Pure White",
       "series": "P",
       "image": "P-104-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/P-104-sl%20wall.jpg",
@@ -796,7 +796,7 @@
     },
     {
       "sku": "P-105",
-      "name": null,
+      "name": "Pure Black",
       "series": "P",
       "image": "P-105-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/P-105-sl%20wall.jpg",
@@ -816,7 +816,7 @@
     },
     {
       "sku": "P-108",
-      "name": null,
+      "name": "Pure Grey",
       "series": "P",
       "image": "P-108-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/P-108-sl%20wall.jpg",
@@ -836,7 +836,7 @@
     },
     {
       "sku": "P-110",
-      "name": null,
+      "name": "Iron",
       "series": "P",
       "image": "P-110-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/P-110-sl%20wall.jpg",
@@ -906,7 +906,7 @@
     },
     {
       "sku": "S-201",
-      "name": null,
+      "name": "Dirty Sand",
       "series": "S",
       "image": "S-201-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-201-sl%20wall.jpg",
@@ -916,7 +916,7 @@
     },
     {
       "sku": "S-202",
-      "name": null,
+      "name": "Peaceful Night",
       "series": "S",
       "image": "S-202-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-202-sl%20wall.jpg",
@@ -926,7 +926,7 @@
     },
     {
       "sku": "S-203",
-      "name": null,
+      "name": "Sparkling Sand",
       "series": "S",
       "image": "S-203-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-203-sl%20wall.jpg",
@@ -936,7 +936,7 @@
     },
     {
       "sku": "S-204",
-      "name": null,
+      "name": "Creamy Sand",
       "series": "S",
       "image": "S-204-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-204-sl%20wall.jpg",
@@ -946,7 +946,7 @@
     },
     {
       "sku": "S-205",
-      "name": null,
+      "name": "Fair Sky",
       "series": "S",
       "image": "S-205-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-205-sl%20wall.jpg",
@@ -956,7 +956,7 @@
     },
     {
       "sku": "S-206",
-      "name": null,
+      "name": "Wet Sand",
       "series": "S",
       "image": "S-206-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-206-sl%20wall.jpg",
@@ -966,7 +966,7 @@
     },
     {
       "sku": "S-207",
-      "name": null,
+      "name": "Clear Sky",
       "series": "S",
       "image": "S-207 wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-207%20wall.jpg",
@@ -976,7 +976,7 @@
     },
     {
       "sku": "S-208",
-      "name": null,
+      "name": "Natural Sand",
       "series": "S",
       "image": "S-208-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-208-sl%20wall.jpg",
@@ -986,7 +986,7 @@
     },
     {
       "sku": "S-209",
-      "name": null,
+      "name": "Light Sand",
       "series": "S",
       "image": "S-209-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-209-sl%20wall.jpg",
@@ -996,7 +996,7 @@
     },
     {
       "sku": "S-210",
-      "name": null,
+      "name": "Hot Sand",
       "series": "S",
       "image": "S-210-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-210-sl%20wall.jpg",
@@ -1006,7 +1006,7 @@
     },
     {
       "sku": "S-211",
-      "name": null,
+      "name": "Romantic Night",
       "series": "S",
       "image": "S-211-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-211-sl%20wall.jpg",
@@ -1016,7 +1016,7 @@
     },
     {
       "sku": "S-212",
-      "name": null,
+      "name": "Thunder Sky",
       "series": "S",
       "image": "S-212-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-212-sl%20wall.jpg",
@@ -1026,7 +1026,7 @@
     },
     {
       "sku": "S-214",
-      "name": null,
+      "name": "Sanded Brown",
       "series": "S",
       "image": "S-214-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-214-sl%20wall.jpg",
@@ -1036,7 +1036,7 @@
     },
     {
       "sku": "S-215",
-      "name": null,
+      "name": "Sanded Alps",
       "series": "S",
       "image": "S-215-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-215-sl%20wall.jpg",
@@ -1046,7 +1046,7 @@
     },
     {
       "sku": "S-217",
-      "name": null,
+      "name": "Midnight Sky",
       "series": "S",
       "image": "S-217-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-217-sl%20wall.jpg",
@@ -1056,7 +1056,7 @@
     },
     {
       "sku": "S-218",
-      "name": null,
+      "name": "Crispy Beige",
       "series": "S",
       "image": "S-218-sl wall.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/S-218-sl%20wall.jpg",
