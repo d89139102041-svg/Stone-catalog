@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "brand": "CAESARSTONE",
+  "material_type": "quartz",
+  "source": "filename",
+  "items": [
+    {
+      "sku": "1141",
+      "name": "Чистый Белый",
+      "series": null,
+      "image": "1141-Чистый-Белый.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/1141-Чистый-Белый.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "3100",
+      "name": "Ультра Черный",
+      "series": null,
+      "image": "3100-Ультра-Черный.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/3100-Ультра-Черный.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "4011",
+      "name": "Бетонный Ливень",
+      "series": null,
+      "image": "4011-Бетонный-Ливень.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/4011-Бетонный-Ливень.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "4023",
+      "name": "Бетонный континент",
+      "series": null,
+      "image": "4023-Бетонный-континент.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/4023-Бетонный-континент.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "4033",
+      "name": "Прочный Бетон",
+      "series": null,
+      "image": "4033-Прочный-Бетон-(1).jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/4033-Прочный-Бетон-(1).jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "4044",
+      "name": "Воздушный Бетон",
+      "series": null,
+      "image": "4044-Воздушный-Бетон-(1).jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/4044-Воздушный-Бетон-(1).jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "4130",
+      "name": "Ракушечник",
+      "series": null,
+      "image": "4130-Ракушечник.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/4130-Ракушечник.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "4230",
+      "name": "Шитаке",
+      "series": null,
+      "image": "4230-Шитаке.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/4230-Шитаке.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5003",
+      "name": "Серый Камень",
+      "series": null,
+      "image": "5003-Серый-Камень.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/5003-Серый-Камень.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5043",
+      "name": null,
+      "series": null,
+      "image": "5043.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/5043.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5100",
+      "name": "Черная Ваниль",
+      "series": null,
+      "image": "5100-Черная-Ваниль.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/5100-Черная-Ваниль.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5110",
+      "name": "Альпийский Туман",
+      "series": null,
+      "image": "5110-Альпийский-Туман.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/5110-Альпийский-Туман.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5133",
+      "name": "Серая Симфония",
+      "series": null,
+      "image": "5133-Серая-Симфония.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/5133-Серая-Симфония.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5141",
+      "name": "Морозная Каррина",
+      "series": null,
+      "image": "5141-Морозная-Каррина.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/5141-Морозная-Каррина.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5143",
+      "name": "Белая Аттика",
+      "series": null,
+      "image": "5143-Белая-Аттика.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/5143-Белая-Аттика.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5212",
+      "name": "Тот Рояль",
+      "series": null,
+      "image": "5212-Тот-Рояль.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/5212-Тот-Рояль.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5810",
+      "name": "Черный Храм",
+      "series": null,
+      "image": "5810-Черный-Храм.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/5810-Черный-Храм.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "6003",
+      "name": "Прибрежный Серый",
+      "series": null,
+      "image": "6003-Прибрежный-Серый.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/6003-Прибрежный-Серый.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "6046",
+      "name": "Туманная Пустошь",
+      "series": null,
+      "image": "6046-Туманная-Пустошь.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/6046-Туманная-Пустошь.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "6131",
+      "name": "Белый Дрифт",
+      "series": null,
+      "image": "6131-Белый-Дрифт.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/6131-Белый-Дрифт.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "6338",
+      "name": "Лесные Массивы",
+      "series": null,
+      "image": "6338-Лесные-Массивы.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/6338-Лесные-Массивы.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "6600",
+      "name": null,
+      "series": null,
+      "image": "6600.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Ceasarstone/6600.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    }
+  ]
+}
