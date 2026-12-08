@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "brand": "AVARUS",
+  "material_type": "quartz",
+  "source": "filename",
+  "items": [
+    {
+      "sku": "705",
+      "name": null,
+      "series": null,
+      "image": "AVARUS_wal_705.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AVARUS_wal_705.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "709",
+      "name": null,
+      "series": null,
+      "image": "AVARUS_wal_709.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AVARUS_wal_709.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "710",
+      "name": null,
+      "series": null,
+      "image": "AVARUS_wal_710.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AVARUS_wal_710.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "778",
+      "name": null,
+      "series": null,
+      "image": "AVARUS_wal_778.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AVARUS_wal_778.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR104",
+      "name": "Белая Тайга",
+      "series": null,
+      "image": "AR104 Белая Тайга.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR104 Белая Тайга.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR112",
+      "name": "Соль Каспия",
+      "series": null,
+      "image": "AR112 Соль-Каспия.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR112 Соль-Каспия.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR122",
+      "name": "Алмазы Якутии",
+      "series": null,
+      "image": "AR122 Алмазы-Якутии.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR122 Алмазы-Якутии.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR403",
+      "name": "Скалы Карелии",
+      "series": null,
+      "image": "AR403 Скалы Карелии.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR403 Скалы Карелии.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR444",
+      "name": "Ай Петри",
+      "series": null,
+      "image": "AR444 Ай-Петри.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR444 Ай-Петри.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR500",
+      "name": "Жемчуг приморья",
+      "series": null,
+      "image": "AR500 Жемчуг приморья.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR500 Жемчуг приморья.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR503",
+      "name": "Уральские Горы",
+      "series": null,
+      "image": "AR503 Уральские ГорыA.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR503 Уральские ГорыA.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR510",
+      "name": "Черное Море",
+      "series": null,
+      "image": "AR510 Черное Море.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR510 Черное Море.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR511",
+      "name": "Лед Байкала",
+      "series": null,
+      "image": "AR511 Лед Байкала.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR511 Лед Байкала.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR515",
+      "name": "Вулканы Камчатки",
+      "series": null,
+      "image": "AR515 Вулканы Камчатки.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR515 Вулканы Камчатки.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR520",
+      "name": "Астраханские пески",
+      "series": null,
+      "image": "AR520 Астраханские пески.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR520 Астраханские пески.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR522",
+      "name": "Золотое кольцо",
+      "series": null,
+      "image": "AR522 Золотое кольцо.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR522 Золотое кольцо.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR531",
+      "name": "Донская степь",
+      "series": null,
+      "image": "AR531 Донская степь.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR531 Донская степь.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR538",
+      "name": "Горы Кавказа",
+      "series": null,
+      "image": "AR538 Горы Кавказа.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR538 Горы Кавказа.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR541",
+      "name": "Снега Сибири",
+      "series": null,
+      "image": "AR541 Снега Сибири.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR541 Снега Сибири.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR543",
+      "name": "Пик Эльбруса",
+      "series": null,
+      "image": "AR543 Пик Эльбруса.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR543 Пик Эльбруса.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR555",
+      "name": "Балтийский берег",
+      "series": null,
+      "image": "AR555 Балтийский берег.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR555 Балтийский берег.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR558",
+      "name": "Просторы Поволжья",
+      "series": null,
+      "image": "AR558 Просторы Поволжья.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR558 Просторы Поволжья.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "AR677",
+      "name": "Московская Ночь",
+      "series": null,
+      "image": "AR677 Московская Ночь.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AR677 Московская Ночь.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "R575",
+      "name": "Красная Поляна",
+      "series": null,
+      "image": "R575-Красная-Поляна.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/R575-Красная-Поляна.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "R590",
+      "name": "Северное сияние",
+      "series": null,
+      "image": "R590-Северное-сияние.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/R590-Северное-сияние.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "R711",
+      "name": "Белое море",
+      "series": null,
+      "image": "R711-Белое-море.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/R711-Белое-море.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "R716",
+      "name": "Жемчужина Казани",
+      "series": null,
+      "image": "R716-Жемчужина-Казани.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/R716-Жемчужина-Казани.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "R723",
+      "name": "Солнечный Cочи",
+      "series": null,
+      "image": "R723-Солнечный-Cочи.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/R723-Солнечный-Cочи.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "R727",
+      "name": "Амурские волны",
+      "series": null,
+      "image": "R727-Амурские-волны.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/R727-Амурские-волны.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "R760",
+      "name": "Крымские грозы",
+      "series": null,
+      "image": "R760-Крымские-грозы.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/R760-Крымские-грозы.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "R777",
+      "name": "Москва Белокаменная",
+      "series": null,
+      "image": "R777-Москва-Белокаменная (3).jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/R777-Москва-Белокаменная (3).jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "R797",
+      "name": "Янтарный пляж",
+      "series": null,
+      "image": "R797-Янтарный-пляж (3).jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/R797-Янтарный-пляж (3).jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "RM560",
+      "name": "Золотые ворота",
+      "series": null,
+      "image": "RM560-Золотые-ворота.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/RM560-Золотые-ворота.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    }
+  ]
+}
