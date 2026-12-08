@@ -5,8 +5,8 @@
   "source": "filename",
   "items": [
     {
-      "sku": "705",
-      "name": null,
+      "sku": "R705",
+      "name": "Сулакский каньон",
       "series": null,
       "image": "AVARUS_wal_705.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AVARUS_wal_705.jpg",
@@ -15,8 +15,8 @@
       "status": null
     },
     {
-      "sku": "709",
-      "name": null,
+      "sku": "R709",
+      "name": "Зимний Домбай",
       "series": null,
       "image": "AVARUS_wal_709.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AVARUS_wal_709.jpg",
@@ -25,8 +25,8 @@
       "status": null
     },
     {
-      "sku": "710",
-      "name": null,
+      "sku": "R710",
+      "name": "Каньон Рускеала",
       "series": null,
       "image": "AVARUS_wal_710.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AVARUS_wal_710.jpg",
@@ -35,8 +35,8 @@
       "status": null
     },
     {
-      "sku": "778",
-      "name": null,
+      "sku": "R778",
+      "name": "Ладожское озеро",
       "series": null,
       "image": "AVARUS_wal_778.jpg",
       "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Аварус/AVARUS_wal_778.jpg",
