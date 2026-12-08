@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "brand": "AVANT",
+  "material_type": "quartz",
+  "source": "filename",
+  "items": [
+    {
+      "sku": "1111",
+      "name": "Аваллон",
+      "series": null,
+      "image": "1111 Аваллон.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/1111 Аваллон.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "1220",
+      "name": null,
+      "series": null,
+      "image": "1220_R.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/1220_R.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "2060",
+      "name": "Грей Тур",
+      "series": null,
+      "image": "2060 Грей Тур.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/2060 Грей Тур.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5700",
+      "name": "Калакатта Амели Тадж Махал",
+      "series": null,
+      "image": "5700-Калакатта-Амели---Тадж-Махал.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/5700-Калакатта-Амели---Тадж-Махал.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5750",
+      "name": "Калакатта Шери",
+      "series": null,
+      "image": "5750-Калакатта-Шери.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/5750-Калакатта-Шери.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5751",
+      "name": "Калакатта Бессон",
+      "series": null,
+      "image": "5751-Калакатта-Бессон.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/5751-Калакатта-Бессон.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5752",
+      "name": "Калакатта Креспен",
+      "series": null,
+      "image": "5752-Калакатта-Креспен.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/5752-Калакатта-Креспен.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5753",
+      "name": "Калакатта Аверон",
+      "series": null,
+      "image": "5753-Калакатта-Аверон.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/5753-Калакатта-Аверон.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5754",
+      "name": "Калакатта Вивье",
+      "series": null,
+      "image": "5754-Калакатта-Вивье.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/5754-Калакатта-Вивье.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5755UV",
+      "name": "Калакатта Виола",
+      "series": null,
+      "image": "AVANT Shablon wall 5755UV Калакатта Виола.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/AVANT Shablon wall 5755UV Калакатта Виола.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5800",
+      "name": "Травертин Супп",
+      "series": null,
+      "image": "5800-Травертин-Супп.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/5800-Травертин-Супп.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "5900",
+      "name": "Патагония Брив",
+      "series": null,
+      "image": "5900-Патагония-Брив.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/5900-Патагония-Брив.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7000",
+      "name": "Калакатта Эно",
+      "series": null,
+      "image": "7000-Калакатта-Эно.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7000-Калакатта-Эно.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7030",
+      "name": "Калакатта Шенонсо",
+      "series": null,
+      "image": "7030-Калакатта-Шенонсо.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7030-Калакатта-Шенонсо.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7040",
+      "name": "Калакатта Бомениль",
+      "series": null,
+      "image": "7040 Калакатта Бомениль.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7040 Калакатта Бомениль.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7060",
+      "name": "Калакатта Мон Сен Мишель",
+      "series": null,
+      "image": "7060 Калакатта Мон Сен-Мишель_2025.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7060 Калакатта Мон Сен-Мишель_2025.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7070",
+      "name": "Калакатта Версаль",
+      "series": null,
+      "image": "7070-Калакатта-Версаль.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7070-Калакатта-Версаль.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7080",
+      "name": "Калакатта Пьерфон",
+      "series": null,
+      "image": "7080 Калакатта Пьерфон.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7080 Калакатта Пьерфон.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7090",
+      "name": "Калакатта Рона Альпы",
+      "series": null,
+      "image": "7090 Калакатта Рона-Альпы.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7090 Калакатта Рона-Альпы.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7100",
+      "name": null,
+      "series": null,
+      "image": "7100_R.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7100_R.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7200",
+      "name": "Аквитания Бланка",
+      "series": null,
+      "image": "7200-Аквитания-Бланка.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7200-Аквитания-Бланка.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7400",
+      "name": "Калакатта Дофине",
+      "series": null,
+      "image": "7400 Калакатта Дофине.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7400 Калакатта Дофине.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7470",
+      "name": "Калакатта Берн",
+      "series": null,
+      "image": "7470 Калакатта Берн.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7470 Калакатта Берн.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7500",
+      "name": null,
+      "series": null,
+      "image": "7500_R.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7500_R.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7550",
+      "name": "Калакатта Канны Голд",
+      "series": null,
+      "image": "7550-Калакатта-Канны-Голд.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7550-Калакатта-Канны-Голд.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7560",
+      "name": "Калакатта Альби",
+      "series": null,
+      "image": "7560-Калакатта-Альби.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7560-Калакатта-Альби.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7570",
+      "name": "Калакатта Таланс",
+      "series": null,
+      "image": "7570-Калакатта-Таланс.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7570-Калакатта-Таланс.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7630",
+      "name": "Калакатта Венсен",
+      "series": null,
+      "image": "7630 Калакатта Венсен.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7630 Калакатта Венсен.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7670",
+      "name": "Калакатта Кассель",
+      "series": null,
+      "image": "7670 Калакатта Кассель.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7670 Калакатта Кассель.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7700",
+      "name": null,
+      "series": null,
+      "image": "7700_R.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7700_R.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7810",
+      "name": "Калакатта Модан",
+      "series": null,
+      "image": "7810-Калакатта-Модан.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7810-Калакатта-Модан.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7830",
+      "name": "Калакатта Шарите",
+      "series": null,
+      "image": "AVANT Shablon wall 7830 Калакатта Шарите.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/AVANT Shablon wall 7830 Калакатта Шарите.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7840",
+      "name": "Калакатта Лаура",
+      "series": null,
+      "image": "AVANT Shablon wall 7840 Калакатта Лаура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/AVANT Shablon wall 7840 Калакатта Лаура.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7888",
+      "name": "Калакатта Динан",
+      "series": null,
+      "image": "7888-Калакатта-Динан.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7888-Калакатта-Динан.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7970",
+      "name": "Калакатта Труа",
+      "series": null,
+      "image": "7970 Калакатта Труа.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7970 Калакатта Труа.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7980",
+      "name": "Ницца Бланк",
+      "series": null,
+      "image": "7980-Ницца-Бланк.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7980-Ницца-Бланк.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "7985",
+      "name": "Ницца Ноир",
+      "series": null,
+      "image": "7985-Ницца-Ноир.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/7985-Ницца-Ноир.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8011",
+      "name": "Нант",
+      "series": null,
+      "image": "8011 Нант.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8011 Нант.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8033",
+      "name": "Каркассон",
+      "series": null,
+      "image": "8033-Каркассон.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8033-Каркассон.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8044",
+      "name": "Эври",
+      "series": null,
+      "image": "8044-Эври.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8044-Эври.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8046",
+      "name": "Эсон",
+      "series": null,
+      "image": "8046-Эсон_new.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8046-Эсон_new.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8059",
+      "name": "Лаваль",
+      "series": null,
+      "image": "8059-Лаваль.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8059-Лаваль.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8100",
+      "name": "Мулен",
+      "series": null,
+      "image": "8100-Мулен.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8100-Мулен.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8580",
+      "name": "Тарн",
+      "series": null,
+      "image": "8580-Тарн.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8580-Тарн.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8585",
+      "name": "Эльзас",
+      "series": null,
+      "image": "AVANT Shablon wall 8585 Эльзас.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/AVANT Shablon wall 8585 Эльзас.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8800",
+      "name": "Кассис",
+      "series": null,
+      "image": "8800-Кассис.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8800-Кассис.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8810",
+      "name": null,
+      "series": null,
+      "image": "8810_1.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8810_1.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8811",
+      "name": "Резе",
+      "series": null,
+      "image": "8811-Резе.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8811-Резе.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8951",
+      "name": "Оникс Блю",
+      "series": null,
+      "image": "8951-Оникс-Блю (1).jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8951-Оникс-Блю (1).jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "8952",
+      "name": "Оникс Грей",
+      "series": null,
+      "image": "8952-Оникс-Грей.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/8952-Оникс-Грей.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9005",
+      "name": null,
+      "series": null,
+      "image": "9005_R.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/9005_R.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9006",
+      "name": "Лимузен",
+      "series": null,
+      "image": "9006-Лимузен.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/9006-Лимузен.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9010",
+      "name": "Корсика",
+      "series": null,
+      "image": "9010-Корсика.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/9010-Корсика.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9023",
+      "name": null,
+      "series": null,
+      "image": "9023_R.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/9023_R.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9050",
+      "name": "Грис Фонсе",
+      "series": null,
+      "image": "9050-Грис-Фонсе.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/9050-Грис-Фонсе.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9060",
+      "name": "Patagonia Martinica",
+      "series": null,
+      "image": "Avant 9060 Patagonia Martinica Shablon wall.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/Avant%209060%20Patagonia%20Martinica%20Shablon%20wall.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9133",
+      "name": "Авиньон Грис",
+      "series": null,
+      "image": "9133-Авиньон-Грис.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/9133-Авиньон-Грис.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9172",
+      "name": "Блаве",
+      "series": null,
+      "image": "9172-Блаве.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/9172-Блаве.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9173",
+      "name": "Вилен",
+      "series": null,
+      "image": "9173-Вилен.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/9173-Вилен.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9212",
+      "name": "Сен Тропе",
+      "series": null,
+      "image": "9212-Сен-Тропе.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/9212-Сен-Тропе.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "9603",
+      "name": "Сен Мало",
+      "series": null,
+      "image": "9603-Сен-Мало.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Avant/9603-Сен-Мало.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    }
+  ]
+}
