@@ -1178,48 +1178,62 @@ body.mobileUxActive.guide-running .mu-inline-guide{display:flex;align-items:cent
  function event(n,name){n.dispatchEvent(new (win().Event)(name,{bubbles:true}));}
  async function point(n){
   if(!n||!n.isConnected||!n.getClientRects().length)return false;
-  const d=doc(),w=win();
+  const d=doc(),w=win(),sticky=d.querySelector('.mu-sticky');
   d.querySelectorAll('.demo-active').forEach(x=>x.classList.remove('demo-active'));
-  // Scroll every enclosing scroll container, not only the iframe window.
-  n.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
-  await wait(180);
+  function bounds(){
+   const r=n.getBoundingClientRect();
+   const fixedTop=sticky&&!sticky.contains(n)&&w.getComputedStyle(sticky).position==='sticky'&&n.closest('.mu-body')?Math.max(0,sticky.getBoundingClientRect().bottom):0;
+   return {r,top:fixedTop};
+  }
   function hit(){
    if(!n.isConnected)return null;
-   const r=n.getBoundingClientRect();
-   const left=Math.max(0,r.left),right=Math.min(w.innerWidth,r.right),top=Math.max(0,r.top),bottom=Math.min(w.innerHeight,r.bottom);
-   if(right<=left||bottom<=top)return null;
+   const {r,top:fixedTop}=bounds();
+   const l=Math.max(0,r.left),rr=Math.min(w.innerWidth,r.right),t=Math.max(fixedTop,r.top),bb=Math.min(w.innerHeight,r.bottom);
+   if(rr-l<2||bb-t<2)return null;
    for(const fy of [.5,.3,.7,.15,.85])for(const fx of [.5,.3,.7,.15,.85]){
-    const x=left+(right-left)*fx,y=top+(bottom-top)*fy;
-    const el=d.elementFromPoint(x,y);
+    const x=l+(rr-l)*fx,y=t+(bb-t)*fy,el=d.elementFromPoint(x,y);
     if(el&&(el===n||n.contains(el)))return {x,y};
    }
    return null;
   }
+  if(!hit()){
+   n.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+   await wait(100);
+   for(let i=0;i<4;i++){
+    const {r,top}=bounds(),target=top+(w.innerHeight-top)/2;
+    if(hit()&&r.top>=top+2&&r.bottom<=w.innerHeight-2)break;
+    w.scrollBy({top:r.top+r.height/2-target,behavior:'instant'});
+    await wait(100);
+   }
+  }
   let p=hit();
-  if(!p){n.scrollIntoView({block:'center',inline:'center',behavior:'instant'});await wait(220);p=hit();}
   if(!p){cursor.style.opacity='0';return false;}
-  cursor.style.left=(p.x-2)+'px';cursor.style.top=(p.y-2)+'px';cursor.style.opacity='1';
-  await wait(520);
-  const q=hit();
-  if(!q){cursor.style.opacity='0';return false;}
-  if(Math.abs(q.x-p.x)>2||Math.abs(q.y-p.y)>2){cursor.style.left=(q.x-2)+'px';cursor.style.top=(q.y-2)+'px';await wait(520);}
-  n.classList.add('demo-active');
-  return true;
+  function move(p){cursor.style.left=(p.x-2)+'px';cursor.style.top=(p.y-2)+'px';cursor.style.opacity='1';}
+  move(p);await wait(520);
+  for(let i=0;i<3;i++){
+   const q=hit();
+   if(!q){cursor.style.opacity='0';return false;}
+   if(Math.abs(q.x-p.x)<=1&&Math.abs(q.y-p.y)<=1){n.classList.add('demo-active');return true;}
+   p=q;move(p);await wait(520);
+  }
+  cursor.style.opacity='0';return false;
  }
  async function ripple(){if(!cursor)return;cursor.classList.remove('demo-click');void cursor.offsetWidth;cursor.classList.add('demo-click');await wait(220);cursor.classList.remove('demo-click');}
- async function press(n,action){if(!await point(n))return;await ripple();if(action)action();else n.click();await wait(380);}
+ function cursorHits(n){const d=doc(),x=parseFloat(cursor.style.left)+2,y=parseFloat(cursor.style.top)+2,el=d.elementFromPoint(x,y);return !!el&&(el===n||n.contains(el));}
+ async function aim(n){if(!await point(n))return false;if(!cursorHits(n))return false;await ripple();if(!cursorHits(n)){cursor.style.opacity='0';return false;}return true;}
+ async function press(n,action){if(!await aim(n))return;cursor.style.opacity='0';if(action)action();else n.click();await wait(380);}
  async function pick(selector,label){const nodes=[...doc().querySelectorAll(selector)];const n=nodes.find(b=>(b.textContent+' '+(b.querySelector('img')?.alt||'')+' '+(b.querySelector('img')?.dataset.brand||'')).toUpperCase().includes(label.toUpperCase()));await press(n);}
  async function tab(name){await press(doc().querySelector('.mu-tabs [aria-controls="mu-'+name+'"]'));}
  async function check(id){const n=doc().getElementById(id);if(n&&!n.disabled)await press(n,()=>{if(!n.checked)n.click();});}
- async function type(id,value){const n=doc().getElementById(id);if(!n||n.disabled||n.readOnly||!await point(n))return;await ripple();
+ async function type(id,value){const n=doc().getElementById(id);if(!n||n.disabled||n.readOnly||!await aim(n))return;
   const original=n.value;try{n.setSelectionRange(0,n.value.length);}catch(e){}
   n.classList.add('demo-typing');await wait(280);
   let digits='';for(const ch of String(value)){digits+=ch;n.value=digits;await wait(175);}
-  n.classList.remove('demo-typing');if(!n.value)n.value=original;event(n,'input');event(n,'change');await wait(400);
+  n.classList.remove('demo-typing');if(!n.value)n.value=original;cursor.style.opacity='0';event(n,'input');event(n,'change');await wait(400);
  }
  async function series(){const d=doc(),n=d.getElementById('seriesFilter');if(!n||n.hidden)return;const o=[...n.options].find(x=>x.value==='D')||[...n.options].find(x=>x.value);if(!o)return;const trigger=n.nextElementSibling?.matches('.mu-select-trigger')?n.nextElementSibling:null;if(trigger){await press(trigger);const choices=[...d.querySelectorAll('#muPickerChoices button')];const choice=choices.find(x=>x.textContent.trim()===o.textContent.trim());if(choice){await press(choice);return;}}await press(trigger||n,()=>{n.value=o.value;event(n,'change');});}
  async function tick(token){runToken=token;try{while(index<steps.length&&token===generation){await wait(50);const [label,action]=steps[index];caption.textContent=label;count.textContent=(index+1)+' / '+steps.length;await action();index++;await wait(650);}if(token===generation){caption.textContent='Готово! Теперь создайте свой эскиз.';pause.disabled=true;}}catch(e){if(token===generation&&dialog.open)caption.textContent='Демонстрация остановлена. Нажмите «Повторить».';}}
- function restart(){clearTimeout(timer);const token=++generation;index=0;paused=false;pause.disabled=false;pause.textContent='Пауза';caption.textContent='Загрузка демонстрации…';count.textContent='';stage.replaceChildren();frame=document.createElement('iframe');frame.title='Демонстрация конструктора';frame.tabIndex=-1;const u=new URL(location.href);u.searchParams.set('demo','1');frame.onload=()=>{if(token!==generation||!dialog.open)return;try{const d=frame.contentDocument;const css=d.createElement('style');css.textContent='.demo-active{outline:2px solid #559c51!important;outline-offset:2px;box-shadow:0 0 0 3px #559c5133!important}.demo-typing{background:#e6f3e2!important}#demoCursor{position:fixed;z-index:2147483647;pointer-events:none;width:30px;height:34px;left:10px;top:10px;transition:left .48s ease,top .48s ease;filter:drop-shadow(0 1px 2px #0007);opacity:0}#demoCursor:after{content:"";position:absolute;left:-10px;top:-10px;width:26px;height:26px;border:3px solid #559c51;border-radius:50%;opacity:0}#demoCursor.demo-click:after{animation:demoRipple .25s ease-out}@keyframes demoRipple{from{opacity:1;transform:scale(.5)}to{opacity:0;transform:scale(1.7)}}';d.head.append(css);cursor=d.createElement('div');cursor.id='demoCursor';cursor.innerHTML='<svg viewBox="0 0 30 34" width="30" height="34"><path d="M2 2 L2 26 L9 20 L15 32 L21 29 L15 17 L26 17 Z" fill="white" stroke="#222" stroke-width="2" stroke-linejoin="round"/></svg>';d.body.append(cursor);if(!d.querySelector('.mobileUxActive'))throw Error('Mobile interface unavailable');tick(token);}catch(e){caption.textContent='Не удалось загрузить демонстрацию. Нажмите «Повторить».';}};frame.src=u.href;stage.append(frame);}
+ function restart(){clearTimeout(timer);const token=++generation;index=0;paused=false;pause.disabled=false;pause.textContent='Пауза';caption.textContent='Загрузка демонстрации…';count.textContent='';stage.replaceChildren();frame=document.createElement('iframe');frame.title='Демонстрация конструктора';frame.tabIndex=-1;const u=new URL(location.href);u.searchParams.set('demo','1');frame.onload=()=>{if(token!==generation||!dialog.open)return;try{const d=frame.contentDocument;const css=d.createElement('style');css.textContent='.demo-active{outline:2px solid #559c51!important;outline-offset:2px;box-shadow:0 0 0 3px #559c5133!important}.demo-typing{background:#e6f3e2!important}#demoCursor{position:fixed;z-index:2147483647;pointer-events:none;width:30px;height:34px;left:10px;top:10px;transition:left .48s ease,top .48s ease;filter:drop-shadow(0 1px 2px #0007);opacity:0}#demoCursor:after{content:"";position:absolute;left:-14px;top:-14px;width:26px;height:26px;border:3px solid #559c51;border-radius:50%;opacity:0}#demoCursor.demo-click:after{animation:demoRipple .25s ease-out}@keyframes demoRipple{from{opacity:1;transform:scale(.5)}to{opacity:0;transform:scale(1.7)}}';d.head.append(css);cursor=d.createElement('div');cursor.id='demoCursor';cursor.innerHTML='<svg viewBox="0 0 30 34" width="30" height="34"><path d="M2 2 L2 26 L9 20 L15 32 L21 29 L15 17 L26 17 Z" fill="white" stroke="#222" stroke-width="2" stroke-linejoin="round"/></svg>';d.body.append(cursor);if(!d.querySelector('.mobileUxActive'))throw Error('Mobile interface unavailable');tick(token);}catch(e){caption.textContent='Не удалось загрузить демонстрацию. Нажмите «Повторить».';}};frame.src=u.href;stage.append(frame);}
  function close(){clearTimeout(timer);generation++;frame=null;stage.replaceChildren();if(dialog.open)dialog.close();}
  button.onclick=()=>{dialog.showModal();restart();};dialog.querySelector('[data-close]').onclick=close;dialog.querySelector('[data-repeat]').onclick=restart;
  pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Продолжить':'Пауза';clearTimeout(timer);};dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',()=>{clearTimeout(timer);generation++;frame=null;stage.replaceChildren();});
