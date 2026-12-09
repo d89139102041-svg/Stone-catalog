@@ -999,124 +999,7 @@ $('print').onclick=async()=>{
  const popup=window.open('','_blank');
  if(!popup){status.textContent='Разрешите всплывающие окна для печати.';return;}
  try{
-  popup.document.write('<!doctype html><html lang="ru"><meta charset="utf-8"><title>АЗБУКА АКРИЛА — Печать</title><style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:white}article{width:210mm;height:297mm;break-inside:avoid;page-break-inside:avoid;overflow:hidden}article+article{break-before:page;page-break-before:always}article img{display:block;width:100%;height:100%;object-fit:contain}@media screen{body{background:#eee}article{margin:12px auto;background:white;max-width:100%}}</style><body><p id="loading">Подготовка страниц…</p></body><style id="mobile-guide-css">
-.mu-guide{display:none}
-@media(max-width:760px){
-body.mobileUxActive .mu-guide{display:block;margin:5px 0 0}
-.mu-guide-bar{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.mu-guide-bar button{min-height:36px;padding:5px 9px;font-size:12px}
-.mu-guide-content{background:#fff;border:1px solid #d5e1d2;border-radius:9px;padding:8px;margin-top:4px}
-.mu-guide-content[hidden]{display:none!important}
-.mu-guide-meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#52675d}
-.mu-guide-progress{height:3px;background:#e1e9df;border-radius:4px;margin:5px 0;overflow:hidden}
-.mu-guide-progress span{display:block;height:100%;background:#559c51}
-.mu-guide-text{font-size:13px;line-height:1.3;margin:5px 0;color:#263832}
-.mu-guide-nav{display:flex;gap:6px}
-.mu-guide-nav button{flex:1;min-height:36px;padding:5px;font-size:13px}
-.mu-guide-focus{outline:2px solid #559c51!important;outline-offset:2px;border-radius:7px;animation:muGuidePulse 1.8s ease-in-out infinite}
-@keyframes muGuidePulse{50%{outline-color:#98c992;box-shadow:0 0 0 3px #559c5122}}
-@media(prefers-reduced-motion:reduce){.mu-guide-focus{animation:none}}
-}
-@media print{.mu-guide{display:none!important}.mu-guide-focus{outline:none!important;animation:none!important}}
-</style><script id="mobile-guide-script">
-(function(){
- const root=document.querySelector('.mobileUx'),sticky=root?.querySelector('.mu-sticky');
- if(!sticky)return;
- const mq=matchMedia('(max-width:760px)'),key='aa-mobile-guide-v1';
- const el=id=>document.getElementById(id);
- const box=document.createElement('section');box.className='mu-guide';box.setAttribute('aria-label','Путеводитель');
- box.innerHTML='<div class="mu-guide-bar"><button type="button" id="guideToggle">Как пользоваться</button><small id="guideMini"></small></div><div class="mu-guide-content" hidden><div class="mu-guide-meta"><strong id="guideTitle"></strong><span id="guideCount"></span></div><div class="mu-guide-progress"><span></span></div><p class="mu-guide-text" aria-live="polite"></p><div class="mu-guide-nav"><button type="button" id="guideBack">Назад</button><button type="button" class="active" id="guideNext">Далее</button></div></div>';
- sticky.append(box);
- const content=box.querySelector('.mu-guide-content'),message=box.querySelector('.mu-guide-text'),progress=box.querySelector('.mu-guide-progress span');
- let active=false,current='category',marked=[],queued=false;
- const exists=id=>!!el(id);
- const checked=id=>!!el(id)?.checked;
- const visible=n=>!!n&&n.getClientRects().length>0&&getComputedStyle(n).visibility!=='hidden';
- const available=id=>{const n=el(id);return !!n&&!n.disabled&&!n.hidden&&!n.closest('label[hidden]')&&n.closest('label')?.style.display!=='none';};
- const label=id=>el(id)?.closest('label');
- const ctl=id=>{const n=el(id);return n?.matches('select')?n.nextElementSibling?.matches('.mu-select-trigger')?n.nextElementSibling:n:n?.matches('input')?label(id)||n:n;};
- const ids=(...values)=>values.map(ctl).filter(Boolean);
- const q=s=>[...document.querySelectorAll(s)];
- const group=(id)=>{const n=label(id);return n?.parentElement;};
- const step=(id,tab,title,text,targets)=>({id,tab,title,text,targets});
- function list(){
-  const out=[
-   step('category','geometry','Вид изделия','Выберите, что хотите изготовить: кухонную столешницу, изделие для ванной или подоконник.',()=>ids('cats')),
-   step('form','geometry','Форма изделия','Выберите подходящую форму.',()=>ids('forms')),
-   step('length','geometry','Длина','Укажите длину изделия в миллиметрах.',()=>ids('w')),
-   step('depth','geometry','Глубина','Укажите глубину изделия в миллиметрах.',()=>ids('d'))
-  ];
-  if(['wingSide','h','a','j','b','l','r','f'].some(exists))out.push(step('extraDims','geometry','Дополнительные размеры','Укажите размеры крыльев или выступов для выбранной формы.',()=>ids('wingSide','h','a','j','b','l','r','f')));
-  out.push(step('thickness','geometry','Толщина','Укажите толщину изделия в миллиметрах. При смене типа камня конструктор может предложить стандартную толщину.',()=>ids('thickness')),
-   step('toStone','geometry','Далее: камень','Размеры заданы. Перейдите к выбору материала.',()=>q('#mu-geometry .mu-next')),
-   step('material','stone','Тип материала','Выберите акрил или кварц.',()=>ids('materialTypes')),
-   step('brand','stone','Производитель','Выберите производителя камня.',()=>ids('brandFilters')));
-  if(!el('seriesFilter').hidden)out.push(step('series','stone','Серия камня','Выберите серию или оставьте «Все серии».',()=>ids('seriesFilter')));
-  out.push(step('decor','stone','Декор','Нажмите на понравившийся образец. Эскиз обновится.',()=>q('#catalog .swatch').slice(0,4).length? q('#catalog .swatch').slice(0,4):ids('search')),
-   step('toOptions','stone','Далее: опции','Перейдите к дополнительным элементам изделия.',()=>q('#mu-stone .mu-next')));
-  for(const p of ['sink','sink2']){
-   if(!exists(p+'Int'))continue;
-   const second=p==='sink2',name=second?'Вторая мойка':'Мойка или раковина';
-   out.push(step(p+'Mount','options',name,'Выберите подходящий тип монтажа. Если чаша не нужна, оставьте варианты выключенными и нажмите «Далее».',()=>[group(p+'Under')].filter(Boolean)));
-   if(checked(p+'Int')||checked(p+'Under')||checked(p+'Vessel')){
-    const model=p==='sink'?'model':'model2';
-    if(checked(p+'Vessel')||available(model)||available(p+'Finish')&&!el(p+'Finish')?.closest('[hidden]'))out.push(step(p+'Model','options','Модель и цвет чаши','Выберите модель и цвет, если эти параметры доступны.',()=>ids(model,p+'Finish',p+'VModel',p+'VFinish')));
-    out.push(step(p+'Size','options','Размеры чаши','Проверьте ширину и глубину чаши. У некоторых моделей размеры фиксированы.',()=>ids(p+'W',p+'D')),
-     step(p+'Position','options','Расположение чаши','Укажите участок, отступы и поворот чаши или расположите её по центру.',()=>ids(p+'Zone',p+'X',p+'Y',p+'Rot',p+'Center')));
-   }
-  }
-  if(exists('wall')){
-   out.push(step('wall','options','Стеновая панель','Включите стеновую панель, если она нужна.',()=>ids('wall')));
-   if(checked('wall'))out.push(step('wallSize','options','Размеры стеновой панели','Укажите высоту и толщину панели.',()=>ids('wallHeight','wallThick')),step('wallPlace','options','Расположение панели','Выберите стороны: сзади, слева или справа.',()=>ids('wallBack','wallLeft','wallRight')));
-  }
-  if(exists('hob')){
-   out.push(step('hob','options','Варочная панель','Включите варочную панель, если она нужна.',()=>ids('hob')));
-   if(checked('hob'))out.push(step('hobType','options','Тип варочной панели','Выберите количество конфорок.',()=>ids('hobType')),step('hobSize','options','Размеры варочной панели','Укажите ширину и глубину.',()=>ids('hobW','hobD')),step('hobPlace','options','Расположение варочной панели','Укажите участок, отступы и поворот.',()=>ids('hobZone','hobMap','hobX','hobY','hobRot','hobCenter')));
-  }
-  out.push(step('review','geometry','Проверьте эскиз','Проверьте размеры, включая толщину после выбора камня. Переключите объёмный вид и эскиз с размерами.',()=>ids('views','thickness')),
-   step('export','export','Сохранение','Выберите состав документа и скачайте изображение или PDF.',()=>q('#mu-export .exportOptions, #mu-export .actions')));
-  return out;
- }
- function clear(){for(const n of marked)n.classList.remove('mu-guide-focus');marked=[];}
- function remember(){try{localStorage.setItem(key,'seen');}catch(e){}}
- function stop(){active=false;clear();content.hidden=true;el('guideToggle').textContent='Как пользоваться';el('guideMini').textContent='';remember();}
- function tab(name){const b=root.querySelector('.mu-tabs [aria-controls="mu-'+name+'"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();}
- function render(scroll=false){
-  if(!active||!mq.matches||!document.body.classList.contains('mobileUxActive')){clear();return;}
-  let steps=list(),i=steps.findIndex(x=>x.id===current);if(i<0){current='review';i=steps.findIndex(x=>x.id===current);}
-  const st=steps[i];if(!st)return;
-  if(scroll){tab(st.tab);steps=list();i=steps.findIndex(x=>x.id===current);if(i<0)return;}
-  const item=steps[i];const nodes=item.targets().filter(visible);
-  for(const n of marked)if(!nodes.includes(n))n.classList.remove('mu-guide-focus');
-  for(const n of nodes)if(!n.classList.contains('mu-guide-focus'))n.classList.add('mu-guide-focus');
-  marked=nodes;
-  el('guideTitle').textContent=item.title;el('guideCount').textContent=(i+1)+' / '+steps.length;
-  message.textContent=item.text;progress.style.width=((i+1)/steps.length*100)+'%';
-  el('guideBack').disabled=i===0;el('guideNext').textContent=i===steps.length-1?'Завершить':'Далее';
-  if(scroll&&nodes.length){const n=nodes[0];requestAnimationFrame(()=>{if(!active||!n.isConnected)return;const rect=n.getBoundingClientRect();if(sticky.contains(n)||rect.top>=sticky.getBoundingClientRect().bottom+6&&rect.bottom<=innerHeight-8)return;const offset=sticky.getBoundingClientRect().bottom-sticky.getBoundingClientRect().top;window.scrollTo({top:Math.max(0,window.scrollY+rect.top-offset-12),behavior:'smooth'});});}
- }
- function go(id){current=id;render(true);}
- function start(){if(!mq.matches)return;active=true;content.hidden=false;el('guideToggle').textContent='Закрыть подсказки';remember();go('category');}
- function move(delta){const steps=list(),i=steps.findIndex(x=>x.id===current);if(i<0)return;if(delta>0&&i===steps.length-1){stop();return;}if(steps[i+delta])go(steps[i+delta].id);}
- el('guideToggle').onclick=()=>active?stop():start();
- el('guideNext').onclick=()=>move(1);el('guideBack').onclick=()=>move(-1);
- function schedule(){if(!active||queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render(false);});}
- const observer=new MutationObserver(records=>{if(records.some(m=>!box.contains(m.target)))schedule();});
- for(const id of ['cats','forms','dims','options','materialTypes','brandFilters','catalog','views','seriesFilter']){const n=el(id);if(n)observer.observe(n,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','disabled']});}
- document.addEventListener('change',schedule,true);
- document.addEventListener('click',e=>{
-  if(!active||box.contains(e.target))return;
-  const b=e.target.closest('button');if(!b){schedule();return;}
-  if(b.matches('#mu-geometry .mu-next')&&current==='toStone'){setTimeout(()=>go('material'),0);return;}
-  if(b.matches('#mu-stone .mu-next')&&current==='toOptions'){setTimeout(()=>{const next=list().find(x=>x.tab==='options');go(next?.id||'review');},0);return;}
-  if(b.matches('.mu-tabs button')){const pane=b.getAttribute('aria-controls')?.replace('mu-','');const steps=list();if(steps.find(x=>x.id===current)?.tab!==pane){const next=steps.find(x=>x.tab===pane);if(next)setTimeout(()=>{if(active){current=next.id;render(false);}},0);}}
-  schedule();
- },true);
- mq.addEventListener?.('change',()=>{if(!mq.matches){if(active)stop();}else schedule();});
- let seen=false;try{seen=localStorage.getItem(key)==='seen';}catch(e){}
- if(mq.matches&&!seen)start();
-})();
-</script></html>');popup.document.close();
+  popup.document.write('<!doctype html><html lang="ru"><meta charset="utf-8"><title>АЗБУКА АКРИЛА — Печать</title><style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:white}article{width:210mm;height:297mm;break-inside:avoid;page-break-inside:avoid;overflow:hidden}article+article{break-before:page;page-break-before:always}article img{display:block;width:100%;height:100%;object-fit:contain}@media screen{body{background:#eee}article{margin:12px auto;background:white;max-width:100%}}</style><body><p id="loading">Подготовка страниц…</p></body></html>');popup.document.close();
   const chosen=mat,items=await exportImages();if(!items.length)throw Error('Выберите хотя бы один элемент экспорта');
   const pages=exportPages(items,chosen);const doc=popup.document;doc.body.replaceChildren();
   await Promise.all(pages.map(canvas=>{const article=doc.createElement('article'),img=doc.createElement('img');img.alt='Страница эскиза';article.append(img);doc.body.append(article);return new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Не удалось подготовить страницу'));img.src=canvas.toDataURL('image/png');});}));
@@ -1241,5 +1124,122 @@ refreshStones();
  document.addEventListener('change',schedule,true);
  mq.addEventListener?.('change',()=>{close();syncButtons();});
  syncButtons();
+})();
+</script><style id="mobile-guide-css">
+.mu-guide{display:none}
+@media(max-width:760px){
+body.mobileUxActive .mu-guide{display:block;margin:5px 0 0}
+.mu-guide-bar{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mu-guide-bar button{min-height:36px;padding:5px 9px;font-size:12px}
+.mu-guide-content{background:#fff;border:1px solid #d5e1d2;border-radius:9px;padding:8px;margin-top:4px}
+.mu-guide-content[hidden]{display:none!important}
+.mu-guide-meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#52675d}
+.mu-guide-progress{height:3px;background:#e1e9df;border-radius:4px;margin:5px 0;overflow:hidden}
+.mu-guide-progress span{display:block;height:100%;background:#559c51}
+.mu-guide-text{font-size:13px;line-height:1.3;margin:5px 0;color:#263832}
+.mu-guide-nav{display:flex;gap:6px}
+.mu-guide-nav button{flex:1;min-height:36px;padding:5px;font-size:13px}
+.mu-guide-focus{outline:2px solid #559c51!important;outline-offset:2px;border-radius:7px;animation:muGuidePulse 1.8s ease-in-out infinite}
+@keyframes muGuidePulse{50%{outline-color:#98c992;box-shadow:0 0 0 3px #559c5122}}
+@media(prefers-reduced-motion:reduce){.mu-guide-focus{animation:none}}
+}
+@media print{.mu-guide{display:none!important}.mu-guide-focus{outline:none!important;animation:none!important}}
+</style><script id="mobile-guide-script">
+(function(){
+ const root=document.querySelector('.mobileUx'),sticky=root?.querySelector('.mu-sticky');
+ if(!sticky)return;
+ const mq=matchMedia('(max-width:760px)'),key='aa-mobile-guide-v1';
+ const el=id=>document.getElementById(id);
+ const box=document.createElement('section');box.className='mu-guide';box.setAttribute('aria-label','Путеводитель');
+ box.innerHTML='<div class="mu-guide-bar"><button type="button" id="guideToggle">Как пользоваться</button><small id="guideMini"></small></div><div class="mu-guide-content" hidden><div class="mu-guide-meta"><strong id="guideTitle"></strong><span id="guideCount"></span></div><div class="mu-guide-progress"><span></span></div><p class="mu-guide-text" aria-live="polite"></p><div class="mu-guide-nav"><button type="button" id="guideBack">Назад</button><button type="button" class="active" id="guideNext">Далее</button></div></div>';
+ sticky.append(box);
+ const content=box.querySelector('.mu-guide-content'),message=box.querySelector('.mu-guide-text'),progress=box.querySelector('.mu-guide-progress span');
+ let active=false,current='category',marked=[],queued=false;
+ const exists=id=>!!el(id);
+ const checked=id=>!!el(id)?.checked;
+ const visible=n=>!!n&&n.getClientRects().length>0&&getComputedStyle(n).visibility!=='hidden';
+ const available=id=>{const n=el(id);return !!n&&!n.disabled&&!n.hidden&&!n.closest('label[hidden]')&&n.closest('label')?.style.display!=='none';};
+ const label=id=>el(id)?.closest('label');
+ const ctl=id=>{const n=el(id);return n?.matches('select')?n.nextElementSibling?.matches('.mu-select-trigger')?n.nextElementSibling:n:n?.matches('input')?label(id)||n:n;};
+ const ids=(...values)=>values.map(ctl).filter(Boolean);
+ const q=s=>[...document.querySelectorAll(s)];
+ const group=(id)=>{const n=label(id);return n?.parentElement;};
+ const step=(id,tab,title,text,targets)=>({id,tab,title,text,targets});
+ function list(){
+  const out=[
+   step('category','geometry','Вид изделия','Выберите, что хотите изготовить: кухонную столешницу, изделие для ванной или подоконник.',()=>ids('cats')),
+   step('form','geometry','Форма изделия','Выберите подходящую форму.',()=>ids('forms')),
+   step('length','geometry','Длина','Укажите длину изделия в миллиметрах.',()=>ids('w')),
+   step('depth','geometry','Глубина','Укажите глубину изделия в миллиметрах.',()=>ids('d'))
+  ];
+  if(['wingSide','h','a','j','b','l','r','f'].some(exists))out.push(step('extraDims','geometry','Дополнительные размеры','Укажите размеры крыльев или выступов для выбранной формы.',()=>ids('wingSide','h','a','j','b','l','r','f')));
+  out.push(step('thickness','geometry','Толщина','Укажите толщину изделия в миллиметрах. При смене типа камня конструктор может предложить стандартную толщину.',()=>ids('thickness')),
+   step('toStone','geometry','Далее: камень','Размеры заданы. Перейдите к выбору материала.',()=>q('#mu-geometry .mu-next')),
+   step('material','stone','Тип материала','Выберите акрил или кварц.',()=>ids('materialTypes')),
+   step('brand','stone','Производитель','Выберите производителя камня.',()=>ids('brandFilters')));
+  if(!el('seriesFilter').hidden)out.push(step('series','stone','Серия камня','Выберите серию или оставьте «Все серии».',()=>ids('seriesFilter')));
+  out.push(step('decor','stone','Декор','Нажмите на понравившийся образец. Эскиз обновится.',()=>q('#catalog .swatch').slice(0,4).length? q('#catalog .swatch').slice(0,4):ids('search')),
+   step('toOptions','stone','Далее: опции','Перейдите к дополнительным элементам изделия.',()=>q('#mu-stone .mu-next')));
+  for(const p of ['sink','sink2']){
+   if(!exists(p+'Int'))continue;
+   const second=p==='sink2',name=second?'Вторая мойка':'Мойка или раковина';
+   out.push(step(p+'Mount','options',name,'Выберите подходящий тип монтажа. Если чаша не нужна, оставьте варианты выключенными и нажмите «Далее».',()=>[group(p+'Under')].filter(Boolean)));
+   if(checked(p+'Int')||checked(p+'Under')||checked(p+'Vessel')){
+    const model=p==='sink'?'model':'model2';
+    if(checked(p+'Vessel')||available(model)||available(p+'Finish')&&!el(p+'Finish')?.closest('[hidden]'))out.push(step(p+'Model','options','Модель и цвет чаши','Выберите модель и цвет, если эти параметры доступны.',()=>ids(model,p+'Finish',p+'VModel',p+'VFinish')));
+    out.push(step(p+'Size','options','Размеры чаши','Проверьте ширину и глубину чаши. У некоторых моделей размеры фиксированы.',()=>ids(p+'W',p+'D')),
+     step(p+'Position','options','Расположение чаши','Укажите участок, отступы и поворот чаши или расположите её по центру.',()=>ids(p+'Zone',p+'X',p+'Y',p+'Rot',p+'Center')));
+   }
+  }
+  if(exists('wall')){
+   out.push(step('wall','options','Стеновая панель','Включите стеновую панель, если она нужна.',()=>ids('wall')));
+   if(checked('wall'))out.push(step('wallSize','options','Размеры стеновой панели','Укажите высоту и толщину панели.',()=>ids('wallHeight','wallThick')),step('wallPlace','options','Расположение панели','Выберите стороны: сзади, слева или справа.',()=>ids('wallBack','wallLeft','wallRight')));
+  }
+  if(exists('hob')){
+   out.push(step('hob','options','Варочная панель','Включите варочную панель, если она нужна.',()=>ids('hob')));
+   if(checked('hob'))out.push(step('hobType','options','Тип варочной панели','Выберите количество конфорок.',()=>ids('hobType')),step('hobSize','options','Размеры варочной панели','Укажите ширину и глубину.',()=>ids('hobW','hobD')),step('hobPlace','options','Расположение варочной панели','Укажите участок, отступы и поворот.',()=>ids('hobZone','hobMap','hobX','hobY','hobRot','hobCenter')));
+  }
+  out.push(step('review','geometry','Проверьте эскиз','Проверьте размеры, включая толщину после выбора камня. Переключите объёмный вид и эскиз с размерами.',()=>ids('views','thickness')),
+   step('export','export','Сохранение','Выберите состав документа и скачайте изображение или PDF.',()=>q('#mu-export .exportOptions, #mu-export .actions')));
+  return out;
+ }
+ function clear(){for(const n of marked)n.classList.remove('mu-guide-focus');marked=[];}
+ function remember(){try{localStorage.setItem(key,'seen');}catch(e){}}
+ function stop(){active=false;clear();content.hidden=true;el('guideToggle').textContent='Как пользоваться';el('guideMini').textContent='';remember();}
+ function tab(name){const b=root.querySelector('.mu-tabs [aria-controls="mu-'+name+'"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click();}
+ function render(scroll=false){
+  if(!active||!mq.matches||!document.body.classList.contains('mobileUxActive')){clear();return;}
+  let steps=list(),i=steps.findIndex(x=>x.id===current);if(i<0){current='review';i=steps.findIndex(x=>x.id===current);}
+  const st=steps[i];if(!st)return;
+  if(scroll){tab(st.tab);steps=list();i=steps.findIndex(x=>x.id===current);if(i<0)return;}
+  const item=steps[i];const nodes=item.targets().filter(visible);
+  for(const n of marked)if(!nodes.includes(n))n.classList.remove('mu-guide-focus');
+  for(const n of nodes)if(!n.classList.contains('mu-guide-focus'))n.classList.add('mu-guide-focus');
+  marked=nodes;
+  el('guideTitle').textContent=item.title;el('guideCount').textContent=(i+1)+' / '+steps.length;
+  message.textContent=item.text;progress.style.width=((i+1)/steps.length*100)+'%';
+  el('guideBack').disabled=i===0;el('guideNext').textContent=i===steps.length-1?'Завершить':'Далее';
+  if(scroll&&nodes.length){const n=nodes[0];requestAnimationFrame(()=>{if(!active||!n.isConnected)return;const rect=n.getBoundingClientRect();if(sticky.contains(n)||rect.top>=sticky.getBoundingClientRect().bottom+6&&rect.bottom<=innerHeight-8)return;const offset=sticky.getBoundingClientRect().bottom-sticky.getBoundingClientRect().top;window.scrollTo({top:Math.max(0,window.scrollY+rect.top-offset-12),behavior:'smooth'});});}
+ }
+ function go(id){current=id;render(true);}
+ function start(){if(!mq.matches)return;active=true;content.hidden=false;el('guideToggle').textContent='Закрыть подсказки';remember();go('category');}
+ function move(delta){const steps=list(),i=steps.findIndex(x=>x.id===current);if(i<0)return;if(delta>0&&i===steps.length-1){stop();return;}if(steps[i+delta])go(steps[i+delta].id);}
+ el('guideToggle').onclick=()=>active?stop():start();
+ el('guideNext').onclick=()=>move(1);el('guideBack').onclick=()=>move(-1);
+ function schedule(){if(!active||queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render(false);});}
+ const observer=new MutationObserver(records=>{if(records.some(m=>!box.contains(m.target)))schedule();});
+ for(const id of ['cats','forms','dims','options','materialTypes','brandFilters','catalog','views','seriesFilter']){const n=el(id);if(n)observer.observe(n,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','disabled']});}
+ document.addEventListener('change',schedule,true);
+ document.addEventListener('click',e=>{
+  if(!active||box.contains(e.target))return;
+  const b=e.target.closest('button');if(!b){schedule();return;}
+  if(b.matches('#mu-geometry .mu-next')&&current==='toStone'){setTimeout(()=>go('material'),0);return;}
+  if(b.matches('#mu-stone .mu-next')&&current==='toOptions'){setTimeout(()=>{const next=list().find(x=>x.tab==='options');go(next?.id||'review');},0);return;}
+  if(b.matches('.mu-tabs button')){const pane=b.getAttribute('aria-controls')?.replace('mu-','');const steps=list();if(steps.find(x=>x.id===current)?.tab!==pane){const next=steps.find(x=>x.tab===pane);if(next)setTimeout(()=>{if(active){current=next.id;render(false);}},0);}}
+  schedule();
+ },true);
+ mq.addEventListener?.('change',()=>{if(!mq.matches){if(active)stop();}else schedule();});
+ let seen=false;try{seen=localStorage.getItem(key)==='seen';}catch(e){}
+ if(mq.matches&&!seen)start();
 })();
 </script></html>
