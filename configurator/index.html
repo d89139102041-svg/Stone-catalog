@@ -1,0 +1,924 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Азбука Акрила — конфигуратор</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#263832;font:15px system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:25px;letter-spacing:2px;margin:0}h2{font-size:18px;margin:18px 0 10px}small{color:#666}button,input,select{font:inherit;color:inherit;border:1px solid #d5d9d2;border-radius:9px;background:white;padding:10px}button{cursor:pointer}button.active{background:#559c51;color:white;border-color:#559c51}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.layout{display:grid;grid-template-columns:310px 1fr;gap:20px}.panel{background:white;border:1px solid #e3e1dc;border-radius:16px;padding:18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{font-size:13px}input[type=number],input[type=search]{width:100%;margin-top:5px}.preview{background:#f4f2ee;border-radius:12px;overflow:hidden}svg{display:block;width:100%;height:auto}.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(85px,1fr));gap:8px;max-height:310px;overflow:auto;margin-top:12px}.swatch{padding:4px;font-size:11px;background:white}.swatch img{width:100%;height:55px;object-fit:cover;border-radius:5px;display:block;margin-bottom:5px}.swatch.selected{outline:2px solid #559c51;outline-offset:-2px}.info{display:flex;justify-content:space-between;align-items:center;margin:14px 0;gap:10px}.error{color:#b42318}.hint{font-size:12px;color:#777;line-height:1.5} @media(max-width:760px){main{padding:12px}.layout{grid-template-columns:1fr}.controls{order:0}.visual{order:1}header{display:block}}@media print{body{background:white}header,nav,.controls,.catalog,.search,.actions,.hint{display:none!important}.layout{display:block}.panel{border:0}main{padding:0}} .brandbar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.brandbar button{font-weight:800;letter-spacing:.7px;font-size:12px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters select{flex:1;min-width:110px}.swatch{overflow:hidden;text-align:left}.swatch span{display:block;font-size:10px;line-height:1.25;color:#52675d}.seriesTitle{grid-column:1/-1;font-weight:700;font-size:12px;color:#52675d;border-bottom:1px solid #ddd;padding:5px}.stoneHover{position:fixed;z-index:1000;pointer-events:none;background:white;padding:8px;border:1px solid #ddd;box-shadow:0 5px 20px #0003;border-radius:10px;width:155px;font-size:12px}.stoneHover img{width:138px;height:138px;object-fit:cover;display:block;margin-bottom:5px;border-radius:5px}.stoneHover[hidden]{display:none}.chosenBrand{font-weight:800;letter-spacing:1px;color:#355f46}.mountOption{display:block;margin:8px 0}@media print{.brandbar,.filters,.stoneHover{display:none!important}} .slabActions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.slabDialog{width:min(960px,94vw);max-height:90vh;border:1px solid #ddd;border-radius:16px;padding:20px;color:#263832;background:white}.slabDialog::backdrop{background:#0008}.slabDialog img{display:block;width:100%;max-height:65vh;object-fit:contain;background:#f4f2ee;border-radius:8px}.slabDialog header{display:flex;align-items:center;justify-content:space-between}.slabDialog .hint{margin:8px 0}.stoneHover{width:min(340px,85vw)}.stoneHover img{width:100%;height:auto;max-height:220px;object-fit:contain}.exportOptions{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.slabPrint{display:none}@media print{.slabActions,.exportOptions,.slabDialog{display:none!important}.slabPrint.enabled{display:block}.visual:has(.slabPrint.enabled) .preview,.visual:has(.slabPrint.enabled) #views{display:none!important}.slabPrint img{break-inside:avoid}.slabPrint img{width:100%;max-height:105mm;object-fit:contain}}@media print{@page{size:A4 portrait;margin:10mm}.screenOnly,.visual>h2,.visual>.error{display:none!important}.visual:has(.slabPrint.enabled)>.info{display:none!important}.slabPrint article{break-inside:avoid;page-break-inside:avoid}.slabPrint article+article{break-before:page}.slabPrint h2{margin:8mm 0 3mm}.slabPrint img{max-height:225mm;display:block;object-fit:contain}.slabPrint .printBrand{font-size:20px;font-weight:700}.slabPrint .printMaterial{font-size:14px;margin-top:4px} .panel.visual{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}@media print{.slabPrint article{margin:0;padding:0;break-inside:avoid;page-break-inside:avoid}.slabPrint .printPageCanvas{display:block;width:100%;height:auto;max-height:276mm;object-fit:contain}.panel.visual{margin:0;border:0;box-shadow:none}.slabPrint{margin:0;padding:0}} #sinkPhoto,#sinkDraw,#sink2Photo,#sink2Draw{cursor:zoom-in} .brandbar button.logoBtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px}.brandbar button.logoBtn img{display:block;max-width:120px;max-height:24px;width:auto;height:auto;object-fit:contain;filter:none}.brandbar button.logoBtn .brandText{font-size:11px;letter-spacing:.4px;font-weight:700;color:#52675d}.chosenBrand img{display:block;max-height:28px;max-width:180px;width:auto;height:auto;object-fit:contain} .chosenBrand{display:inline-flex;align-items:center;min-height:30px} #brandFilters button.logoBtn{background:#fff;color:#263832;border:1px solid #d5d9d2}#brandFilters button.logoBtn.active{border-color:#559c51;box-shadow:inset 0 0 0 2px #559c51}#brandFilters button.logoBtn img,.chosenBrand img{background:#fff;border-radius:3px}#brandFilters button.logoBtn:has(img[data-brand="AVANT"]),#brandFilters button.logoBtn:has(img[data-brand="CAESARSTONE"]){min-height:66px;min-width:104px}#brandFilters img[data-brand="AVANT"],#brandFilters img[data-brand="CAESARSTONE"]{max-height:48px;max-width:130px}.chosenBrand img[data-brand="AVANT"],.chosenBrand img[data-brand="CAESARSTONE"]{max-height:48px;max-width:180px}</style><main><header><div><h1>АЗБУКА АКРИЛА</h1><small>Ваше изделие из искусственного камня</small></div><small><a href="https://d89139102041-svg.github.io/AA-slader/" target="_blank" rel="noopener">Каталог Азбука Акрила ↗</a></small></header><nav id="cats"></nav><div class="layout"><section class="panel controls"><h2>1. Выберите форму</h2><nav id="forms"></nav><h2>2. Укажите размеры</h2><div class="fields" id="dims"></div><div id="options"></div><p class="hint">Размеры в миллиметрах. Изображение для предварительного согласования.</p></section><section class="panel visual"><nav id="views"></nav><label class="screenOnly" style="display:block;margin:8px 0;color:#52675d"><input type="checkbox" id="oldScale"> Прежнее отображение рисунка</label><label class="screenOnly" style="display:block;margin:8px 0">Масштаб рисунка: <output id="texturePercent">100%</output><input id="textureScale" type="range" min="25" max="200" step="5" value="100" style="width:100%"><button id="textureReset" type="button">Сбросить</button></label><div class="preview"><svg id="drawing" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="info"><div><small>Выбранный камень</small><br><span class="chosenBrand" id="chosenBrand"></span><br><b id="chosen"></b></div><div><small>Площадь изделия</small><br><b id="area"></b></div></div><div id="error" class="error"></div><p id="stoneStatus" class="hint" role="status"></p><p id="catalogStatus" class="hint"></p><div class="slabActions"><button id="openSlab">Фото целого листа</button></div><div class="slabPrint" id="slabPrint"></div><h2>3. Подберите цвет камня</h2><div id="materialTypes" class="brandbar"></div><div id="brandFilters" class="brandbar"></div><div class="filters"><select id="seriesFilter" aria-label="Серия"></select></div><div class="search"><input type="search" id="search" placeholder="Поиск по артикулу или названию"><small id="count"></small></div><div class="catalog" id="catalog"></div><div class="exportOptions"><label><input type="checkbox" id="export3d" checked> Объёмный вид</label><label><input type="checkbox" id="exportPlan" checked> Чертёж сверху</label><label><input type="checkbox" id="exportSlab" checked> Фото листа</label><label><input type="checkbox" id="exportSinks" checked> Карточки моек: модель, фото и чертёж с размерами</label></div><nav class="actions"><button id="save" class="active">Скачать изображение</button><button id="pdf">Скачать PDF</button><button id="print">Печать</button></nav><p class="hint">Цвет и рисунок на экране могут отличаться от реального образца. Условный размер текстуры: акрил 3500 × 760 мм, кварц 3050 × 1400 мм. Обрезанные фотографии можно корректировать ползунком. Толщина изделия задаётся в миллиметрах.</p></section></div></main><div id="stoneHover" class="stoneHover" hidden><img alt=""><div></div></div><dialog class="slabDialog" id="slabDialog"><header><h2 id="slabTitle"></h2><button id="closeSlab" aria-label="Закрыть">✕</button></header><img id="slabPhoto" alt="Фотография целого листа"><p class="hint" id="slabStatus"></p><div class="slabActions"><button id="saveSlab" class="active">Сохранить оригинал</button><button id="shareSlab">Поделиться фото</button></div></dialog><script>const stoneBase='https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/';
+const stoneAPI='https://api.github.com/repos/d89139102041-svg/Stone-catalog/contents/acrylic/Grandex';
+const blankStone="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkZGQ4Y2UiLz48L3N2Zz4=";
+const oldMeta=[{"code": "A-401", "tileW": 3000, "tileH": 657.334}, {"code": "A-403", "tileW": 3000, "tileH": 657.334}, {"code": "A-405", "tileW": 3000, "tileH": 657.334}, {"code": "A-406", "tileW": 3000, "tileH": 657.334}, {"code": "A-408", "tileW": 3000, "tileH": 657.334}, {"code": "A-409", "tileW": 3000, "tileH": 657.334}, {"code": "A-410", "tileW": 3000, "tileH": 657.334}, {"code": "A-411", "tileW": 3000, "tileH": 657.334}, {"code": "A-412", "tileW": 3000, "tileH": 657.334}, {"code": "A-414", "tileW": 3000, "tileH": 657.334}, {"code": "A-415", "tileW": 3000, "tileH": 657.334}, {"code": "A-416", "tileW": 3000, "tileH": 657.334}, {"code": "A-417", "tileW": 3000, "tileH": 657.334}, {"code": "A-418", "tileW": 3000, "tileH": 657.334}, {"code": "A-419", "tileW": 3000, "tileH": 657.334}, {"code": "A-420", "tileW": 3000, "tileH": 657.334}, {"code": "A-421", "tileW": 3000, "tileH": 657.334}, {"code": "A-422", "tileW": 3000, "tileH": 657.334}, {"code": "A-423", "tileW": 3000, "tileH": 657.334}, {"code": "A-424", "tileW": 3000, "tileH": 657.334}, {"code": "A-425", "tileW": 3000, "tileH": 657.334}, {"code": "A-495", "tileW": 3000, "tileH": 750}, {"code": "C-808", "tileW": 3000, "tileH": 750}, {"code": "C-809", "tileW": 3000, "tileH": 750}, {"code": "D-301", "tileW": 3000, "tileH": 657.334}, {"code": "D-302", "tileW": 3000, "tileH": 657.334}, {"code": "D-303", "tileW": 3000, "tileH": 657.334}, {"code": "D-304", "tileW": 3000, "tileH": 657.334}, {"code": "D-305", "tileW": 3000, "tileH": 657.334}, {"code": "D-307", "tileW": 3000, "tileH": 657.334}, {"code": "D-308", "tileW": 3000, "tileH": 657.334}, {"code": "D-309", "tileW": 3000, "tileH": 657.334}, {"code": "D-310", "tileW": 3000, "tileH": 657.334}, {"code": "D-311", "tileW": 3000, "tileH": 657.334}, {"code": "D-312", "tileW": 3000, "tileH": 657.334}, {"code": "D-313", "tileW": 3000, "tileH": 657.334}, {"code": "D-314", "tileW": 3000, "tileH": 657.334}, {"code": "D-315", "tileW": 3000, "tileH": 657.334}, {"code": "D-318", "tileW": 3000, "tileH": 657.334}, {"code": "E-603", "tileW": 3000, "tileH": 657.334}, {"code": "E-605", "tileW": 3000, "tileH": 657.334}, {"code": "E-609", "tileW": 3000, "tileH": 657.334}, {"code": "E-610", "tileW": 3000, "tileH": 657.334}, {"code": "E-613", "tileW": 3000, "tileH": 657.334}, {"code": "E-614", "tileW": 3000, "tileH": 657.334}, {"code": "E-617", "tileW": 3000, "tileH": 657.334}, {"code": "E-618", "tileW": 3000, "tileH": 657.334}, {"code": "J-504", "tileW": 3000, "tileH": 657.334}, {"code": "J-505", "tileW": 3000, "tileH": 657.334}, {"code": "J-508", "tileW": 3000, "tileH": 657.334}, {"code": "J-509", "tileW": 3000, "tileH": 657.334}, {"code": "J-510", "tileW": 3000, "tileH": 657.334}, {"code": "J-511", "tileW": 3000, "tileH": 657.334}, {"code": "M-605", "tileW": 3000, "tileH": 750}, {"code": "M-606", "tileW": 3000, "tileH": 750}, {"code": "M-607", "tileW": 3000, "tileH": 750}, {"code": "M-610", "tileW": 3000, "tileH": 750}, {"code": "M-701 A", "tileW": 3000, "tileH": 527.743}, {"code": "M-702 A", "tileW": 3000, "tileH": 657.334}, {"code": "M-703 A", "tileW": 3000, "tileH": 527.743}, {"code": "M-704 A", "tileW": 3000, "tileH": 533.049}, {"code": "M-705 A", "tileW": 3000, "tileH": 657.334}, {"code": "M-706 A", "tileW": 3000, "tileH": 533.049}, {"code": "M-707 A", "tileW": 3000, "tileH": 545.455}, {"code": "M-708 A", "tileW": 3000, "tileH": 539.45}, {"code": "M-710 A", "tileW": 3000, "tileH": 539.45}, {"code": "M-711 A", "tileW": 3000, "tileH": 539.281}, {"code": "M-712 A", "tileW": 3000, "tileH": 532.52}, {"code": "M-713 A", "tileW": 3000, "tileH": 531.039}, {"code": "M-714 A", "tileW": 3000, "tileH": 657.334}, {"code": "M-715 A", "tileW": 3000, "tileH": 536.804}, {"code": "M-716 A", "tileW": 3000, "tileH": 657.334}, {"code": "M-717 A", "tileW": 3000, "tileH": 540.951}, {"code": "M-718 A", "tileW": 3000, "tileH": 525.328}, {"code": "M-719 A", "tileW": 3000, "tileH": 532.66}, {"code": "M-720 A", "tileW": 3000, "tileH": 537.549}, {"code": "M-723 A", "tileW": 3000, "tileH": 532.71}, {"code": "M-724", "tileW": 3000, "tileH": 750}, {"code": "M-726", "tileW": 3000, "tileH": 750}, {"code": "M-727 A", "tileW": 3000, "tileH": 527.693}, {"code": "M-728", "tileW": 3000, "tileH": 750}, {"code": "M-731 A", "tileW": 3000, "tileH": 528.156}, {"code": "M-732 A", "tileW": 3000, "tileH": 535.859}, {"code": "M-733 A", "tileW": 3000, "tileH": 511.14}, {"code": "M-791 A", "tileW": 3000, "tileH": 520.096}, {"code": "M-798 A", "tileW": 3000, "tileH": 525.3}, {"code": "M-801 A", "tileW": 3000, "tileH": 513.113}, {"code": "M-802 A", "tileW": 3000, "tileH": 510.97}, {"code": "M-803 A", "tileW": 3000, "tileH": 532.995}, {"code": "P-101", "tileW": 3000, "tileH": 657.334}, {"code": "P-102", "tileW": 3000, "tileH": 657.334}, {"code": "P-103", "tileW": 3000, "tileH": 750}, {"code": "P-104", "tileW": 3000, "tileH": 657.334}, {"code": "P-105", "tileW": 3000, "tileH": 657.334}, {"code": "P-107", "tileW": 3000, "tileH": 750}, {"code": "P-108", "tileW": 3000, "tileH": 657.334}, {"code": "P-197", "tileW": 3000, "tileH": 750}, {"code": "P-198", "tileW": 3000, "tileH": 750}, {"code": "P-199", "tileW": 3000, "tileH": 750}, {"code": "P-427", "tileW": 3000, "tileH": 750}, {"code": "S-201", "tileW": 3000, "tileH": 657.334}, {"code": "S-202", "tileW": 3000, "tileH": 657.334}, {"code": "S-203", "tileW": 3000, "tileH": 657.334}, {"code": "S-204", "tileW": 3000, "tileH": 657.334}, {"code": "S-205", "tileW": 3000, "tileH": 657.334}, {"code": "S-206", "tileW": 3000, "tileH": 657.334}, {"code": "S-207", "tileW": 3000, "tileH": 657.334}, {"code": "S-208", "tileW": 3000, "tileH": 657.334}, {"code": "S-209", "tileW": 3000, "tileH": 657.334}, {"code": "S-210", "tileW": 3000, "tileH": 657.334}, {"code": "S-211", "tileW": 3000, "tileH": 657.334}, {"code": "S-212", "tileW": 3000, "tileH": 657.334}, {"code": "S-214", "tileW": 3000, "tileH": 657.334}, {"code": "S-215", "tileW": 3000, "tileH": 657.334}, {"code": "S-216", "tileW": 3000, "tileH": 657.334}, {"code": "S-217", "tileW": 3000, "tileH": 657.334}, {"code": "S-218", "tileW": 3000, "tileH": 657.334}];
+const initialFiles=["A-401-sl wall.jpg", "A-403-sl wall.jpg", "A-405-sl wall.jpg", "A-406-sl wall.jpg", "A-409-sl wall.jpg", "A-410-sl wall.jpg", "A-411.jpg", "A-412-sl wall.jpg", "A-414-sl wall.jpg", "A-415-sl wall.jpg", "A-416-sl wall.jpg", "A-417-sl wall.jpg", "A-418-sl wall.jpg", "A-419-sl wall.jpg", "A-421-sl wall.jpg", "A-422-sl wall.jpg", "A-423-sl wall.jpg", "A-424-sl wall.jpg", "A-425-sl wall.jpg", "A-426 Onyx_List.jpg", "A-427 Primo_List.jpg", "A-429 Conrete Quartz_List.jpg", "A-495-Milkshake.jpg", "C-802 Piacenza_List.jpg", "C-808-Rossano.jpg", "C-809-Angiari.jpg", "E-603-sl wall.jpg", "E-605-sl wall.jpg", "E-609-sl wall.jpg", "E-613-sl wall.jpg", "E-618 Saturn Ring.jpg", "Grandex_C-801 Arezzo.jpg", "J-504-sl wall.jpg", "J-505-sl wall.jpg", "J-509-SL wall.jpg", "J-510-sl wall.jpg", "M-605-Notte-Bianca.jpg", "M-606-Grigio-Bianca.jpg", "M-607-Neve-Bianca.jpg", "M-610-Amiata-Bianca.jpg", "M-701 Hazel Flow A wall.jpg", "M-703 Water Weed A  wall.jpg", "M-705 A-sl wall.jpg", "M-707 A-sl wall.jpg", "M-708 A-SL wall.jpg", "M-710 A-sl wall.jpg", "M-711 A-sl wall.jpg", "M-712 A-SL wall.jpg", "M-713 A-SL wall.jpg", "M-717-A-sl wall.jpg", "M-718-A-sl wall.jpg", "M-720 Carrara Lunar_List.jpg", "M-726-Ethen-Mist (2).jpg", "M-727 Venice A.jpg", "M-731 Moon Coast.jpg", "M-732 Marble Mirage.jpg", "M-733 Stellar Depth.jpg", "M-798-Black-Pearl.jpg", "P-101-sl wall.jpg", "P-102-SL wall.jpg", "P-103-Pure-Translucent.jpg", "P-104-sl wall.jpg", "P-105-sl wall.jpg", "P-107-Pure-Red.jpg", "P-108-sl wall.jpg", "P-109 Light Grey_List.jpg", "P-110-sl wall.jpg", "P-197 Deep Sea.jpg", "P-198-Mango.jpg", "P-199-Pure-Orange.jpg", "P-427-Green-Lime.jpg", "P118 Natural White.jpg", "P119 Whale White.jpg", "S-201-sl wall.jpg", "S-202-sl wall.jpg", "S-203-sl wall.jpg", "S-204-sl wall.jpg", "S-205-sl wall.jpg", "S-206-sl wall.jpg", "S-207 wall.jpg", "S-208-sl wall.jpg", "S-209-sl wall.jpg", "S-210-sl wall.jpg", "S-211-sl wall.jpg", "S-212-sl wall.jpg", "S-214-sl wall.jpg", "S-215-sl wall.jpg", "S-217-sl wall.jpg", "S-218-sl wall.jpg", "S-220 Crystal snowflake_List.jpg", "S-223 Silver Pearl_List.jpg", "S-229 Tempest Grey_List.jpg", "SABLON_WALL_SOLID_SURFACE_D-301.webp", "SABLON_WALL_SOLID_SURFACE_D-302.webp", "SABLON_WALL_SOLID_SURFACE_D-303.webp", "SABLON_WALL_SOLID_SURFACE_D-304.webp", "SABLON_WALL_SOLID_SURFACE_D-305.webp", "SABLON_WALL_SOLID_SURFACE_D-307.webp", "SABLON_WALL_SOLID_SURFACE_D-308.webp", "SABLON_WALL_SOLID_SURFACE_D-309.webp", "SABLON_WALL_SOLID_SURFACE_D-310.webp", "SABLON_WALL_SOLID_SURFACE_D-312.webp", "SABLON_WALL_SOLID_SURFACE_D-313.webp", "SABLON_WALL_SOLID_SURFACE_D-314.webp", "SABLON_WALL_SOLID_SURFACE_D-315.webp", "SABLON_WALL_SOLID_SURFACE_D-318.webp", "SABLON_WALL_SOLID_SURFACE_D-320.webp", "М-724 Cloud Concrete.jpg", "М-728-Obsidian-Soil.jpg"];
+function stoneList(files){const seen=new Map();for(const file of files){const name=typeof file==='string'?file:file.name;if(!name||! /\.(jpg|jpeg|webp|png)$/i.test(name))continue;const normalized=name.replace(/М/g,'M');const match=normalized.match(/([ACDEJMPS])[- ]?(\d{3})/i);if(!match)continue;const tail=normalized.slice(match.index+match[0].length);if(/(?:^|[-_ ])B(?:[-_ .]|$)/i.test(tail))continue;const base=match[1].toUpperCase()+'-'+match[2];const previous=oldMeta.find(x=>x.code===base)||oldMeta.find(x=>x.code===base+' A');const code=previous?.code||base+(/(?:^|[-_ ])A(?:[-_ .]|$)/i.test(tail)?' A':'');const url=stoneBase+encodeURIComponent(name);seen.set(code,{code,url,thumb:url,texture:blankStone,tileW:previous?.tileW||3000,tileH:previous?.tileH||750,loaded:false});}return [...seen.values()].sort((a,b)=>a.code.localeCompare(b.code));}
+const sources=[{type:'acrylic',brand:'GRANDEX',path:'acrylic/Grandex'},{type:'quartz',brand:'AVANT',path:'quartz/Avant'},{type:'quartz',brand:'CAESARSTONE',path:'quartz/Ceasarstone'},{type:'quartz',brand:'NOBLLE',path:'quartz/Noblle'},{type:'quartz',brand:'AVARUS',path:'quartz/Аварус'}];const brandLogos={"AVANT": "assets/32143ada4d6e7b50a612.png", "AVARUS": "assets/bbd8cdebf2150c95d89a.webp", "CAESARSTONE": "assets/6a5ecc22c8d216eef376.png", "NOBLLE": "assets/9f7681a32f2b5fe4d9a7.webp", "GRANDEX": "assets/3c39e6aa00bb26eec4d3.png"};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function decorateGrandex(files){const result=stoneList(files);for(const m of result){const name=decodeURIComponent(m.url.split('/').pop()).replace(/М/g,'M').replace(/\.[^.]+$/,'');let label=name.replace(/^.*?[ACDEJMPS][- ]?\d{3}/i,'').replace(/(?:^|[ _-])(?:sl|wall|list|A)(?=$|[ _-])/gi,' ').replace(/[-_]+/g,' ').trim();m.name=label;m.brand='GRANDEX';m.type='acrylic';m.series=m.code[0];}return result;}
+function quartzList(files,src){const seen=new Map();for(const file of files){const name=typeof file==='string'?file:file.name;if(!name||! /\.(jpg|jpeg|webp|png)$/i.test(name))continue;const stem=name.normalize('NFC').replace(/\.[^.]+$/,'');const re=src.brand==='NOBLLE'?/Q\d{3}/i:src.brand==='AVARUS'?/(?:AR|RM|R)\d{3}|\d{3}/i:/\b\d{4}(?:UV)?/i;const match=stem.match(re);if(!match)continue;const code=match[0].toUpperCase();const label=stem.slice(match.index+match[0].length).replace(/\([^)]*\)|\b2025\b|\bnew\b|Shablon wall|(?:^|_)sv$|^[_ -]+R$|^[_ -]+\d+$/gi,' ').replace(/[-_]+/g,' ').trim();const url='https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/'+src.path.split('/').map(encodeURIComponent).join('/')+'/'+encodeURIComponent(name);seen.set(code,{code,name:label,brand:src.brand,type:src.type,series:'',url,thumb:url,texture:blankStone,tileW:3000,tileH:750,loaded:false});}return [...seen.values()].sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));}
+const quartzFallback={"Avant": ["1111 Аваллон.jpg", "1220_R.jpg", "2060 Грей Тур.jpg", "5700-Калакатта-Амели---Тадж-Махал.jpg", "5750-Калакатта-Шери.jpg", "5751-Калакатта-Бессон.jpg", "5752-Калакатта-Креспен.jpg", "5753-Калакатта-Аверон.jpg", "5754-Калакатта-Вивье.jpg", "5800-Травертин-Супп.jpg", "5900-Патагония-Брив.jpg", "7000-Калакатта-Эно.jpg", "7030-Калакатта-Шенонсо.jpg", "7040 Калакатта Бомениль.jpg", "7060 Калакатта Мон Сен-Мишель_2025.jpg", "7070-Калакатта-Версаль.jpg", "7080 Калакатта Пьерфон.jpg", "7090 Калакатта Рона-Альпы.jpg", "7100_R.jpg", "7200-Аквитания-Бланка.jpg", "7400 Калакатта Дофине.jpg", "7470 Калакатта Берн.jpg", "7500_R.jpg", "7550-Калакатта-Канны-Голд.jpg", "7560-Калакатта-Альби.jpg", "7570-Калакатта-Таланс.jpg", "7630 Калакатта Венсен.jpg", "7670 Калакатта Кассель.jpg", "7700_R.jpg", "7810-Калакатта-Модан.jpg", "7888-Калакатта-Динан.jpg", "7970 Калакатта Труа.jpg", "7980-Ницца-Бланк.jpg", "7985-Ницца-Ноир.jpg", "8011 Нант.jpg", "8033-Каркассон.jpg", "8044-Эври.jpg", "8046-Эсон_new.jpg", "8059-Лаваль.jpg", "8100-Мулен.jpg", "8580-Тарн.jpg", "8800-Кассис.jpg", "8810_1.jpg", "8811-Резе.jpg", "8951-Оникс-Блю (1).jpg", "8952-Оникс-Грей.jpg", "9005_R.jpg", "9006-Лимузен.jpg", "9010-Корсика.jpg", "9023_R.jpg", "9050-Грис-Фонсе.jpg", "9133-Авиньон-Грис.jpg", "9172-Блаве.jpg", "9173-Вилен.jpg", "9212-Сен-Тропе.jpg", "9603-Сен-Мало.jpg", "AVANT Shablon wall 5755UV Калакатта Виола.jpg", "AVANT Shablon wall 7830 Калакатта Шарите.jpg", "AVANT Shablon wall 7840 Калакатта Лаура.jpg", "AVANT Shablon wall 8585 Эльзас.jpg", "Avant 9060 Patagonia Martinica Shablon wall.jpg"], "Ceasarstone": ["1141-Чистый-Белый.jpg", "3100-Ультра-Черный.jpg", "4011-Бетонный-Ливень.jpg", "4023-Бетонный-континент.jpg", "4033-Прочный-Бетон-(1).jpg", "4044-Воздушный-Бетон-(1).jpg", "4130-Ракушечник.jpg", "4230-Шитаке.jpg", "5003-Серый-Камень.jpg", "5043.jpg", "5100-Черная-Ваниль.jpg", "5110-Альпийский-Туман.jpg", "5133-Серая-Симфония.jpg", "5141-Морозная-Каррина.jpg", "5143-Белая-Аттика.jpg", "5212-Тот-Рояль.jpg", "5810-Черный-Храм.jpg", "6003-Прибрежный-Серый.jpg", "6046-Туманная-Пустошь.jpg", "6131-Белый-Дрифт.jpg", "6338-Лесные-Массивы.jpg", "6600.jpg"], "Noblle": ["NOBLLE Shablon wall Q799 Теплая Калакатта_sv.jpg", "Q104-White-Quartz.jpg", "Q117-Белый-нефрит.jpg", "Q122-White-Salt.jpg", "Q131-Черный-песок.jpg", "Q703-Калакатта-Борджини.jpg", "Q707-Черная-Сахара.jpg", "Q715 Carrara.jpg", "Q716-Солнечная-Каррара.jpg", "Q717-Белая-Джойя.jpg", "Q718-Лунная-Каррара.jpg", "Q719-Черная-Каррара.jpg", "Q735-Белый-Венато.jpg", "Q740-Калакатта-Венато.jpg", "Q744-Калакатта-Белая.jpg", "Q757-Калакатта-Золото.jpg", "Q765-Марквина-Черная.jpg", "Q785-Калакатта-Золотая.jpg", "Q790 Venato Royal.jpg", "Q795-Темная-волшебная-калакатта.jpg", "Q796-Белая-волшебная-калакатта.jpg", "Q797-Калакатта-истинный-свет.jpg", "Q798-Элегантная-калакатта.jpg", "Q801-Марквина-Бетон.jpg", "Q810-Серое-свечение.jpg", "Q811-Белый-бетон.jpg", "Q840-Белая-Тайна.jpg", "Q850-Городской-Серый.jpg", "Q859-Бронзовый-бетон.jpg", "Q880-Серый-бетон.jpg", "Q901-Золотая-патагония.jpg", "Q902-Платиновая-Патагония-1.jpg", "Q913-Белая-луна.jpg", "Q921-Черная-Арабескато.jpg", "Q922-Белая-Арабескато.jpg", "Q923-Арабескато-Корхия.jpg", "Q930-Королевский-бежевый.jpg", "Q931-Ореховый.jpg"], "Аварус": ["AR104 Белая Тайга.jpg", "AR112 Соль-Каспия.jpg", "AR122 Алмазы-Якутии.jpg", "AR403 Скалы Карелии.jpg", "AR444 Ай-Петри.jpg", "AR500 Жемчуг приморья.jpg", "AR503 Уральские ГорыA.jpg", "AR510 Черное Море.jpg", "AR511 Лед Байкала.jpg", "AR515 Вулканы Камчатки.jpg", "AR520 Астраханские пески.jpg", "AR522 Золотое кольцо.jpg", "AR531 Донская степь.jpg", "AR538 Горы Кавказа.jpg", "AR541 Снега Сибири.jpg", "AR543 Пик Эльбруса.jpg", "AR555 Балтийский берег.jpg", "AR558 Просторы Поволжья.jpg", "AR677 Московская Ночь.jpg", "AVARUS_wal_705.jpg", "AVARUS_wal_709.jpg", "AVARUS_wal_710.jpg", "AVARUS_wal_778.jpg", "R575-Красная-Поляна.jpg", "R590-Северное-сияние.jpg", "R711-Белое-море.jpg", "R716-Жемчужина-Казани.jpg", "R723-Солнечный-Cочи.jpg", "R727-Амурские-волны.jpg", "R760-Крымские-грозы.jpg", "R777-Москва-Белокаменная (3).jpg", "R797-Янтарный-пляж (3).jpg", "RM560-Золотые-ворота.jpg"]};let materials=[...decorateGrandex(initialFiles),...sources.filter(x=>x.type==='quartz').flatMap(x=>quartzList(quartzFallback[x.path.split('/').pop()]||[],x))];let materialType='acrylic',brandFilter='GRANDEX',seriesFilter='';
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let cat='k',form='rect',view='3d',mat=materials.find(m=>m.code==='M-701 A')||materials[0];
+const cats={k:'Кухня',b:'Ванная комната',w:'Подоконники'};
+const forms={k:{rect:'Прямая',L:'Г-образная',U:'П-образная'},b:{rect:'Прямая',L:'Угловая'},w:{rect:'Прямой',ears:'С выступами'}};
+const saved={};
+const sinkSpecs={
+  'quartzKitchen':[450,400,180,'box',15],
+  'quartzBath':[450,350,120,'oval',0],
+  '201':[370,370,110,'oval',0],
+  '202':[400,300,100,'oval',0],
+  '203':[500,360,120,'oval',0],
+  '205':[520,370,130,'scoop',5],
+  '205L':[620,370,130,'scoop',5],
+  '206':[660,300,120,'oval',0],
+  '210':[450,350,120,'ramp',3,[300,10000],[250,600]],
+  '211':[450,350,120,'slot',3,[300,10000],[250,600]],
+  '300':[250,380,180,'box',60,[170,300]],
+  '380':[380,380,180,'ovalbox',0],
+  '413':[410,380,180,'box',60],
+  '450':[450,400,180,'box',60],
+  '500':[500,400,180,'box',60],
+  'K':[450,350,180,'box',9,[200,700],[200,413]],
+  'KK':[450,350,100,'box',9,[200,700],[200,413]]
+};
+const sinkDrawings={"201": "assets/58a8364df69eb270d439.jpg", "202": "assets/efb52f0cf2f623111ef5.jpg", "203": "assets/277bf8948db508f11568.jpg", "205": "assets/b235f879f4d082eb4fa4.jpg", "205L": "assets/77a31463d25db888a7c1.jpg", "206": "assets/386802694dcbc6b829c5.jpg", "210": "assets/e928c94a25181e78a73a.jpg", "211": "assets/649283c746b0b109e658.jpg", "300": "assets/ab2653e626967c339006.jpg", "380": "assets/264740663b2f059a27d9.jpg", "413": "assets/83b51069643aea87b153.jpg", "450": "assets/3ddc89a89a674ccf36a6.jpg", "500": "assets/41d20a1291e637278ef0.jpg", "K": "assets/61f5608bbef2507ffe63.jpg", "KK": "assets/1f1512e7661d1f5c13fa.jpg"};const sinkPhotos={"201": "assets/966104bf03d958e86dfc.webp", "202": "assets/8b7c9411305d78953f20.webp", "203": "assets/7efe4d67f4840399ddce.webp", "205": "assets/d3f7a2c042a7c22d4b59.webp", "205L": "assets/06fb1c57046958c037f0.webp", "206": "assets/99e4082ff0b05d7b040f.webp", "210": "assets/85bb05453e26ef28928d.webp", "211": "assets/cd72a91b0a205e3281e6.webp", "300": "assets/e58e8db3777a4cfa053f.webp", "380": "assets/3a1e5f84b84efec1c524.webp", "413": "assets/9c1b173a75cd85ea7df6.webp", "450": "assets/b35d933df0f8d8165615.webp", "500": "assets/1f5f86070c714220d1c3.webp", "K": "assets/12445312b07a13629f60.webp", "KK": "assets/6cc9c0e3e3bec8d110f7.webp"};const base='https://d89139102041-svg.github.io/AA-slader/';
+const models={k:['300','413','450','500','380','K'],b:['201','202','203','206','205','205L','210','211','KK']};
+const hobTypes={
+  '4':{label:'4 конфорки', w:560, d:490},
+  '3':{label:'3 конфорки', w:450, d:510},
+  'domino':{label:'Домино · 2 конфорки', w:290, d:510}
+};
+
+function brandButtonContent(key,label){
+  const wrap=document.createDocumentFragment();
+  const logo=brandLogos[key];
+  if(logo){
+    const img=document.createElement('img');
+    img.src=logo; img.alt=label; img.dataset.brand=key;
+    wrap.append(img);
+  }
+  const text=document.createElement('span');
+  text.className='brandText';
+  text.textContent=label;
+  if(!logo) wrap.append(text);
+  return wrap;
+}
+function buttons(id,items,current,fn){
+  $(id).replaceChildren(...Object.entries(items).map(([key,label])=>{
+    const b=document.createElement('button');
+    if(id==='brandFilters'){
+      b.className='logoBtn'+(key===current?' active':'');
+      b.append(brandButtonContent(key,label));
+    }else{
+      b.textContent=label;
+      b.className=key===current?'active':'';
+    }
+    b.onclick=()=>fn(key);
+    return b;
+  }));
+}
+
+function remember(){
+  saved[cat+form]=Object.fromEntries([...document.querySelectorAll('#dims input,#dims select,#options input,#options select')].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));
+}
+
+function rightWing(){return (cat==='k'||cat==='b')&&form==='L'&&$('wingSide')?.value==='right';}
+function regionFor(zone){
+  const n=id=>Number($(id)?.value||0);
+  const w=n('w'),d=n('d'),a=n('a'),b=n('b'),h=n('h'),j=n('j');
+  if(zone==='left') return [0,d,a,h-d];
+  if(zone==='right') return rightWing()?[w-a,d,a,h-d]:[w-b,d,b,j-d];
+  return [0,0,w,d];
+}
+
+function centerControl(prefix,both=true){
+  const zone=$(prefix+'Zone')?.value||'main';
+  const [, ,W,H]=regionFor(zone);
+  const turn=(+($(prefix+'Rot')?.value||0))%180!==0;
+  const cw=+( $(prefix+'W')?.value || 0 );
+  const ch=+( $(prefix+'D')?.value || 0 );
+  if(both && $(prefix+'X')) $(prefix+'X').value=Math.max(0,Math.round((W-(turn?ch:cw))/2));
+  if($(prefix+'Y')) $(prefix+'Y').value=Math.max(0,Math.round((H-(turn?cw:ch))/2));
+}
+
+function applyModel(reset,prefix='sink'){
+  const model=$(prefix==='sink'?'model':'model2').value;
+  if(mat.type==='quartz'){for(const suffix of ['W','D']){const e=$(prefix+suffix);e.readOnly=false;e.min=1;e.removeAttribute('max');}return;}
+  const m=sinkSpecs[model];
+  for(const [id,i,range] of [[prefix+'W',0,m[5]],[prefix+'D',1,m[6]]]){
+    const e=$(id);
+    if(!e) continue;
+    e.readOnly=!range;
+    e.min=range?range[0]:m[i];
+    e.max=range?range[1]:m[i];
+    if(reset || !range) e.value=m[i];
+  }
+  if(reset && $(prefix+'Rot')) $(prefix+'Rot').value = model==='210' ? '180' : '0';
+}
+
+function applyHobType(reset){
+  const type=hobTypes[$('hobType')?.value||'4'] || hobTypes['4'];
+  if($('hobW')){ $('hobW').min=200; if(reset || !$('hobW').value) $('hobW').value=type.w; }
+  if($('hobD')){ $('hobD').min=200; if(reset || !$('hobD').value) $('hobD').value=type.d; }
+}
+
+function syncMountMode(prefix, mode){
+  const base=$(prefix), integ=$(prefix+'Int'), under=$(prefix+'Under');
+  if(!base || !integ || !under) return;
+  const v=$(prefix+'Vessel');
+  if(mode==='vessel'&&v?.checked){integ.checked=false;under.checked=false;}
+  if(v&&((mode==='int'&&integ.checked)||(mode==='under'&&under.checked)))v.checked=false;
+  if(mode==='int' && integ.checked) under.checked=false;
+  if(mode==='under' && under.checked) integ.checked=false;
+  base.checked=integ.checked||under.checked||vessel(prefix);
+  const row=$(prefix+'FinishRow');
+  if(row){ row.hidden=!under.checked; row.style.display=under.checked?'block':'none'; }
+  const details=$(prefix+'Details');
+  if(details) details.hidden=!base.checked;
+}
+
+function bindPositionControls(prefix){
+  if(!$(prefix+'Zone')) return;
+  $(prefix+'Zone').oninput=()=>{
+    if($(prefix+'Rot')) $(prefix+'Rot').value=String((($(prefix+'Zone').value==='main'?0:90)+((mat.type!=='quartz')&&$(prefix==='sink'?'model':'model2')?.value==='210'&&prefix!=='hob'?180:0))%360);
+    centerControl(prefix);
+    draw();
+  };
+  if($(prefix+'Center')) $(prefix+'Center').onclick=()=>{ centerControl(prefix); draw(); };
+}
+
+function catalog(){
+  const q=$('search').value.normalize('NFC').toUpperCase().replace(/М/g,'M').replace(/[^\p{L}\p{N}]/gu,'');
+  const normalize=v=>String(v||'').normalize('NFC').toUpperCase().replace(/М/g,'M').replace(/[^\p{L}\p{N}]/gu,'');
+  buttons('materialTypes',{acrylic:'Акрил',quartz:'Кварц'},materialType,k=>{materialType=k;brandFilter=mat.type===k?mat.brand:(sources.find(x=>x.type===k)?.brand||'');seriesFilter='';if(mat.type!==k){const next=materials.find(m=>m.type===k);if(next){mat=next;materialMount(true);draw();loadStone(mat);}}catalog();});
+  const available=sources.filter(x=>materialType==='all'||x.type===materialType);
+  if(!available.some(x=>x.brand===brandFilter))brandFilter=available[0]?.brand||'';
+  buttons('brandFilters',Object.fromEntries(available.map(x=>[x.brand,x.brand])),brandFilter,k=>{brandFilter=k;seriesFilter='';catalog();});
+  const pool=materials.filter(m=>(materialType==='all'||m.type===materialType)&&(!brandFilter||m.brand===brandFilter));
+  const series=[...new Set(pool.map(m=>m.series).filter(Boolean))].sort();
+  $('seriesFilter').replaceChildren(new Option('Все серии',''),...series.map(v=>new Option('Серия '+v,v)));$('seriesFilter').value=seriesFilter;$('seriesFilter').hidden=!series.length;
+  const list=pool.filter(m=>(!seriesFilter||m.series===seriesFilter)&&(!q||normalize(m.code).includes(q)||normalize(m.name).includes(q)||normalize(m.brand+' '+m.code).includes(q)));
+  $('count').textContent=` ${list.length} материалов`;
+  const nodes=[];let last='';for(const m of list){const group=m.brand+(m.series?' · Серия '+m.series:'');if(group!==last){const h=document.createElement('div');h.className='seriesTitle';h.textContent=group;nodes.push(h);last=group;}
+    const b=document.createElement('button');b.className='swatch'+(m===mat?' selected':'');b.title=m.brand+' '+m.code+' '+(m.name||'');
+    const img=document.createElement('img');img.src=m.thumb;img.loading='lazy';img.alt=m.code;
+    const code=document.createElement('strong');code.textContent=m.code;const name=document.createElement('span');name.textContent=m.name||'Название не указано';b.append(img,code,name);
+    const hover=$('stoneHover');const show=()=>{setSlabImage(hover.querySelector('img'),m);hover.querySelector('div').textContent=b.title;const r=b.getBoundingClientRect();hover.style.left=Math.max(4,Math.min(innerWidth-Math.min(340,innerWidth*.85)-8,r.right+8))+'px';hover.style.top=Math.max(4,Math.min(innerHeight-260,r.top))+'px';hover.hidden=false;};
+    b.onmouseenter=show;b.onfocus=show;b.onmouseleave=b.onblur=()=>hover.hidden=true;
+    b.onclick=()=>{hover.hidden=true;const changed=mat.type!==m.type;mat=m;if(changed)materialMount(true);catalog();draw();loadStone(m);};nodes.push(b);
+  }$('catalog').replaceChildren(...nodes);
+}
+$('seriesFilter').onchange=()=>{seriesFilter=$('seriesFilter').value;catalog();};
+
+const massimo={"tondo": {"id": "tondo", "name": "Tondo", "brand": "Massimo", "type": "vessel", "shape": "round-cylinder", "width_mm": 380, "depth_mm": 380, "height_mm": 120, "drain_position": "center", "drain_diameter_mm": null, "mount_type": "countertop", "card_url": "cards/tondo_d.webp", "render_url": "renders/tondo_2.webp", "price": null, "available_colors": null, "active": true, "card": "assets/54b1b6c1100c81c91e7b.webp", "render": "assets/9c5224216cf0d7e7b1e4.webp"}, "esfera": {"id": "esfera", "name": "Esfera", "brand": "Massimo", "type": "vessel", "shape": "round-bowl", "width_mm": 400, "depth_mm": 400, "height_mm": 130, "drain_position": "center", "drain_diameter_mm": null, "mount_type": "countertop", "card_url": "cards/esfera_d.webp", "render_url": "renders/esfera_2.webp", "price": null, "available_colors": null, "active": true, "card": "assets/3a1516e97dd7595b4407.webp", "render": "assets/32321662d1b247c9cde2.webp"}, "grazia": {"id": "grazia", "name": "Grazia", "brand": "Massimo", "type": "vessel", "shape": "oval-raised-ends", "width_mm": 540, "depth_mm": 360, "height_mm": 160, "drain_position": "center", "drain_diameter_mm": null, "mount_type": "countertop", "card_url": "cards/grazia_d.webp", "render_url": "renders/grazia_2.webp", "price": null, "available_colors": null, "active": true, "card": "assets/ab76bfc785aaf8be93b7.webp", "render": "assets/5e2c5dbf81d988210d58.webp"}, "lusso": {"id": "lusso", "name": "Lusso", "brand": "Massimo", "type": "vessel", "shape": "oval-raised-ends", "width_mm": 540, "depth_mm": 360, "height_mm": 160, "drain_position": "center", "drain_diameter_mm": null, "mount_type": "countertop", "card_url": "cards/lusso_d.webp", "render_url": "renders/lusso_2.webp", "price": null, "available_colors": null, "active": true, "card": "assets/63aec90804c2eb11c192.webp", "render": "assets/59345a69e994a41dcde0.webp"}, "lussoduo": {"id": "lussoduo", "name": "Lusso Duo", "brand": "Massimo", "type": "vessel", "shape": "asymmetric-wave", "width_mm": 535, "depth_mm": 385, "height_mm": 150, "drain_position": "center", "drain_diameter_mm": null, "mount_type": "countertop", "card_url": "cards/lussoduo_d.webp", "render_url": "renders/lussoduo_2.webp", "price": null, "available_colors": null, "active": true, "card": "assets/73abf609294bed526669.webp", "render": "assets/740c70246d10cfff1a39.webp"}, "ovale": {"id": "ovale", "name": "Ovale", "brand": "Massimo", "type": "vessel", "shape": "oval-bowl", "width_mm": 540, "depth_mm": 360, "height_mm": 150, "drain_position": "center", "drain_diameter_mm": null, "mount_type": "countertop", "card_url": "cards/ovale_d.webp", "render_url": "renders/ovale_2.webp", "price": null, "available_colors": null, "active": true, "card": "assets/becbf23e4bbdf70b5117.webp", "render": "assets/40f4a7aee2d1b74d58b3.webp"}, "piazza": {"id": "piazza", "name": "Piazza", "brand": "Massimo", "type": "vessel", "shape": "rectangle", "width_mm": 460, "depth_mm": 300, "height_mm": 105, "drain_position": "center", "drain_diameter_mm": null, "mount_type": "countertop", "card_url": "cards/piazza_d.webp", "render_url": "renders/piazza_2.webp", "price": null, "available_colors": null, "active": true, "card": "assets/b22bce9e6dda97b7637c.webp", "render": "assets/e98020c444c4ced055cd.webp"}, "quattro": {"id": "quattro", "name": "Quattro", "brand": "Massimo", "type": "vessel", "shape": "rounded-rectangle-wave", "width_mm": 490, "depth_mm": 355, "height_mm": 140, "drain_position": "center", "drain_diameter_mm": null, "mount_type": "countertop", "card_url": "cards/quattro_d.webp", "render_url": "renders/quattro_2.webp", "price": null, "available_colors": null, "active": true, "card": "assets/4a6b7d5a7c8319d87521.webp", "render": "assets/239eaf062795d0094095.webp"}};
+const massimoLogo="assets/d73cce84f29f366450b9.webp";
+fetch('https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/bathroom-sinks/vessel/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(c=>{for(const m of c.items||[]){if(massimo[m.id])Object.assign(massimo[m.id],m,{card:massimo[m.id].card,render:massimo[m.id].render});}}).catch(()=>{});
+function openImageViewer(title,urls,filename='image.webp',slab=null){
+  const old=document.getElementById('imagePreviewDialog');if(old){old.close();old.remove();}
+  const dialog=document.createElement('dialog');dialog.id='imagePreviewDialog';dialog.setAttribute('aria-label',title);dialog.style.cssText='width:min(1100px,94vw);max-width:94vw;max-height:92vh;padding:0;border:1px solid #d1d5d1;border-radius:12px;background:#fff;color:#263832;box-shadow:0 18px 70px #0005;overflow:hidden';
+  const style=document.createElement('style');style.textContent='#imagePreviewDialog::backdrop{background:rgba(20,28,24,.65)} @media print{#imagePreviewDialog{display:none!important}}';dialog.append(style);
+  const bar=document.createElement('header');bar.style.cssText='background:white;padding:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #ddd';
+  const heading=document.createElement('strong');heading.textContent=title;heading.style.cssText='flex:1;min-width:130px';bar.append(heading);
+  const stage=document.createElement('div');stage.style.cssText='overflow:auto;max-height:calc(92vh - 115px);min-height:80px;background:#f4f5f3;padding:12px;box-sizing:border-box';
+  const im=document.createElement('img');im.alt=title;im.style.cssText='display:block;width:auto;height:auto;max-width:100%;max-height:calc(92vh - 145px);margin:auto;object-fit:contain;cursor:zoom-in';
+  let zoom=false;const toggle=()=>{zoom=!zoom;im.style.maxWidth=zoom?'none':'100%';im.style.maxHeight=zoom?'none':'calc(92vh - 145px)';im.style.cursor=zoom?'zoom-out':'zoom-in';stage.scrollTop=stage.scrollLeft=0;};im.onclick=toggle;
+  function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='padding:8px 12px;border:1px solid #ccc;border-radius:7px;background:white;color:#263832;cursor:pointer';b.onclick=fn;bar.append(b);return b;}
+  btn('Увеличить / вписать',toggle);const save=btn('Скачать',async()=>{try{const r=await fetch(im.src);if(!r.ok)throw Error();downloadBlob(await r.blob(),filename);}catch(e){status.textContent='Не удалось скачать. Используйте меню сохранения изображения.';}});save.disabled=true;btn('Закрыть ×',()=>dialog.close());
+  const status=document.createElement('div');status.style.cssText='text-align:center;padding:6px;color:#666;font-size:12px';status.textContent='Загрузка изображения…';stage.append(im);dialog.append(bar,status,stage);document.body.append(dialog);
+  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  let i=0;const candidates=urls.filter(Boolean).map(u=>new URL(u,location.href).href);im.onload=()=>{save.disabled=false;status.textContent=slab?(i===candidates.length-1?'Рабочая текстура (если оригинал недоступен)':'Оригинальная фотография листа'):'';};im.onerror=()=>{save.disabled=true;if(++i<candidates.length)im.src=candidates[i];else status.textContent='Не удалось загрузить изображение';};if(candidates.length)im.src=candidates[0];else status.textContent='Изображение отсутствует';dialog.showModal();
+}
+
+function vesselFinishText(v){return v==='stone'?'в цвет изделия':'белая';}
+function vessel(p){return !!$(p+'Vessel')?.checked;}
+function vesselModel(p){return massimo[$(p+'VModel')?.value]||massimo.tondo;}
+function vesselUI(p){const m=vesselModel(p);return `<div id="${p}VPanel" hidden><img src="${massimoLogo}" style="width:125px;max-width:100%;margin:10px 0" alt="Massimo"><label>Модель Massimo<select id="${p}VModel">${Object.values(massimo).map(m=>`<option value="${m.id}">${m.name}</option>`).join('')}</select></label><label style="margin-top:8px">Цвет раковины<select id="${p}VFinish" style="width:100%"><option value="white">Белая</option><option value="stone">В цвет изделия</option></select></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><img id="${p}VCard" style="width:100%;height:100px;object-fit:contain;cursor:zoom-in"><img id="${p}VRender" style="width:100%;height:100px;object-fit:contain;cursor:zoom-in"></div><p id="${p}VHeight" class="hint"></p></div>`;}
+function syncVessel(p){const m=vesselModel(p),on=vessel(p),panel=$(p+'VPanel');if(!panel)return;panel.hidden=!on; if(!on)return;for(const [k,v] of [['W',m.width_mm],['D',m.depth_mm]]){const e=$(p+k);e.value=v;e.min=v;e.max=v;e.readOnly=true;}for(const [k,url] of [['VCard',m.card],['VRender',m.render]]){const e=$(p+k);if(e.src!==url)e.src=url;e.onclick=()=>openImageViewer('Massimo '+m.name+(k==='VCard'?' — чертёж':' — интерьер'),[url],m.id+'-'+k+'.webp');}$(p+'VHeight').textContent=`${m.width_mm} × ${m.depth_mm} × ${m.height_mm} мм · ${vesselFinishText($(p+'VFinish')?.value||'white')}`;}
+
+function setup(){
+  buttons('cats',cats,cat,k=>{remember(); cat=k; form='rect'; setup();});
+  buttons('forms',forms[cat],form,k=>{remember(); form=k; setup();});
+
+  const f=[['w',form==='ears'?'Ширина проёма':'Длина',cat==='k'?3000:cat==='b'?1200:1500],['d','Глубина',cat==='k'?600:cat==='b'?500:300]];
+  if(form==='L'||form==='U') f.push(['h',(cat==='k'||cat==='b')&&form==='L'?'Длина крыла':'Левое крыло',2000],['a','Глубина крыла',600]);
+  if(form==='U') f.push(['j','Правое крыло',1800],['b','Глубина крыла справа',600]);
+  if(form==='ears') f.push(['l','Выступ слева',50],['r','Выступ справа',50],['f','Глубина выступа',80]);
+  f.push(['thickness','Толщина изделия, мм',mat.type==='quartz'?20:24]);
+  $('dims').innerHTML=f.map(([k,n,v])=>`<label>${n}<input id="${k}" type="number" min="${k==='thickness'?1:0}" ${k==='thickness'?'max="300"':''} value="${v}"></label>`).join('');
+
+  if((cat==='k'||cat==='b')&&form==='L') $('dims').insertAdjacentHTML('afterbegin','<label>Сторона крыла<select id="wingSide"><option value="left">Левое крыло</option><option value="right">Правое крыло</option></select></label>');
+  if(cat==='w'){
+    $('options').innerHTML='';
+  } else {
+    const zoneOptions=`<option value="main">Основная часть</option>${['L','U'].includes(form)?'<option value="left">Левое крыло</option>':''}${form==='U'?'<option value="right">Правое крыло</option>':''}`;
+    $('options').innerHTML=`
+      <h2>Дополнительно</h2>
+      <label class="mountOption"><input id="wall" type="checkbox"> Стеновая панель</label>
+      <div id="wallDetails" hidden><label>Высота панели, мм<input id="wallHeight" type="number" min="1" max="2000" value="200"></label><label>Толщина панели, мм<input id="wallThick" type="number" min="1" max="100" value="12"></label><div style="margin:12px 0 6px;font-weight:600">Расположение панели</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;align-items:center;text-align:center"><label class="mountOption" style="grid-column:2;justify-content:center"><input id="wallBack" type="checkbox" checked> Сзади</label><label class="mountOption" style="grid-column:1;grid-row:2;justify-content:center"><input id="wallLeft" type="checkbox"> Слева</label><div style="grid-column:2;grid-row:2"><svg viewBox="0 0 100 66" width="100%" aria-label="Схема расположения панелей"><rect x="12" y="12" width="76" height="44" rx="3" fill="#dedbd4" stroke="#a5a59e"/><path id="wallMapBack" d="M12 12H88" stroke="#52675d" stroke-width="6" stroke-linecap="round"/><path id="wallMapLeft" d="M12 12V56" stroke="#b8bab5" stroke-width="6" stroke-linecap="round"/><path id="wallMapRight" d="M88 12V56" stroke="#b8bab5" stroke-width="6" stroke-linecap="round"/></svg></div><label class="mountOption" style="grid-column:3;grid-row:2;justify-content:center"><input id="wallRight" type="checkbox"> Справа</label></div><p class="hint">Выберите одну или несколько сторон. Панели из выбранного камня.</p></div>
+      <input id="sink" type="checkbox" hidden>
+      <div style="margin:10px 0 6px;font-weight:600">Мойка / раковина</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><label class="mountOption"><input id="sinkInt" type="checkbox"> ${cat==='b'?'Интегрированная раковина':'Интегрированная мойка'}</label><label class="mountOption"><input id="sinkUnder" type="checkbox"> ${cat==='b'?'Подстольная раковина':'Мойка подстольного монтажа'}</label></div>
+      <div id="sinkDetails"><label id="sinkFinishRow" hidden style="margin:8px 0">Цвет чаши<select id="sinkFinish" style="width:100%"><option value="white">Белый</option><option value="black">Чёрный</option><option value="steel">Нержавеющая сталь</option></select></label>
+        <label>Модель мойки<select id="model" style="width:100%">${models[cat].map(m=>`<option ${m==='413'?'selected':''} value="${m}">${m}</option>`).join('')}</select></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+          <a id="sinkLink" target="_blank" rel="noopener"><img id="sinkPhoto" style="width:100%;height:95px;object-fit:contain" alt="Фото модели"></a>
+          <a id="drawLink" target="_blank" rel="noopener"><img id="sinkDraw" style="width:100%;height:95px;object-fit:contain" alt="Чертёж модели"></a>
+        </div>
+        <div class="fields">
+          <label>Ширина чаши, мм<input id="sinkW" type="number" min="1" value="${cat==='k'?500:450}"></label>
+          <label>Глубина чаши, мм<input id="sinkD" type="number" min="1" value="${cat==='k'?400:350}"></label>
+        </div>
+        <label style="display:block;margin:10px 0">Расположение мойки<select id="sinkZone" style="width:100%">${zoneOptions}</select></label>
+        <div class="fields">
+          <label>Отступ слева, мм<input id="sinkX" type="number" min="0" value="${cat==='k'?(form==='L'?700:350):150}"></label>
+          <label>Отступ сзади, мм<input id="sinkY" type="number" min="0" value="${cat==='b'?100:60}"></label>
+          <label>Поворот<select id="sinkRot" style="width:100%"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+          <button id="sinkCenter" type="button">По центру</button>
+        </div>
+        <p id="sinkLimits" class="hint"></p><p id="sinkFront" class="hint" style="font-weight:600;color:#355f46" aria-live="polite"></p>
+        <p class="hint">Размеры по чертежу модели. Для изделий на заказ доступны изменяемые размеры. Визуализация приближённая.</p>
+      </div>
+      ${cat==='k'?`<input id="sink2" type="checkbox" hidden>
+      <div style="margin:12px 0 6px;font-weight:600">Вторая мойка / раковина</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><label class="mountOption"><input id="sink2Int" type="checkbox"> Вторая интегрированная</label><label class="mountOption"><input id="sink2Under" type="checkbox"> Вторая подстольная</label></div>
+      <div id="sink2Details" hidden><label id="sink2FinishRow" hidden style="margin:8px 0">Цвет чаши<select id="sink2Finish" style="width:100%"><option value="white">Белый</option><option value="black">Чёрный</option><option value="steel">Нержавеющая сталь</option></select></label>
+        <label>Модель второй чаши<select id="model2" style="width:100%">${models[cat].map(m=>`<option ${m===(cat==='k'?'300':'201')?'selected':''} value="${m}">${m}</option>`).join('')}</select></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
+          <a id="sink2Link" target="_blank" rel="noopener"><img id="sink2Photo" style="width:100%;height:95px;object-fit:contain" alt="Фото модели"></a>
+          <a id="drawLink2" target="_blank" rel="noopener"><img id="sink2Draw" style="width:100%;height:95px;object-fit:contain" alt="Чертёж модели"></a>
+        </div>
+        <div class="fields">
+          <label>Ширина чаши, мм<input id="sink2W" type="number" min="1" value="${cat==='k'?500:450}"></label>
+          <label>Глубина чаши, мм<input id="sink2D" type="number" min="1" value="${cat==='k'?400:350}"></label>
+        </div>
+        <label style="display:block;margin:10px 0">Расположение второй чаши<select id="sink2Zone" style="width:100%">${zoneOptions}</select></label>
+        <div class="fields">
+          <label>Отступ слева, мм<input id="sink2X" type="number" min="0" value="${cat==='k'?850:700}"></label>
+          <label>Отступ сзади, мм<input id="sink2Y" type="number" min="0" value="${cat==='b'?100:60}"></label>
+          <label>Поворот<select id="sink2Rot" style="width:100%"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+          <button id="sink2Center" type="button">По центру</button>
+        </div>
+        <p id="sink2Limits" class="hint"></p><p id="sink2Front" class="hint" style="font-weight:600;color:#355f46" aria-live="polite"></p>
+        <p class="hint">Размеры по чертежу модели. Для изделий на заказ доступны изменяемые размеры. Визуализация приближённая.</p>
+      </div>
+      `:''}
+      ${cat==='k'?`
+        <label><input id="hob" type="checkbox"> Варочная панель</label>
+        <div id="hobDetails" hidden>
+          <label style="display:block;margin:10px 0">Тип панели<select id="hobType" style="width:100%"><option value="4">4 конфорки</option><option value="3">3 конфорки</option><option value="domino">Домино · 2 конфорки</option></select></label>
+          <div class="fields">
+            <label>Ширина панели, мм<input id="hobW" type="number" min="200" value="560"></label>
+            <label>Глубина панели, мм<input id="hobD" type="number" min="200" value="490"></label>
+          </div>
+          <label style="display:block;margin:10px 0">Участок столешницы<select id="hobZone" style="width:100%">${zoneOptions}</select></label>
+          <div id="hobMap" style="margin:8px 0;display:flex;gap:6px;flex-wrap:wrap"></div>
+          <div class="fields">
+            <label><span id="hobXLabel">Отступ слева, мм</span><input id="hobX" type="number" min="0" value="1800"></label>
+            <label><span id="hobYLabel">Отступ сзади, мм</span><input id="hobY" type="number" min="0" value="55"></label>
+            <label>Поворот<select id="hobRot" style="width:100%"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+            <button id="hobCenter" type="button">По центру</button>
+          </div>
+          <p id="hobLimits" class="hint"></p>
+          <p class="hint">Можно выбрать 4-конфорочную, 3-конфорочную или domino-панель и независимо выставить её положение.</p>
+        </div>`:''}
+    `;
+  }
+
+  if(cat==='b')for(const p of ['sink']){const u=$(p+'Under');u.closest('label').insertAdjacentHTML('afterend',`<label class="mountOption"><input id="${p}Vessel" type="checkbox"> Настольная Massimo</label>`);$(p+'Details').insertAdjacentHTML('afterbegin',vesselUI(p));}
+  for(const [k,v] of Object.entries(saved[cat+form]||{})){
+    if($(k)){
+      if($(k).type==='checkbox') $(k).checked=v;
+      else $(k).value=v;
+    }
+  }
+
+  function updateWingZones(){
+    if(!$('wingSide')) return;
+    const side=$('wingSide').value;
+    for(const prefix of ['sink','sink2','hob']){
+      const z=$(prefix+'Zone'); if(!z) continue;
+      const o=z.options[1]; const selected=z.selectedIndex===1;
+      o.value=side; o.textContent=side==='right'?'Правое крыло':'Левое крыло';
+      if(selected) z.selectedIndex=1;
+    }
+  }
+  updateWingZones();
+  for(const prefix of ['sink','sink2','hob']){const z=$(prefix+'Zone');if($('wingSide')&&z&&saved[cat+form]?.[prefix+'Zone']&&saved[cat+form][prefix+'Zone']!=='main') z.selectedIndex=1;}
+  document.querySelectorAll('#dims input,#options input,#options select').forEach(e=>e.oninput=draw);
+  if($('wingSide')) $('wingSide').oninput=()=>{updateWingZones();if($('hobZone')) $('hobZone').refreshZone?.();draw();};
+  for(const prefix of ['sink','sink2']) for(const [suffix,mode] of [['Int','int'],['Under','under'],['Vessel','vessel']]) if($(prefix+suffix)) $(prefix+suffix).oninput=()=>{syncMountMode(prefix,mode);if(!vessel(prefix))applyModel(true,prefix);draw();};
+
+  if(cat==='b')for(const p of ['sink','sink2'])for(const id of ['VModel','VFinish'])if($(p+id))$(p+id).oninput=()=>{syncVessel(p);draw();};
+  if($('model')){
+    $('model').oninput=()=>{ applyModel(true); draw(); };
+    applyModel(!saved[cat+form]);
+    bindPositionControls('sink');
+    if(!saved[cat+form] && cat!=='b') centerControl('sink', false);
+  }
+  if($('model2')){
+    $('model2').oninput=()=>{applyModel(true,'sink2');draw();};
+    applyModel(!saved[cat+form],'sink2');
+    bindPositionControls('sink2');
+    if(!saved[cat+form] && cat!=='b') centerControl('sink2',false);
+  }
+  if($('hob')){
+    $('hobType').oninput=()=>{ applyHobType(true); const [,,rw,rh]=regionFor($('hobZone').value); const turn=+$('hobRot').value%180!==0; if(+$('hobX').value+(turn?+$('hobD').value:+$('hobW').value)>rw || +$('hobY').value+(turn?+$('hobW').value:+$('hobD').value)>rh) centerControl('hob'); draw(); };
+    applyHobType(!saved[cat+form]);
+    bindPositionControls('hob');
+    const zoneLabels={main:'Основная часть',left:'Левое крыло',right:'Правое крыло'};
+    const refreshZone=()=>{ const zone=$('hobZone').value; buttons('hobMap',Object.fromEntries([...$('hobZone').options].map(o=>[o.value,zoneLabels[o.value]])),zone,v=>{ $('hobZone').value=v; $('hobZone').oninput(); }); $('hobXLabel').textContent=zone==='main'?'Отступ слева, мм':'Поперёк крыла, мм'; $('hobYLabel').textContent=zone==='main'?'Отступ сзади, мм':'Вдоль крыла от стыка, мм'; };
+    $('hobZone').refreshZone=refreshZone; const oldZone=$('hobZone').oninput; $('hobZone').oninput=()=>{oldZone();refreshZone();}; refreshZone();
+    if(!saved[cat+form]) centerControl('hob', false);
+  }
+  materialMount(!saved[cat+form]);
+  draw();
+}
+
+const textureDefaults={acrylic:[3500,760],quartz:[3050,1400]};
+const textureAdjustments=new Map();
+function textureSize(m,ratio){
+ const nominal=textureDefaults[m.type]||textureDefaults.acrylic;
+ const custom=m.texture_dimensions_mm;
+ const [w,h]=Array.isArray(custom)&&custom.length===2&&custom.every(v=>Number.isFinite(+v)&&+v>0)?custom.map(Number):nominal;
+ if(!Number.isFinite(ratio)||ratio<=0)return [w,h];
+ // Fit the photograph inside the nominal sheet, preserving its aspect ratio.
+ const tw=Math.min(w,h*ratio);return [tw,tw/ratio];
+}
+function syncTextureControls(){const v=textureAdjustments.get(mat.url)||100;$('textureScale').value=v;$('texturePercent').textContent=v+'%';}
+function effectiveSinkModel(prefix){return mat.type==='quartz'?(cat==='b'?'quartzBath':'quartzKitchen'):$(prefix==='sink'?'model':'model2').value;}
+let thicknessMaterialType=mat.type;
+function materialMount(force=false){
+  const q=mat.type==='quartz', generic=q;
+  if(thicknessMaterialType!==mat.type){
+    thicknessMaterialType=mat.type;
+    if($('thickness')) $('thickness').value=q?20:24;
+    for(const state of Object.values(saved)) delete state.thickness;
+  }
+  if($('exportSinks')){$('exportSinks').closest('label').style.display=generic&&!vessel('sink')&&!vessel('sink2')?'none':'';}
+  for(const prefix of ['sink','sink2']){
+  const i=$(prefix+'Int'),u=$(prefix+'Under');if(!i||!u)continue;
+  const active=i.checked||u.checked||vessel(prefix);
+  const hide=generic||vessel(prefix);
+     i.disabled=q;i.closest('label').hidden=q;i.closest('label').style.display=q?'none':'block';
+   const model=$(prefix==='sink'?'model':'model2'), photo=$(prefix==='sink'?'sinkLink':'sink2Link');
+   if(model&&photo){
+    model.closest('label').hidden=hide;model.closest('label').style.display=hide?'none':'';
+    photo.parentElement.hidden=hide;photo.parentElement.style.display=hide?'none':'grid';
+    if(generic){for(const suffix of ['W','D']){const e=$(prefix+suffix);e.readOnly=false;e.min=1;e.removeAttribute('max');}model.dataset.quartz='1';}
+    else if(model.dataset.quartz==='1'){delete model.dataset.quartz;applyModel(false,prefix);}
+   }
+   const details=$(prefix+'Details');const hint=details?.querySelector('p.hint:last-child');if(hint)hint.textContent=vessel(prefix)?'Габариты модели фиксированы. Визуализация приближённая.':generic?'Условная форма подстольной чаши. Укажите размеры выбранной мойки.':'Размеры по чертежу модели. Для изделий на заказ доступны изменяемые размеры. Визуализация приближённая.';
+  if(vessel(prefix)){i.checked=false;u.checked=false;}else if(q&&i.checked){i.checked=false;u.checked=true;}
+  if(force&&prefix==='sink'&&!vessel(prefix)){i.checked=!q;u.checked=q;}
+  if(!active&&prefix==='sink2'){i.checked=false;u.checked=false;}
+  syncMountMode(prefix);syncVessel(prefix);
+ }
+}
+function draw(){
+  materialMount();
+  syncTextureControls();
+  const [baseTileW,baseTileH]=textureSize(mat,mat.imageRatio);
+  const factor=(textureAdjustments.get(mat.url)||100)/100;
+  const tileW=baseTileW*factor,tileH=baseTileH*factor;
+  for(const prefix of ['sink','sink2']) syncMountMode(prefix);
+  if($('model')){
+    const m=$('model').value;
+    const u=base+'#mojki/'+(cat==='k'?'kuhnya':'vannaya')+'/model-'+m;
+    $('sinkDetails').hidden=!$('sink').checked;
+    $('sinkLink').href=u;
+    $('drawLink').href=sinkDrawings[m];
+    $('sinkLink').onclick=e=>{e.preventDefault();openImageViewer('Модель '+m+' — фото',[sinkPhotos[m]],m+'-photo.jpg');};
+    $('drawLink').onclick=e=>{e.preventDefault();openImageViewer('Модель '+m+' — чертёж',[sinkDrawings[m]],m+'-drawing.jpg');};
+    for(const [id,url] of [['sinkPhoto',sinkPhotos[m]],['sinkDraw',sinkDrawings[m]]]){
+      if($(id).getAttribute('src')!==url) $(id).src=url;
+    }
+  }
+  if($('model2')){
+    const m=$('model2').value;
+    $('sink2Details').hidden=!$('sink2').checked;
+    $('sink2Link').href=base+'#mojki/'+(cat==='k'?'kuhnya':'vannaya')+'/model-'+m;
+    $('drawLink2').href=sinkDrawings[m];
+    $('sink2Link').onclick=e=>{e.preventDefault();openImageViewer('Модель '+m+' — фото',[sinkPhotos[m]],m+'-photo.jpg');};
+    $('drawLink2').onclick=e=>{e.preventDefault();openImageViewer('Модель '+m+' — чертёж',[sinkDrawings[m]],m+'-drawing.jpg');};
+    for(const [id,url] of [['sink2Photo',sinkPhotos[m]],['sink2Draw',sinkDrawings[m]]]) if($(id).getAttribute('src')!==url) $(id).src=url;
+  }
+  for(const prefix of ['sink','sink2']) syncMountMode(prefix);
+  if($('hobDetails')) $('hobDetails').hidden=!$('hob').checked; if($('wallDetails')) $('wallDetails').hidden=!$('wall').checked;
+
+  buttons('views',{'3d':'Объёмный вид','2d':'Эскиз с размерами'},view,v=>{view=v; draw();});
+
+  const n=id=>Number($(id)?.value||0);
+  const w=n('w'),d=n('d'),h=n('h'),a=n('a'),j=n('j'),b=n('b'),l=n('l'),r=n('r'),f=n('f');
+  const thickness=n('thickness');
+  const wallBack=!!$('wallBack')?.checked,wallLeft=!!$('wallLeft')?.checked,wallRight=!!$('wallRight')?.checked;
+  const wallEnabled=!!$('wall')?.checked, wall=wallEnabled&&(wallBack||wallLeft||wallRight), wallHeight=wall?n('wallHeight'):0, wallThick=wall?n('wallThick'):0;
+  for(const [id,on] of [['wallMapBack',wallBack],['wallMapLeft',wallLeft],['wallMapRight',wallRight]]) if($(id)) $(id).setAttribute('stroke',on?'#52675d':'#b8bab5');
+  const bad=(wall&&(wallHeight<1||wallHeight>2000||wallThick<1||wallThick>100||wallThick>=d))||thickness<1||thickness>300||w<=0||d<=0||[...document.querySelectorAll('#dims input')].some(e=>!e.value||!Number.isFinite(+e.value)||+e.value<0)||(['L','U'].includes(form)&&(h<=d||a<=0||a>=w))||(form==='U'&&(j<=d||b<=0||a+b>=w))||(form==='ears'&&(f<=0||f>d));
+  $('error').textContent=bad?'Проверьте размеры.':wallEnabled&&!wall?'Выберите сторону стеновой панели. Столешница показана без панели.':'';
+  $('pdf').disabled=$('save').disabled=$('print').disabled=bad;
+  const chosenBrand=$('chosenBrand'); chosenBrand.replaceChildren(); if(brandLogos[mat.brand]){const img=document.createElement('img'); img.src=brandLogos[mat.brand]; img.alt=mat.brand; img.dataset.brand=mat.brand; chosenBrand.append(img);} else {chosenBrand.textContent=mat.brand;} $('chosen').textContent=mat.code+(mat.name?' · '+mat.name:'');
+  if(bad){ $('drawing').innerHTML=''; $('area').textContent='—'; return; }
+
+  let p=[[0,0],[w,0],[w,d],[0,d]],area=w*d;
+  if(form==='L'){ p=rightWing()?[[0,0],[w,0],[w,h],[w-a,h],[w-a,d],[0,d]]:[[0,0],[w,0],[w,d],[a,d],[a,h],[0,h]]; area+=a*(h-d); }
+  if(form==='U'){ p=[[0,0],[w,0],[w,j],[w-b,j],[w-b,d],[a,d],[a,h],[0,h]]; area+=a*(h-d)+b*(j-d); }
+  if(form==='ears'){ p=[[0,0],[w,0],[w,d-f],[w+r,d-f],[w+r,d],[-l,d],[-l,d-f],[0,d-f]]; area+=(l+r)*f; }
+  $('area').textContent=(area/1e6).toLocaleString('ru-RU',{maximumFractionDigits:3})+' м²';
+
+  const minX=Math.min(...p.map(v=>v[0])), maxX=Math.max(...p.map(v=>v[0])), H=Math.max(...p.map(v=>v[1]));
+  const iso=view==='3d';
+  const project=(x,y)=>iso?[0.92*x+0.5*y,-0.26*x+0.52*y]:[x,y];
+  const raw=p.map(v=>project(...v));
+  const xs=raw.map(v=>v[0]), ys=raw.map(v=>v[1]);
+  const x0=Math.min(...xs), y0=Math.min(...ys), ww=Math.max(...xs)-x0, hh=Math.max(...ys)-y0;
+  const vesselH=Math.max(0,...['sink','sink2'].filter(vessel).map(p=>vesselModel(p).id==='ovale'?120:vesselModel(p).height_mm));
+  const s=Math.min(565/ww,255/(hh+(iso?thickness+Math.max(wallHeight,vesselH):0)));
+  const edgeDepth=thickness*s;
+  const ox=(760-ww*s)/2-x0*s, oy=78+(255-hh*s-(iso?edgeDepth+Math.max(wallHeight,vesselH)*s:0))/2-y0*s+(iso?Math.max(wallHeight,vesselH)*s:0);
+  let P=(x,y,z=0)=>{ const v=project(x,y); return [ox+v[0]*s, oy+v[1]*s+z]; };
+  const points=(arr,z=0)=>arr.map(v=>P(...v,z).join(',')).join(' ');
+
+  let out=`<defs>
+    ${tileW && !$('oldScale')?.checked?`<image id="stoneSheet" href="${mat.texture}" width="${tileW}" height="${tileH}" preserveAspectRatio="none"/><pattern id="stone" patternUnits="userSpaceOnUse" width="${2*tileW}" height="${2*tileH}" x="0" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})"><use href="#stoneSheet"/><use href="#stoneSheet" transform="translate(${2*tileW} 0) scale(-1 1)"/><use href="#stoneSheet" transform="translate(0 ${2*tileH}) scale(1 -1)"/><use href="#stoneSheet" transform="translate(${2*tileW} ${2*tileH}) scale(-1 -1)"/></pattern>`:`<pattern id="stone" patternUnits="userSpaceOnUse" width="${Math.max(1,maxX-minX)}" height="${H}" x="${minX}" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})"><image href="${mat.texture}" x="0" y="0" width="${maxX-minX}" height="${H}" preserveAspectRatio="xMidYMid slice"/></pattern>`}
+    <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+    <linearGradient id="side" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+  </defs>
+  <rect width="760" height="440" fill="#f4f2ee"/>
+  <text x="24" y="31" font-size="13" fill="#52675d">АЗБУКА АКРИЛА · ${cats[cat]}</text>`;
+
+  const wallRuns=[];
+  if(wall){
+    if(wallBack) wallRuns.push([[0,0],[w,0]]);
+    if(wallLeft) wallRuns.push([[0,wallBack?wallThick:0],[0,['L','U'].includes(form)&&!rightWing()?h:d]]);
+    if(wallRight) wallRuns.push([[w,wallBack?wallThick:0],[w,rightWing()?h:form==='U'?j:d]]);
+  }
+  if(iso){
+    for(const [aa,bb] of wallRuns.filter(([aa,bb])=>aa[1]===bb[1])){const A=P(...aa),B=P(...bb),C=P(...bb,-wallHeight*s),D=P(...aa,-wallHeight*s);const dx=bb[0]-aa[0],dy=bb[1]-aa[1], len=Math.hypot(dx,dy);const id='wallPattern'+aa.join('_')+'_'+bb.join('_');out+=`<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="${tileW||3000}" height="${tileH||1200}" patternTransform="matrix(${(B[0]-A[0])/len} ${(B[1]-A[1])/len} 0 ${-s} ${A[0]} ${A[1]})"><image href="${mat.texture}" width="${tileW||3000}" height="${tileH||1200}" preserveAspectRatio="none"/></pattern></defs><polygon points="${[A,B,C,D].join(' ')}" fill="url(#${id})" stroke="#888" stroke-width=".7"/>`;const off=dy?[aa[0]===0?wallThick:-wallThick,0]:[0,wallThick];const E=P(aa[0]+off[0],aa[1]+off[1],-wallHeight*s),F=P(bb[0]+off[0],bb[1]+off[1],-wallHeight*s);out+=`<polygon points="${[D,C,F,E].join(' ')}" fill="url(#stone)" stroke="#888" stroke-width=".5"/>`;}
+    out+=`<polygon points="${points(p,edgeDepth+12)}" fill="#4c514c" opacity=".22" filter="url(#shadow)"/>`;
+    for(let i=0;i<p.length;i++){
+      const aa=p[i], bb=p[(i+1)%p.length];
+      const u=P(...aa), v=P(...bb), z=P(...bb,edgeDepth), t=P(...aa,edgeDepth);
+      if(v[0]<u[0]||bb[1]>aa[1]){
+        const face=[u,v,z,t].map(x=>x.join(',')).join(' ');
+        out+=`<polygon points="${face}" fill="url(#stone)" stroke="#777" stroke-width=".4"/><polygon points="${face}" fill="#000" opacity=".20"/>`;
+      }
+    }
+  }
+  out+=`<polygon points="${points(p)}" fill="url(#stone)" stroke="#777" stroke-width=".8"/>`;
+
+  if(wall&&!iso){for(const [aa,bb] of wallRuns){const dy=bb[1]-aa[1];const off=dy?[aa[0]===0?wallThick:-wallThick,0]:[0,wallThick];out+=`<polygon points="${points([aa,bb,[bb[0]+off[0],bb[1]+off[1]],[aa[0]+off[0],aa[1]+off[1]]])}" fill="url(#stone)" stroke="#888" stroke-width=".4"/>`;}}
+  function drawSink(cw,ch,model){
+    const m=sinkSpecs[model];
+    const type=m[3];
+    const isKitchen=cat==='k';
+    const oval=type.startsWith('oval');
+    const cx=cw/2, cy=ch/2;
+
+    // Dedicated sloping basins, based on the supplied 210/211 drawings.
+    if(model==='210'||model==='211'){
+      const rim=12, L=rim,R=cw-rim,T=rim,B=ch-rim;
+      const z=mm=>iso?mm*s*.55:0;
+      const poly=(v,shade=0)=>{const q=v.map(([x,y,d])=>P(x,y,z(d)).join(',')).join(' ');out+=`<polygon points="${q}" fill="url(#stone)"/>`+(shade?`<polygon points="${q}" fill="#000" opacity="${shade}"/>`:'');};
+      const edge=(a,b,color,width)=>{out+=`<path d="M${P(a[0],a[1],z(a[2]))} L${P(b[0],b[1],z(b[2]))}" stroke="${color}" stroke-width="${width}" fill="none" stroke-linecap="round"/>`;};
+      const clip=points([[0,0],[cw,0],[cw,ch],[0,ch]]);
+      const clipId='rampClip_'+Math.random().toString(36).slice(2,8);
+      out+=`<defs><clipPath id="${clipId}"><polygon points="${clip}"/></clipPath></defs><polygon points="${clip}" fill="url(#stone)"/><polygon points="${clip}" fill="none" stroke="#111" stroke-opacity=".42" stroke-width="1.1"/><g clip-path="url(#${clipId})">`;
+
+      if(model==='210'){
+        const zoneH=Math.min(120, ch*.34), seam=B-zoneH;
+        const high=26, mid=82, low=96;
+        poly([[L,T,0],[R,T,0],[R,B,0],[L,B,0]],.18);
+        poly([[L,T,0],[R,T,0],[R,T,high],[L,T,high]],.24);
+        poly([[L,T,0],[L,B,0],[L,B,low],[L,seam,mid],[L,T,high]],.15);
+        poly([[R,T,0],[R,B,0],[R,B,low],[R,seam,mid],[R,T,high]],.22);
+        poly([[L,T,high],[R,T,high],[R,seam,mid],[L,seam,mid]],.04);
+        poly([[L,seam,mid],[R,seam,mid],[R,B,low],[L,B,low]],.08);
+        poly([[L,B,0],[R,B,0],[R,B,low],[L,B,low]],.1);
+        edge([L,seam,mid],[R,seam,mid],'#6f7572',Math.max(1.2,2.2*s));
+
+        const insetX=Math.min(22,cw*.08), insetY=Math.min(16,zoneH*.22);
+        const x1=L+insetX, x2=R-insetX, y1=seam+insetY, y2=B-insetY;
+        const slotDepth=low-4;
+        const slotColor='#242726';
+        const slotW=Math.max(1.4,2.2*s);
+        edge([x1,y1,slotDepth],[x2,y1,slotDepth],slotColor,slotW);
+        edge([x1,y2,slotDepth],[x2,y2,slotDepth],slotColor,slotW);
+        edge([x1,y1,slotDepth],[x1,y2,slotDepth],slotColor,slotW);
+        edge([x2,y1,slotDepth],[x2,y2,slotDepth],slotColor,slotW);
+        if(iso){
+          const inner=[[x1,y1,slotDepth-1],[x2,y1,slotDepth-1],[x2,y2,slotDepth-1],[x1,y2,slotDepth-1]].map(v=>P(v[0],v[1],z(v[2])).join(',')).join(' ');
+          out+=`<polygon points="${inner}" fill="url(#stone)" opacity=".94"/>`;
+        } else {
+          const c=P(cw/2,(seam+B)/2);out+=`<circle cx="${c[0]}" cy="${c[1]}" r="${32.5*s}" fill="none" stroke="#555" stroke-width=".8" stroke-dasharray="3 2"/>`;
+        }
+        out+='</g>';return;
+      }
+
+      // 211: actual vertical opening beneath the shortened rear wall.
+      const floorBack=108, floorFront=24, gap=9, wallBottom=floorBack-gap;
+      poly([[L,T,0],[R,T,0],[R,B,0],[L,B,0]],.22);
+      poly([[L,T,0],[L,B,0],[L,B,floorFront],[L,T,floorBack]],.16);
+      poly([[R,T,0],[R,B,0],[R,B,floorFront],[R,T,floorBack]],.24);
+      poly([[L,T,floorBack],[R,T,floorBack],[R,B,floorFront],[L,B,floorFront]],.045);
+      poly([[L,T,0],[R,T,0],[R,T,wallBottom],[L,T,wallBottom]],.22);
+      const opening=[[L,T,wallBottom],[R,T,wallBottom],[R,T,floorBack],[L,T,floorBack]].map(([x,y,d])=>P(x,y,z(d)).join(',')).join(' ');
+      if(iso) out+=`<polygon points="${opening}" fill="#202320"/><path d="M${P(L,T,z(wallBottom))} L${P(R,T,z(wallBottom))}" stroke="#666" stroke-width=".5"/>`;
+      else edge([L,T,0],[R,T,0],'#202320',Math.max(1.4,gap*s));
+      poly([[L,B,0],[R,B,0],[R,B,floorFront],[L,B,floorFront]],.12);
+      out+='</g>';return;
+    }
+
+    // 205 / 205L: rectangular opening, cylindrical curved floor along width,
+    // straight longitudinal side walls, centered drain. No concentric shrinking.
+    if(model==='205'||model==='205L'){
+      const rim=8,L=rim,R=cw-rim,T=rim,B=ch-rim;
+      const z=mm=>iso?mm*s*.55:0;
+      const curve=u=>130*(1-Math.pow(Math.abs(2*u-1),2.6));
+      const q=(v)=>v.map(([x,y,d])=>P(x,y,z(d)).join(',')).join(' ');
+      const face=(v,shade)=>{const pts=q(v);out+=`<polygon points="${pts}" fill="url(#stone)"/>`+(shade>=0?`<polygon points="${pts}" fill="#000" opacity="${shade}"/>`:`<polygon points="${pts}" fill="#fff" opacity="${-shade}"/>`);};
+      const clip=points([[0,0],[cw,0],[cw,ch],[0,ch]]);
+      const scoopId="scoopClip_"+Math.random().toString(36).slice(2,8);
+      out+=`<defs><clipPath id="${scoopId}"><polygon points="${clip}"/></clipPath><linearGradient id="scoopBlack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#77797a"/><stop offset="1" stop-color="#202224"/></linearGradient></defs><polygon points="${clip}" fill="url(#stone)"/><g clip-path="url(#${scoopId})">`;
+      const N=64, profile=Array.from({length:N+1},(_,i)=>[L+(R-L)*i/N,curve(i/N)]);
+      if(iso) face([[L,T,0],[R,T,0],...profile.slice().reverse().map(([x,d])=>[x,T,d])],.25);
+      for(let i=0;i<N;i++){
+        const [x1,d1]=profile[i],[x2,d2]=profile[i+1];
+        const u=(i+.5)/N;
+        face([[x1,T,d1],[x2,T,d2],[x2,B,d2],[x1,B,d1]],.06+.15*Math.pow(1-u,2)-.05*u);
+      }
+      const ring=(r,fill,stroke)=>{const v=Array.from({length:64},(_,i)=>{const a=i*Math.PI/32,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);return [x,y,curve((x-L)/(R-L))]});out+=`<polygon points="${q(v)}" fill="${fill}" stroke="${stroke}" stroke-width=".6"/>`;};
+      ring(32.5,'#242626','#777');ring(27.5,'url(#scoopBlack)','#999');
+      if(iso) face([[L,B,0],[R,B,0],...profile.slice().reverse().map(([x,d])=>[x,B,d])],.12);
+      out+=`</g>`;
+      return;
+    }
+
+    function contour(inset,z){
+      const W=cw-2*inset, Hh=ch-2*inset;
+      const pts=[];
+      if(oval){
+        for(let i=0;i<96;i++){
+          const t=i*Math.PI*2/96;
+          pts.push(P(cx+W/2*Math.cos(t),cy+Hh/2*Math.sin(t),z));
+        }
+      } else {
+        const R=Math.max(0.5,Math.min(m[4]-inset,W/2,Hh/2));
+        for(const [xx,yy,t0] of [[cx+W/2-R,cy+Hh/2-R,0],[cx-W/2+R,cy+Hh/2-R,90],[cx-W/2+R,cy-Hh/2+R,180],[cx+W/2-R,cy-Hh/2+R,270]]){
+          for(let i=0;i<=16;i++){
+            const t=(t0+i*90/16)*Math.PI/180;
+            pts.push(P(xx+R*Math.cos(t),yy+R*Math.sin(t),z));
+          }
+        }
+      }
+      return pts.map(v=>v.join(',')).join(' ');
+    }
+
+    const depth=iso?m[2]*s*0.82:0;
+    const maxInset=Math.min(cw,ch)*(type==='oval'?0.39:type==='scoop'?0.34:type==='ramp'||type==='slot'?0.06:0.095);
+    const clipId='bowlClip_'+Math.random().toString(36).slice(2,8);
+
+    out+=`<defs>
+      <clipPath id="${clipId}"><polygon points="${contour(0,0)}"/></clipPath>
+      <linearGradient id="bowlLight" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#000" stop-opacity=".34"/><stop offset=".5" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+    </defs>
+    <polygon points="${contour(0,0)}" fill="url(#stone)"/>
+    <polygon points="${contour(0,0)}" fill="none" stroke="#101312" stroke-opacity=".45" stroke-width="1.2"/>
+    <polygon points="${contour(Math.max(0.5,Math.min(cw,ch)*0.012),0)}" fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="1"/>
+    
+    <g clip-path="url(#${clipId})">
+      <polygon points="${contour(0,0)}" fill="url(#bowlLight)"/>`;
+
+    for(let i=1;i<=40;i++){
+      const t=i/40, inset=maxInset*t, z=depth*(type==='oval'||type==='scoop'?Math.sin(t*Math.PI/2):Math.pow(t,0.55));
+      out+=`<polygon points="${contour(inset,z)}" fill="url(#stone)"/><polygon points="${contour(inset,z)}" fill="#000" opacity="${0.24*(1-t)+0.045}"/>`;
+    }
+
+    if(type==='slot'){
+      const tray=[P(cw*0.13,ch*0.15,depth*0.67),P(cw*0.87,ch*0.15,depth*0.67),P(cw*0.87,ch*0.23,depth*0.67),P(cw*0.13,ch*0.23,depth*0.67)].map(v=>v.join(',')).join(' ');
+      out+=`<polygon points="${tray}" fill="#d8ddd8" opacity=".96" stroke="#8a908a" stroke-width="1"/>`;
+      for(const k of [0.32,0.5,0.68]){
+        const a=P(cw*k,ch*0.175,depth*0.69), b=P(cw*k,ch*0.205,depth*0.69);
+        out+=`<path d="M${a} L${b}" stroke="#444a46" stroke-width="${Math.max(1.2,1.6*s)}" stroke-linecap="round"/>`;
+      }
+      const a=P(cw*0.18,ch*0.19,depth*0.7), b=P(cw*0.82,ch*0.19,depth*0.7);
+      out+=`<path d="M${a} L${b}" stroke="#333" stroke-width="${Math.max(1.1,1.9*s)}" stroke-linecap="round" opacity=".6"/>`;
+    } else if(type==='ramp'){
+      const tray=[P(cw*0.26,ch*0.145,depth*0.64),P(cw*0.74,ch*0.145,depth*0.64),P(cw*0.79,ch*0.23,depth*0.64),P(cw*0.21,ch*0.23,depth*0.64)].map(v=>v.join(',')).join(' ');
+      out+=`<polygon points="${tray}" fill="#d9ddd8" opacity=".96" stroke="#7a807b" stroke-width="1"/>`;
+      const slitA=P(cw*0.35,ch*0.187,depth*0.66), slitB=P(cw*0.65,ch*0.187,depth*0.66);
+      out+=`<path d="M${slitA} L${slitB}" stroke="#414743" stroke-width="${Math.max(1.6,2.4*s)}" stroke-linecap="round"/>`;
+      const trap=[P(cw*0.46,ch*0.168,depth*0.665),P(cw*0.54,ch*0.168,depth*0.665),P(cw*0.515,ch*0.205,depth*0.665),P(cw*0.485,ch*0.205,depth*0.665)].map(v=>v.join(',')).join(' ');
+      out+=`<polygon points="${trap}" fill="#eef0ed" stroke="#8b918c" stroke-width=".8" opacity=".95"/>`;
+    } else {
+      const localY=(type==='box'&&['413','450','500'].includes(model))?ch*0.36:cy;
+      const dc=P(cx,localY,depth);
+      const radius=(isKitchen?45:32.5);
+      const ring=(r,fill,stroke='none',sw=0)=>{const q=Array.from({length:64},(_,i)=>{const t=i*Math.PI/32;return P(cx+r*Math.cos(t),localY+r*Math.sin(t),depth).join(',')}).join(' ');out+=`<polygon points="${q}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;};
+      out+=`<defs><linearGradient id="drainSteel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#555b5c"/><stop offset=".35" stop-color="#e0e1df"/><stop offset=".65" stop-color="#8d9291"/><stop offset="1" stop-color="#c6c9c7"/></linearGradient><linearGradient id="drainBlack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#77797a"/><stop offset="1" stop-color="#202224"/></linearGradient></defs>`;
+      if(isKitchen){ring(radius,'url(#drainSteel)','#666',.6);ring(radius*.77,'#474b4b');ring(radius*.69,'url(#drainSteel)');for(let i=0;i<10;i++){const a=i*Math.PI/5;const q=Array.from({length:9},(_,j)=>{const t=a-.18+j*.045;return P(cx+radius*.53*Math.cos(t),localY+radius*.53*Math.sin(t),depth).join(',')});out+=`<polyline points="${q.join(' ')}" fill="none" stroke="#343737" stroke-width="${Math.max(.45,4*s)}" stroke-linecap="round"/>`;}ring(radius*.36,'url(#drainSteel)','#777',.5);}else{ring(radius,'#242626','#777',.5);ring(radius*.85,'url(#drainBlack)','#999',.5);}
+
+    }
+    out+='</g>';
+  }
+
+  function drawHob(cw,ch){
+    const typeKey=$('hobType')?.value||'4';
+    const frame=[[0,0],[cw,0],[cw,ch],[0,ch]];
+    out+=`<defs><linearGradient id="hobGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d3e"/><stop offset="1" stop-color="#1e2021"/></linearGradient></defs>`;
+    out+=`<polygon points="${points(frame)}" fill="url(#hobGlass)" stroke="#6a706d" stroke-width="2"/>`;
+    out+=`<polygon points="${points([[cw*0.03,ch*0.04],[cw*0.97,ch*0.04],[cw*0.94,ch*0.18],[cw*0.06,ch*0.18]])}" fill="#ffffff" opacity=".06"/>`;
+
+    const layouts={
+      '4':[
+        [0.28,0.3,0.16],[0.72,0.3,0.16],[0.28,0.72,0.16],[0.72,0.72,0.16]
+      ],
+      '3':[
+        [0.34,0.33,0.16],[0.72,0.3,0.13],[0.5,0.74,0.2]
+      ],
+      'domino':[
+        [0.5,0.32,0.2],[0.5,0.73,0.2]
+      ]
+    };
+    for(const [px,py,pr] of (layouts[typeKey]||layouts['4'])){
+      const c=P(cw*px,ch*py);
+      const rx=cw*s*pr;
+      const ry=rx*(iso?0.52:1);
+      out+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx}" ry="${ry}" fill="none" stroke="#8b8f8f" stroke-width="1.2" opacity=".95"/>`;
+      out+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${rx*0.62}" ry="${ry*0.62}" fill="none" stroke="#a6abab" stroke-width="1" opacity=".65"/>`;
+      const dot=P(cw*px,ch*py+pr*cw*0.015,0);
+      out+=`<circle cx="${dot[0]}" cy="${dot[1]}" r="${Math.max(1.3,1.8*s)}" fill="#c34f33" opacity=".85"/>`;
+    }
+    if(typeKey==='domino'){
+      const lineA=P(cw*0.14,ch*0.52), lineB=P(cw*0.86,ch*0.52);
+      out+=`<path d="M${lineA} L${lineB}" stroke="#6d7270" stroke-width="1" opacity=".55"/>`;
+    }
+    const ctl=[[0.18,0.91],[0.3,0.91],[0.42,0.91],[0.54,0.91],[0.66,0.91]];
+    for(const [px,py] of ctl){
+      const c=P(cw*px,ch*py);
+      out+=`<circle cx="${c[0]}" cy="${c[1]}" r="${Math.max(1.2,1.6*s)}" fill="#d9d9d9" opacity=".85"/>`;
+    }
+  }
+
+  function placeItem(prefix,type){
+    const cw=n(prefix+'W'), ch=n(prefix+'D'), dx=n(prefix+'X'), dy=n(prefix+'Y'), rot=n(prefix+'Rot');
+    const turn=rot%180!==0, bw=turn?ch:cw, bh=turn?cw:ch;
+    const [rx,ry,rw,rh]=regionFor($(prefix+'Zone').value);
+    const x=rx+dx, y=ry+dy;
+    const mx=rw-bw, my=rh-bh;
+    const limits=$(prefix+'Limits');
+    if(limits) limits.textContent=mx<0||my<0? 'Элемент не помещается на выбранном участке.' : `Допустимые отступы: слева 0–${Math.floor(mx)} мм, сзади 0–${Math.floor(my)} мм.`;
+    if($(prefix+'X')) $(prefix+'X').max=Math.max(0,mx);
+    if($(prefix+'Y')) $(prefix+'Y').max=Math.max(0,my);
+    const invalid=[prefix+'W',prefix+'D',prefix+'X',prefix+'Y'].some(id=>!$(id).value||!Number.isFinite(+$(id).value)) || cw<Number($(prefix+'W').min||0) || ch<Number($(prefix+'D').min||0) || ($(prefix+'W').max && cw>Number($(prefix+'W').max)) || ($(prefix+'D').max && ch>Number($(prefix+'D').max)) || cw<=0 || ch<=0 || dx<0 || dy<0 || dx>mx || dy>my;
+    const frontEdge=ry+rh;
+    const front=frontEdge-y-bh;
+    const frontInfo=$(prefix+'Front');
+    if(frontInfo) frontInfo.textContent=invalid?'Отступ спереди: —':`Отступ спереди: ${Math.round(front*10)/10} мм`;
+    if(invalid) return {error:type==='sink'?'Мойка не помещается. Измените отступы, поворот или участок.':'Варочная панель не помещается. Измените отступы, поворот или участок.'};
+
+    const original=P;
+    P=(u,v,z=0)=> rot===90 ? original(x+ch-v,y+u,z) : rot===180 ? original(x+cw-u,y+ch-v,z) : rot===270 ? original(x+v,y+cw-u,z) : original(x+u,y+v,z);
+    if(type==='sink'){
+      const model=effectiveSinkModel(prefix);
+      if(vessel(prefix)){
+        const m=vesselModel(prefix), stoneLike=$(prefix+'VFinish')?.value==='stone';
+        // Profiles reconstructed from Massimo's dimensioned reference cards; wall and foot are visual estimates.
+        const profiles={
+          tondo: {exp:1,foot:.99,power:1,wall:8,floor:14,flat:.90,wave:0,kind:'cylinder'},
+          esfera:{exp:1,foot:.24,power:.54,wall:8,floor:12,flat:.16,wave:0},
+          grazia:{exp:1,foot:.16,power:.58,wall:8,floor:13,flat:.13,wave:.32,point:.07},
+          lusso:{exp:1,foot:.29,power:.56,wall:9,floor:14,flat:.19,wave:.25,point:.035},
+          lussoduo:{exp:1,foot:.17,power:.56,wall:8,floor:13,flat:.14,wave:.32,asym:true},
+          ovale:{exp:1,foot:.25,power:.60,wall:9,floor:13,flat:.19,wave:.20,visualHeight:120},
+          piazza:{exp:0,foot:1,power:1,wall:9,floor:14,flat:.96,wave:0,kind:'box'},
+          quattro:{exp:.30,foot:.19,power:.58,wall:8,floor:13,flat:.16,wave:.31}
+        };
+        const f=profiles[m.id]||profiles.tondo, H=f.visualHeight??m.height_mm, N=96, M=20;
+        const upright=!!f.kind;
+        const contour=(t)=>{
+          const c=Math.cos(t),q=Math.sin(t);
+          if(f.kind==='box'){const k=1/Math.max(Math.abs(c),Math.abs(q));return [c*k,q*k];}
+          let u=Math.sign(c)*Math.pow(Math.abs(c),f.exp),v=Math.sign(q)*Math.pow(Math.abs(q),f.exp);
+          if(f.point)v*=1-f.point*c*c;
+          if(f.asym){const maxU=Math.max(...Array.from({length:N},(_,i)=>{const a=i*2*Math.PI/N;return Math.abs(Math.cos(a)*(1+.09*Math.sin(a)));}));u=c*(1+.09*q)/maxU;v=q+.16*c*c;}
+          return [u,v];
+        };
+        const rimHeight=t=>{const c=Math.cos(t),q=Math.sin(t);if(m.id==='lussoduo')return H*(1-.32*q*q*(q>0?1:0)-.32*Math.pow(Math.sin(2*t),2)*(q<0?1:.12));if(m.id==='quattro')return H*(1-f.wave*(1-Math.pow(Math.abs(c),2*f.exp)));return H*(1-f.wave*q*q);};
+        const ring=(r,z,inset=0)=>Array.from({length:N},(_,i)=>{const t=i*2*Math.PI/N,[u,v]=contour(t);return [cw/2+(cw/2-inset)*r*u,ch/2+(ch/2-inset)*r*v,typeof z==='function'?z(t):z];});
+        const projectRing=pts=>pts.map(([u,v,z])=>P(u,v,iso?-z*s:0));
+        const polygon=(pts,fill,extra='')=>{out+=`<polygon points="${projectRing(pts).join(' ')}" fill="${fill}" ${extra}/>`;};
+        const paint=(pts,shade,edge=false)=>{
+          if(stoneLike){polygon(pts,'#e9e8e2');polygon(pts,'url(#stone)');if(shade)polygon(pts,shade<0?'#000':'#fff',`opacity="${Math.min(.12,Math.abs(shade)*.32)}"`);}
+          else{const g=Math.max(0,Math.min(255,Math.round(244+shade*150)));polygon(pts,`rgb(${g},${g},${Math.min(255,g+1)})`);}
+          if(edge)polygon(pts,'none','stroke="#747976" stroke-opacity=".52" stroke-width=".65" stroke-linejoin="round"');
+        };
+        const outer=ring(1,rimHeight), inner=ring(1,t=>rimHeight(t)-1.5,f.wall);
+        if(iso){
+          polygon(ring(Math.min(1,f.foot+.04),0),'#000','opacity=".12"');
+          const faces=[];
+          const globalXY=(u,v)=>rot===90?[ch-v,u]:rot===180?[cw-u,ch-v]:rot===270?[v,cw-u]:[u,v];
+          const depth=([u,v,z])=>{const [X,Y]=globalXY(u,v);return -.543478*X+Y+.661304*z;};
+          const face=(pts,shade)=>{faces.push({pts,shade,depth:pts.reduce((a,v)=>a+depth(v),0)/pts.length});};
+          const strip=(A,B,inside=false,rim=false)=>{for(let i=0;i<N;i++){const j=(i+1)%N,t=(i+.5)*2*Math.PI/N;const light=Math.cos(t+.8+rot*Math.PI/180);let shade=rim?.065:inside?-.13+.11*light:-.20+.15*light;face([A[i],A[j],B[j],B[i]],shade);}};
+          let prev=ring(f.foot,0);
+          for(let k=1;k<=M;k++){const t=k/M,r=f.foot+(1-f.foot)*Math.pow(t*(2-t),f.power);const next=ring(r,a=>rimHeight(a)*t);strip(prev,next);prev=next;}
+          strip(outer,inner,false,true);
+          prev=inner;
+          for(let k=1;k<=M;k++){const t=k/M, r=1-(1-f.flat)*(upright?Math.pow(t,3):Math.pow(t,.85));const next=ring(r,a=>f.floor+(rimHeight(a)-1.5-f.floor)*(1-(upright?t:Math.sqrt(t*(2-t)))),f.wall);strip(prev,next,true);prev=next;}
+          face(prev,-.035);
+          faces.sort((a,b)=>a.depth-b.depth);
+          for(const v of faces)paint(v.pts,v.shade);
+        }else{
+          paint(outer,.02,true);paint(inner,-.08,true);
+          if(upright)paint(ring(f.flat,f.floor,f.wall),-.035,true);
+          else for(let i=1;i<=12;i++)paint(ring(1-(1-f.flat)*i/12,f.floor,f.wall),-.08+.045*i/12);
+        }
+        // The drain is clipped by the actual front wall in the projected view.
+        const drain=Array.from({length:64},(_,i)=>{const t=i*2*Math.PI/64;return [cw/2+29*Math.cos(t),ch/2+29*Math.sin(t),f.floor+.3];});
+        const dg='massimoDrain_'+prefix, clip='massimoOpening_'+prefix;
+        out+=`<defs><linearGradient id="${dg}" x2="0" y2="1"><stop stop-color="#f1f2f2"/><stop offset=".55" stop-color="#a5abad"/><stop offset="1" stop-color="#62696b"/></linearGradient><clipPath id="${clip}"><polygon points="${projectRing(inner).join(' ')}"/></clipPath></defs><g clip-path="url(#${clip})">`;
+        polygon(drain,`url(#${dg})`,'stroke="#555d60" stroke-width=".65"');out+='</g>';
+        polygon(outer,'none','stroke="#737976" stroke-opacity=".42" stroke-width=".55"');
+        polygon(inner,'none','stroke="#737976" stroke-opacity=".38" stroke-width=".55"');
+      }else if($(prefix+'Under')?.checked){
+        const aperture=(inset,z)=>{const W=cw-2*inset,H=ch-2*inset, spec=sinkSpecs[model], oval=spec[3].startsWith('oval'), pts=[];if(oval){for(let i=0;i<96;i++){const t=i*Math.PI/48;pts.push(P(cw/2+W/2*Math.cos(t),ch/2+H/2*Math.sin(t),z));}}else{const R=Math.max(.5,Math.min(spec[4]-inset,W/2,H/2));for(const [xx,yy,t0] of [[cw-inset-R,ch-inset-R,0],[inset+R,ch-inset-R,90],[inset+R,inset+R,180],[cw-inset-R,inset+R,270]])for(let i=0;i<=16;i++){const t=(t0+i*90/16)*Math.PI/180;pts.push(P(xx+R*Math.cos(t),yy+R*Math.sin(t),z));}}return pts;};
+        const rim=Math.min(6,cw*.03,ch*.03), top=aperture(rim,0), floor=aperture(rim,iso?12*s:0), id='under_'+prefix;
+        out+=`<defs><clipPath id="${id}"><polygon points="${top.join(' ')}"/></clipPath></defs><g clip-path="url(#${id})"><polygon points="${top.join(' ')}" fill="url(#stone)"/>`;
+        const finish=$(prefix+'Finish')?.value||'white', finishId='finish_'+prefix;
+        const palette={white:['#fafafa','#dedfe0','#ffffff'],black:['#26282a','#101113','#44474a'],steel:['#aeb4b8','#e9edef','#777e83']};
+        const colors=palette[finish]||palette.white;
+        out+=`<defs><linearGradient id="${finishId}" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${colors[0]}"/><stop offset=".48" stop-color="${colors[1]}"/><stop offset=".72" stop-color="${colors[2]}"/><stop offset="1" stop-color="${colors[0]}"/></linearGradient></defs>`;
+        out+=`<defs><clipPath id="${id}_floor"><polygon points="${floor.join(' ')}"/></clipPath></defs><g clip-path="url(#${id}_floor)">`;
+        const mountP=P;P=(u,v,z=0)=>mountP(u,v,z+(iso?12*s:0));const start=out.length;drawSink(cw,ch,model);P=mountP;
+        out=out.slice(0,start)+out.slice(start).replaceAll('fill="url(#stone)"',`fill="url(#${finishId})"`);
+        out+='</g>'; 
+        if(iso){for(let i=0;i<top.length;i++){const k=(i+1)%top.length;if(top[k][0]>top[i][0])out+=`<polygon points="${[top[i],top[k],floor[k],floor[i]].join(' ')}" fill="url(#stone)"/><polygon points="${[top[i],top[k],floor[k],floor[i]].join(' ')}" fill="#000" opacity=".045"/>`;}}
+        out+=`</g><polygon points="${top.join(' ')}" fill="none" stroke="#777" stroke-opacity=".35" stroke-width="${iso?.35:.7}"/>`;
+      }else drawSink(cw,ch,model);
+    } else drawHob(cw,ch);
+    P=original;
+    return {x,y,bw,bh,dx,dy,rx,ry,cw,ch,rot,prefix,front,frontEdge};
+  }
+
+  let sinkBox=null, sink2Box=null, hobBox=null;
+  if($('sink')?.checked){
+    sinkBox=placeItem('sink','sink');
+    if(sinkBox.error){ $('error').textContent=sinkBox.error; $('pdf').disabled=$('save').disabled=$('print').disabled=true; }
+  }
+  if($('sink2')?.checked){
+    sink2Box=placeItem('sink2','sink');
+    if(sink2Box.error){$('error').textContent='Вторая мойка: '+sink2Box.error; $('pdf').disabled=$('save').disabled=$('print').disabled=true;}
+  }
+  if($('hob')?.checked){
+    hobBox=placeItem('hob','hob');
+    if(hobBox.error){ $('error').textContent=hobBox.error; $('pdf').disabled=$('save').disabled=$('print').disabled=true; }
+  }
+
+  if(iso){
+    for(const [aa,bb] of wallRuns.filter(([aa,bb])=>aa[0]===bb[0])){
+      const A=P(...aa),B=P(...bb),C=P(...bb,-wallHeight*s),D=P(...aa,-wallHeight*s);
+      const dx=aa[0]===0?wallThick:-wallThick, E=P(aa[0]+dx,aa[1],-wallHeight*s),F=P(bb[0]+dx,bb[1],-wallHeight*s),G=P(bb[0]+dx,bb[1]);
+      const len=Math.hypot(bb[0]-aa[0],bb[1]-aa[1]); if(len<=0)continue;
+      const id='wallSide'+(aa[0]===0?'Left':'Right');
+      out+=`<defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="${tileW||3000}" height="${tileH||1200}" patternTransform="matrix(${(B[0]-A[0])/len} ${(B[1]-A[1])/len} 0 ${-s} ${A[0]} ${A[1]})"><image href="${mat.texture}" width="${tileW||3000}" height="${tileH||1200}" preserveAspectRatio="none"/></pattern></defs>`;
+      out+=`<polygon points="${[A,B,C,D].join(' ')}" fill="#f4f2ee" fill-opacity=".16" stroke="none"/><polygon points="${[A,B,C,D].join(' ')}" fill="url(#${id})" fill-opacity=".20" stroke="#737b76" stroke-width="1.1" stroke-linejoin="round"/><polygon points="${[D,C,F,E].join(' ')}" fill="url(#stone)" stroke="#737b76" stroke-width=".8"/><polygon points="${[B,C,F,G].join(' ')}" fill="url(#stone)" fill-opacity=".68" stroke="#737b76" stroke-width=".8"/>`;
+    }
+  }
+  const placed=[sinkBox,sink2Box,hobBox].filter(v=>v&&!v.error);
+  for(let i=0;i<placed.length;i++)for(let k=i+1;k<placed.length;k++){
+    const A=placed[i],B=placed[k];
+    if(A.x<B.x+B.bw && A.x+A.bw>B.x && A.y<B.y+B.bh && A.y+A.bh>B.y){
+      $('error').textContent='Чаши или варочная панель пересекаются. Измените отступы.';
+      $('pdf').disabled=$('save').disabled=$('print').disabled=true;
+    }
+  }
+
+  if(wall){for(const [aa,bb] of wallRuns){const vertical=aa[0]===bb[0];const x=vertical?(aa[0]===0?0:w-wallThick):0,y=vertical?aa[1]:0,bw=vertical?wallThick:w,bh=vertical?bb[1]-aa[1]:wallThick;
+    if(placed.some(A=>A.x<x+bw&&A.x+A.bw>x&&A.y<y+bh&&A.y+A.bh>y)){$('error').textContent='Мойка или варочная панель пересекается со стеновой панелью. Измените отступы.';$('pdf').disabled=$('save').disabled=$('print').disabled=true;}
+  }}
+
+  function dim(x1,y1,x2,y2,off,vertical,label){
+    const u=P(x1,y1), v=P(x2,y2);
+    const dx=vertical?off:0, dy=vertical?0:off;
+    const a=[u[0]+dx,u[1]+dy], b=[v[0]+dx,v[1]+dy];
+    const tx=(a[0]+b[0])/2+(vertical?-9:0), ty=(a[1]+b[1])/2-7;
+    out+=`<g stroke="#365847" stroke-width="1.15" fill="none"><path d="M${u}L${a} M${v}L${b} M${a}L${b}"/><circle cx="${a[0]}" cy="${a[1]}" r="2.2" fill="#365847"/><circle cx="${b[0]}" cy="${b[1]}" r="2.2" fill="#365847"/></g><text x="${tx}" y="${ty}" text-anchor="middle" font-size="12" fill="#20372d" stroke="#ffffff" stroke-width="3.2" paint-order="stroke" font-weight="600">${label}</text>`;
+  }
+
+  if(!iso){
+    for(const [box,index] of [[sinkBox,0],[sink2Box,1]]){
+      if(!box || box.error) continue;
+      const {x,y,bw,bh,dx,dy,rx,ry,front,frontEdge}=box;
+      const cx=x+bw/2,cy=y+bh/2;
+      const fmt=v=>Math.round(v*10)/10;
+      const yShift=index?18:0;
+      const xShift=index?18:0;
+      if(dx>0) dim(rx,cy,x,cy,-yShift,false,fmt(dx));
+      if(dy>0) dim(cx,ry,cx,y,xShift,true,fmt(dy));
+      if(front>0) dim(cx,y+bh,cx,frontEdge,-xShift,true,fmt(front));
+      else if(front===0){const p=P(cx,frontEdge);out+=`<text x="${p[0]}" y="${p[1]+13}" text-anchor="middle" font-size="12" fill="#20372d" stroke="#fff" stroke-width="3.2" paint-order="stroke" font-weight="600">0</text>`;}
+    }
+    if(hobBox && !hobBox.error){
+      const {x,y,bw,dx,dy,rx,ry}=hobBox;
+      if(dx>0) dim(rx,y,x,y,-34,false,dx);
+      if(dy>0) dim(x+bw,ry,x+bw,y,34,true,dy);
+    }
+    dim(0,0,w,0,-24,false,w);
+    dim(w,0,w,d,25,true,d);
+    if(rightWing()){dim(w,0,w,h,55,true,h);dim(w-a,h,w,h,22,false,a);} else if(form==='L'||form==='U'){ dim(0,0,0,h,-30,true,h); dim(0,h,a,h,22,false,a); }
+    if(form==='U'){ dim(w,0,w,j,55,true,j); dim(w-b,j,w,j,22,false,b); }
+    if(form==='ears'){
+      dim(-l,d,w+r,d,35,false,w+l+r);
+      if(l) dim(-l,d,0,d,15,false,l);
+      if(r) dim(w,d,w+r,d,15,false,r);
+      dim(w+r,d-f,w+r,d,50,true,f);
+    }
+  }
+
+  out+=`<text x="380" y="397" text-anchor="middle" fill="#263832" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" font-size="16" font-weight="600">${esc(mat.brand)} ${esc(mat.code)}</text>`;
+  const parts=[`${w} × ${d} мм`, `Толщина ${thickness} мм`]; if(wall)parts.push(`Стеновая панель ${wallHeight} × ${wallThick} мм (${[wallBack?'сзади':'',wallLeft?'слева':'',wallRight?'справа':''].filter(Boolean).join(', ')})`);
+  if($('sink')?.checked && sinkBox && !sinkBox.error) parts.push(`Мойка${vessel('sink')?' Massimo '+vesselModel('sink').name+' ('+vesselFinishText($('sinkVFinish')?.value||'white')+')':mat.type==='quartz'?'':' '+$('model').value}${$('sinkUnder')?.checked?' (подстольная, '+({white:'белая',black:'чёрная',steel:'нержавеющая сталь'}[$('sinkFinish')?.value]||'белая')+')':''} · отступы ${sinkBox.dx} / ${sinkBox.dy} мм`);
+  if(sink2Box && !sink2Box.error) parts.push(`Вторая мойка${vessel('sink2')?' Massimo '+vesselModel('sink2').name+' ('+vesselFinishText($('sink2VFinish')?.value||'white')+')':mat.type==='quartz'?'':' '+$('model2').value}${$('sink2Under')?.checked?' (подстольная, '+({white:'белая',black:'чёрная',steel:'нержавеющая сталь'}[$('sink2Finish')?.value]||'белая')+')':''} · ${sink2Box.dx} / ${sink2Box.dy} мм`);
+  if($('hob')?.checked && hobBox && !hobBox.error) parts.push(`Панель ${hobTypes[$('hobType')?.value||'4'].label} · отступы ${hobBox.dx} / ${hobBox.dy} мм`);
+  parts.push(iso?'Визуализация':'Вид сверху');
+  out+=`<text x="380" y="416" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-size="12">${parts.slice(0,2).join(' · ')}</text><text x="380" y="432" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="2.5" paint-order="stroke" font-size="10">${parts.slice(2).join(' · ')}</text>`;
+
+  $('drawing').innerHTML=out; if(!mat.loaded){$('pdf').disabled=true;$('save').disabled=true; $('print').disabled=true;}
+}
+
+$('oldScale').oninput=draw;
+$('textureScale').oninput=()=>{textureAdjustments.set(mat.url,+$('textureScale').value);draw();};
+$('textureReset').onclick=()=>{textureAdjustments.delete(mat.url);draw();};
+$('search').oninput=catalog;
+const slabFiles={"quartz/Avant/1111 Аваллон.jpg":"slabs/quartz/Avant/1111 Аваллон.jpg","quartz/Avant/1220_R.jpg":"slabs/quartz/Avant/1220_R.jpg","quartz/Avant/2060 Грей Тур.jpg":"slabs/quartz/Avant/2060 Грей Тур.jpg","quartz/Avant/5700-Калакатта-Амели---Тадж-Махал.jpg":"slabs/quartz/Avant/5700-Калакатта-Амели---Тадж-Махал.jpg","quartz/Avant/5750-Калакатта-Шери.jpg":"slabs/quartz/Avant/5750-Калакатта-Шери.jpg","quartz/Avant/5751-Калакатта-Бессон.jpg":"slabs/quartz/Avant/5751-Калакатта-Бессон.jpg","quartz/Avant/5752-Калакатта-Креспен.jpg":"slabs/quartz/Avant/5752-Калакатта-Креспен.jpg","quartz/Avant/5753-Калакатта-Аверон.jpg":"slabs/quartz/Avant/5753-Калакатта-Аверон.jpg","quartz/Avant/5754-Калакатта-Вивье.jpg":"slabs/quartz/Avant/5754-Калакатта-Вивье.jpg","quartz/Avant/5800-Травертин-Супп.jpg":"slabs/quartz/Avant/5800-Травертин-Супп.jpg","quartz/Avant/5900-Патагония-Брив.jpg":"slabs/quartz/Avant/5900-Патагония-Брив.jpg","quartz/Avant/7000-Калакатта-Эно.jpg":"slabs/quartz/Avant/7000-Калакатта-Эно.jpg","quartz/Avant/7030-Калакатта-Шенонсо.jpg":"slabs/quartz/Avant/7030-Калакатта-Шенонсо.jpg","quartz/Avant/7040 Калакатта Бомениль.jpg":"slabs/quartz/Avant/7040 Калакатта Бомениль.jpg","quartz/Avant/7060 Калакатта Мон Сен-Мишель_2025.jpg":"slabs/quartz/Avant/7060 Калакатта Мон Сен-Мишель_2025.jpg","quartz/Avant/7070-Калакатта-Версаль.jpg":"slabs/quartz/Avant/7070-Калакатта-Версаль.jpg","quartz/Avant/7080 Калакатта Пьерфон.jpg":"slabs/quartz/Avant/7080 Калакатта Пьерфон.jpg","quartz/Avant/7090 Калакатта Рона-Альпы.jpg":"slabs/quartz/Avant/7090 Калакатта Рона-Альпы.jpg","quartz/Avant/7100_R.jpg":"slabs/quartz/Avant/7100_R.jpg","quartz/Avant/7200-Аквитания-Бланка.jpg":"slabs/quartz/Avant/7200-Аквитания-Бланка.jpg","quartz/Avant/7400 Калакатта Дофине.jpg":"slabs/quartz/Avant/7400 Калакатта Дофине.jpg","quartz/Avant/7470 Калакатта Берн.jpg":"slabs/quartz/Avant/7470 Калакатта Берн.jpg","quartz/Avant/7500_R.jpg":"slabs/quartz/Avant/7500_R.jpg","quartz/Avant/7550-Калакатта-Канны-Голд.jpg":"slabs/quartz/Avant/7550-Калакатта-Канны-Голд.jpg","quartz/Avant/7560-Калакатта-Альби.jpg":"slabs/quartz/Avant/7560-Калакатта-Альби.jpg","quartz/Avant/7570-Калакатта-Таланс.jpg":"slabs/quartz/Avant/7570-Калакатта-Таланс.jpg","quartz/Avant/7630 Калакатта Венсен.jpg":"slabs/quartz/Avant/7630 Калакатта Венсен.jpg","quartz/Avant/7670 Калакатта Кассель.jpg":"slabs/quartz/Avant/7670 Калакатта Кассель.jpg","quartz/Avant/7700_R.jpg":"slabs/quartz/Avant/7700_R.jpg","quartz/Avant/7810-Калакатта-Модан.jpg":"slabs/quartz/Avant/7810-Калакатта-Модан.jpg","quartz/Avant/7888-Калакатта-Динан.jpg":"slabs/quartz/Avant/7888-Калакатта-Динан.jpg","quartz/Avant/7970 Калакатта Труа.jpg":"slabs/quartz/Avant/7970 Калакатта Труа.jpg","quartz/Avant/7980-Ницца-Бланк.jpg":"slabs/quartz/Avant/7980-Ницца-Бланк.jpg","quartz/Avant/7985-Ницца-Ноир.jpg":"slabs/quartz/Avant/7985-Ницца-Ноир.jpg","quartz/Avant/8011 Нант.jpg":"slabs/quartz/Avant/8011 Нант.jpg","quartz/Avant/8033-Каркассон.jpg":"slabs/quartz/Avant/8033-Каркассон.jpg","quartz/Avant/8044-Эври.jpg":"slabs/quartz/Avant/8044-Эври.jpg","quartz/Avant/8046-Эсон_new.jpg":"slabs/quartz/Avant/8046-Эсон_new.jpg","quartz/Avant/8059-Лаваль.jpg":"slabs/quartz/Avant/8059-Лаваль.jpg","quartz/Avant/8100-Мулен.jpg":"slabs/quartz/Avant/8100-Мулен.jpg","quartz/Avant/8580-Тарн.jpg":"slabs/quartz/Avant/8580-Тарн.jpg","quartz/Avant/8800-Кассис.jpg":"slabs/quartz/Avant/8800-Кассис.jpg","quartz/Avant/8810_1.jpg":"slabs/quartz/Avant/8810_1.jpg","quartz/Avant/8811-Резе.jpg":"slabs/quartz/Avant/8811-Резе.jpg","quartz/Avant/8951-Оникс-Блю (1).jpg":"slabs/quartz/Avant/8951-Оникс-Блю (1).jpg","quartz/Avant/8952-Оникс-Грей.jpg":"slabs/quartz/Avant/8952-Оникс-Грей.jpg","quartz/Avant/9005_R.jpg":"slabs/quartz/Avant/9005_R.jpg","quartz/Avant/9006-Лимузен.jpg":"slabs/quartz/Avant/9006-Лимузен.jpg","quartz/Avant/9010-Корсика.jpg":"slabs/quartz/Avant/9010-Корсика.jpg","quartz/Avant/9023_R.jpg":"slabs/quartz/Avant/9023_R.jpg","quartz/Avant/9050-Грис-Фонсе.jpg":"slabs/quartz/Avant/9050-Грис-Фонсе.jpg","quartz/Avant/9133-Авиньон-Грис.jpg":"slabs/quartz/Avant/9133-Авиньон-Грис.jpg","quartz/Avant/9172-Блаве.jpg":"slabs/quartz/Avant/9172-Блаве.jpg","quartz/Avant/9173-Вилен.jpg":"slabs/quartz/Avant/9173-Вилен.jpg","quartz/Avant/9212-Сен-Тропе.jpg":"slabs/quartz/Avant/9212-Сен-Тропе.jpg","quartz/Avant/9603-Сен-Мало.jpg":"slabs/quartz/Avant/9603-Сен-Мало.jpg","quartz/Avant/Avant 9060 Patagonia Martinica Shablon wall.jpg":"slabs/quartz/Avant/Avant 9060 Patagonia Martinica Shablon wall.jpg","quartz/Avant/AVANT Shablon wall 5755UV Калакатта Виола.jpg":"slabs/quartz/Avant/AVANT Shablon wall 5755UV Калакатта Виола.jpg","quartz/Avant/AVANT Shablon wall 7830 Калакатта Шарите.jpg":"slabs/quartz/Avant/AVANT Shablon wall 7830 Калакатта Шарите.jpg","quartz/Avant/AVANT Shablon wall 7840 Калакатта Лаура.jpg":"slabs/quartz/Avant/AVANT Shablon wall 7840 Калакатта Лаура.jpg","quartz/Avant/AVANT Shablon wall 8585 Эльзас.jpg":"slabs/quartz/Avant/AVANT Shablon wall 8585 Эльзас.jpg","quartz/Аварус/AR104 Белая Тайга.jpg":"slabs/quartz/Аварус/AR104 Белая Тайга.jpg","quartz/Аварус/AR112 Соль-Каспия.jpg":"slabs/quartz/Аварус/AR112 Соль-Каспия.jpg","quartz/Аварус/AR122 Алмазы-Якутии.jpg":"slabs/quartz/Аварус/AR122 Алмазы-Якутии.jpg","quartz/Аварус/AR403 Скалы Карелии.jpg":"slabs/quartz/Аварус/AR403 Скалы Карелии.jpg","quartz/Аварус/AR444 Ай-Петри.jpg":"slabs/quartz/Аварус/AR444 Ай-Петри.jpg","quartz/Аварус/AR500 Жемчуг приморья.jpg":"slabs/quartz/Аварус/AR500 Жемчуг приморья.jpg","quartz/Аварус/AR503 Уральские ГорыA.jpg":"slabs/quartz/Аварус/AR503 Уральские ГорыA.jpg","quartz/Аварус/AR510 Черное Море.jpg":"slabs/quartz/Аварус/AR510 Черное Море.jpg","quartz/Аварус/AR511 Лед Байкала.jpg":"slabs/quartz/Аварус/AR511 Лед Байкала.jpg","quartz/Аварус/AR515 Вулканы Камчатки.jpg":"slabs/quartz/Аварус/AR515 Вулканы Камчатки.jpg","quartz/Аварус/AR520 Астраханские пески.jpg":"slabs/quartz/Аварус/AR520 Астраханские пески.jpg","quartz/Аварус/AR522 Золотое кольцо.jpg":"slabs/quartz/Аварус/AR522 Золотое кольцо.jpg","quartz/Аварус/AR531 Донская степь.jpg":"slabs/quartz/Аварус/AR531 Донская степь.jpg","quartz/Аварус/AR538 Горы Кавказа.jpg":"slabs/quartz/Аварус/AR538 Горы Кавказа.jpg","quartz/Аварус/AR541 Снега Сибири.jpg":"slabs/quartz/Аварус/AR541 Снега Сибири.jpg","quartz/Аварус/AR543 Пик Эльбруса.jpg":"slabs/quartz/Аварус/AR543 Пик Эльбруса.jpg","quartz/Аварус/AR555 Балтийский берег.jpg":"slabs/quartz/Аварус/AR555 Балтийский берег.jpg","quartz/Аварус/AR558 Просторы Поволжья.jpg":"slabs/quartz/Аварус/AR558 Просторы Поволжья.jpg","quartz/Аварус/AR677 Московская Ночь.jpg":"slabs/quartz/Аварус/AR677 Московская Ночь.jpg","quartz/Аварус/AVARUS_wal_705.jpg":"slabs/quartz/Аварус/AVARUS_wal_705.jpg","quartz/Аварус/AVARUS_wal_709.jpg":"slabs/quartz/Аварус/AVARUS_wal_709.jpg","quartz/Аварус/AVARUS_wal_710.jpg":"slabs/quartz/Аварус/AVARUS_wal_710.jpg","quartz/Аварус/AVARUS_wal_778.jpg":"slabs/quartz/Аварус/AVARUS_wal_778.jpg","quartz/Аварус/R575-Красная-Поляна.jpg":"slabs/quartz/Аварус/R575-Красная-Поляна.jpg","quartz/Аварус/R590-Северное-сияние.jpg":"slabs/quartz/Аварус/R590-Северное-сияние.jpg","quartz/Аварус/R711-Белое-море.jpg":"slabs/quartz/Аварус/R711-Белое-море.jpg","quartz/Аварус/R716-Жемчужина-Казани.jpg":"slabs/quartz/Аварус/R716-Жемчужина-Казани.jpg","quartz/Аварус/R723-Солнечный-Cочи.jpg":"slabs/quartz/Аварус/R723-Солнечный-Cочи.jpg","quartz/Аварус/R727-Амурские-волны.jpg":"slabs/quartz/Аварус/R727-Амурские-волны.jpg","quartz/Аварус/R760-Крымские-грозы.jpg":"slabs/quartz/Аварус/R760-Крымские-грозы.jpg","quartz/Аварус/R777-Москва-Белокаменная (3).jpg":"slabs/quartz/Аварус/R777-Москва-Белокаменная (3).jpg","quartz/Аварус/R797-Янтарный-пляж (3).jpg":"slabs/quartz/Аварус/R797-Янтарный-пляж (3).jpg","quartz/Аварус/RM560-Золотые-ворота.jpg":"slabs/quartz/Аварус/RM560-Золотые-ворота.jpg","acrylic/Grandex/A-401-sl wall.jpg":"slabs/acrylic/Grandex/A-401-sl wall.jpg","acrylic/Grandex/A-403-sl wall.jpg":"slabs/acrylic/Grandex/A-403-sl wall.jpg","acrylic/Grandex/A-405-sl wall.jpg":"slabs/acrylic/Grandex/A-405-sl wall.jpg","acrylic/Grandex/A-406-sl wall.jpg":"slabs/acrylic/Grandex/A-406-sl wall.jpg","acrylic/Grandex/A-409-sl wall.jpg":"slabs/acrylic/Grandex/A-409-sl wall.jpg","acrylic/Grandex/A-410-sl wall.jpg":"slabs/acrylic/Grandex/A-410-sl wall.jpg","acrylic/Grandex/A-411.jpg":"slabs/acrylic/Grandex/A-411.jpg","acrylic/Grandex/A-412-sl wall.jpg":"slabs/acrylic/Grandex/A-412-sl wall.jpg","acrylic/Grandex/A-414-sl wall.jpg":"slabs/acrylic/Grandex/A-414-sl wall.jpg","acrylic/Grandex/A-415-sl wall.jpg":"slabs/acrylic/Grandex/A-415-sl wall.jpg","acrylic/Grandex/A-416-sl wall.jpg":"slabs/acrylic/Grandex/A-416-sl wall.jpg","acrylic/Grandex/A-417-sl wall.jpg":"slabs/acrylic/Grandex/A-417-sl wall.jpg","acrylic/Grandex/A-418-sl wall.jpg":"slabs/acrylic/Grandex/A-418-sl wall.jpg","acrylic/Grandex/A-419-sl wall.jpg":"slabs/acrylic/Grandex/A-419-sl wall.jpg","acrylic/Grandex/A-421-sl wall.jpg":"slabs/acrylic/Grandex/A-421-sl wall.jpg","acrylic/Grandex/A-422-sl wall.jpg":"slabs/acrylic/Grandex/A-422-sl wall.jpg","acrylic/Grandex/A-423-sl wall.jpg":"slabs/acrylic/Grandex/A-423-sl wall.jpg","acrylic/Grandex/A-424-sl wall.jpg":"slabs/acrylic/Grandex/A-424-sl wall.jpg","acrylic/Grandex/A-425-sl wall.jpg":"slabs/acrylic/Grandex/A-425-sl wall.jpg","acrylic/Grandex/A-426 Onyx_List.jpg":"slabs/acrylic/Grandex/A-426 Onyx_List.jpg","acrylic/Grandex/A-427 Primo_List.jpg":"slabs/acrylic/Grandex/A-427 Primo_List.jpg","acrylic/Grandex/A-429 Conrete Quartz_List.jpg":"slabs/acrylic/Grandex/A-429 Conrete Quartz_List.jpg","acrylic/Grandex/A-495-Milkshake.jpg":"slabs/acrylic/Grandex/A-495-Milkshake.jpg","acrylic/Grandex/C-802 Piacenza_List.jpg":"slabs/acrylic/Grandex/C-802 Piacenza_List.jpg","acrylic/Grandex/C-808-Rossano.jpg":"slabs/acrylic/Grandex/C-808-Rossano.jpg","acrylic/Grandex/C-809-Angiari.jpg":"slabs/acrylic/Grandex/C-809-Angiari.jpg","acrylic/Grandex/E-603-sl wall.jpg":"slabs/acrylic/Grandex/E-603-sl wall.jpg","acrylic/Grandex/E-605-sl wall.jpg":"slabs/acrylic/Grandex/E-605-sl wall.jpg","acrylic/Grandex/E-609-sl wall.jpg":"slabs/acrylic/Grandex/E-609-sl wall.jpg","acrylic/Grandex/E-613-sl wall.jpg":"slabs/acrylic/Grandex/E-613-sl wall.jpg","acrylic/Grandex/E-618 Saturn Ring.jpg":"slabs/acrylic/Grandex/E-618 Saturn Ring.jpg","acrylic/Grandex/Grandex_C-801 Arezzo.jpg":"slabs/acrylic/Grandex/Grandex_C-801 Arezzo.jpg","acrylic/Grandex/J-504-sl wall.jpg":"slabs/acrylic/Grandex/J-504-sl wall.jpg","acrylic/Grandex/J-505-sl wall.jpg":"slabs/acrylic/Grandex/J-505-sl wall.jpg","acrylic/Grandex/J-509-SL wall.jpg":"slabs/acrylic/Grandex/J-509-SL wall.jpg","acrylic/Grandex/J-510-sl wall.jpg":"slabs/acrylic/Grandex/J-510-sl wall.jpg","acrylic/Grandex/M-605-Notte-Bianca.jpg":"slabs/acrylic/Grandex/M-605-Notte-Bianca.jpg","acrylic/Grandex/M-606-Grigio-Bianca.jpg":"slabs/acrylic/Grandex/M-606-Grigio-Bianca.jpg","acrylic/Grandex/M-607-Neve-Bianca.jpg":"slabs/acrylic/Grandex/M-607-Neve-Bianca.jpg","acrylic/Grandex/M-610-Amiata-Bianca.jpg":"slabs/acrylic/Grandex/M-610-Amiata-Bianca.jpg","acrylic/Grandex/M-701 Hazel Flow A wall.jpg":"slabs/acrylic/Grandex/M-701 Hazel Flow A wall.jpg","acrylic/Grandex/M-703 Water Weed A  wall.jpg":"slabs/acrylic/Grandex/M-703 Water Weed A  wall.jpg","acrylic/Grandex/M-705 A-sl wall.jpg":"slabs/acrylic/Grandex/M-705 A-sl wall.jpg","acrylic/Grandex/M-707 A-sl wall.jpg":"slabs/acrylic/Grandex/M-707 A-sl wall.jpg","acrylic/Grandex/M-708 A-SL wall.jpg":"slabs/acrylic/Grandex/M-708 A-SL wall.jpg","acrylic/Grandex/M-710 A-sl wall.jpg":"slabs/acrylic/Grandex/M-710 A-sl wall.jpg","acrylic/Grandex/M-711 A-sl wall.jpg":"slabs/acrylic/Grandex/M-711 A-sl wall.jpg","acrylic/Grandex/M-712 A-SL wall.jpg":"slabs/acrylic/Grandex/M-712 A-SL wall.jpg","acrylic/Grandex/M-713 A-SL wall.jpg":"slabs/acrylic/Grandex/M-713 A-SL wall.jpg","acrylic/Grandex/M-717-A-sl wall.jpg":"slabs/acrylic/Grandex/M-717-A-sl wall.jpg","acrylic/Grandex/M-718-A-sl wall.jpg":"slabs/acrylic/Grandex/M-718-A-sl wall.jpg","acrylic/Grandex/M-720 Carrara Lunar_List.jpg":"slabs/acrylic/Grandex/M-720 Carrara Lunar_List.jpg","acrylic/Grandex/M-726-Ethen-Mist (2).jpg":"slabs/acrylic/Grandex/M-726-Ethen-Mist (2).jpg","acrylic/Grandex/M-727 Venice A.jpg":"slabs/acrylic/Grandex/M-727 Venice A.jpg","acrylic/Grandex/M-731 Moon Coast.jpg":"slabs/acrylic/Grandex/M-731 Moon Coast.jpg","acrylic/Grandex/M-732 Marble Mirage.jpg":"slabs/acrylic/Grandex/M-732 Marble Mirage.jpg","acrylic/Grandex/M-733 Stellar Depth.jpg":"slabs/acrylic/Grandex/M-733 Stellar Depth.jpg","acrylic/Grandex/M-798-Black-Pearl.jpg":"slabs/acrylic/Grandex/M-798-Black-Pearl.jpg","acrylic/Grandex/P-101-sl wall.jpg":"slabs/acrylic/Grandex/P-101-sl wall.jpg","acrylic/Grandex/P-102-SL wall.jpg":"slabs/acrylic/Grandex/P-102-SL wall.jpg","acrylic/Grandex/P-103-Pure-Translucent.jpg":"slabs/acrylic/Grandex/P-103-Pure-Translucent.jpg","acrylic/Grandex/P-104-sl wall.jpg":"slabs/acrylic/Grandex/P-104-sl wall.jpg","acrylic/Grandex/P-105-sl wall.jpg":"slabs/acrylic/Grandex/P-105-sl wall.jpg","acrylic/Grandex/P-107-Pure-Red.jpg":"slabs/acrylic/Grandex/P-107-Pure-Red.jpg","acrylic/Grandex/P-108-sl wall.jpg":"slabs/acrylic/Grandex/P-108-sl wall.jpg","acrylic/Grandex/P-109 Light Grey_List.jpg":"slabs/acrylic/Grandex/P-109 Light Grey_List.jpg","acrylic/Grandex/P-110-sl wall.jpg":"slabs/acrylic/Grandex/P-110-sl wall.jpg","acrylic/Grandex/P-197 Deep Sea.jpg":"slabs/acrylic/Grandex/P-197 Deep Sea.jpg","acrylic/Grandex/P-198-Mango.jpg":"slabs/acrylic/Grandex/P-198-Mango.jpg","acrylic/Grandex/P-199-Pure-Orange.jpg":"slabs/acrylic/Grandex/P-199-Pure-Orange.jpg","acrylic/Grandex/P-427-Green-Lime.jpg":"slabs/acrylic/Grandex/P-427-Green-Lime.jpg","acrylic/Grandex/P118 Natural White.jpg":"slabs/acrylic/Grandex/P118 Natural White.jpg","acrylic/Grandex/P119 Whale White.jpg":"slabs/acrylic/Grandex/P119 Whale White.jpg","acrylic/Grandex/S-201-sl wall.jpg":"slabs/acrylic/Grandex/S-201-sl wall.jpg","acrylic/Grandex/S-202-sl wall.jpg":"slabs/acrylic/Grandex/S-202-sl wall.jpg","acrylic/Grandex/S-203-sl wall.jpg":"slabs/acrylic/Grandex/S-203-sl wall.jpg","acrylic/Grandex/S-204-sl wall.jpg":"slabs/acrylic/Grandex/S-204-sl wall.jpg","acrylic/Grandex/S-205-sl wall.jpg":"slabs/acrylic/Grandex/S-205-sl wall.jpg","acrylic/Grandex/S-206-sl wall.jpg":"slabs/acrylic/Grandex/S-206-sl wall.jpg","acrylic/Grandex/S-207 wall.jpg":"slabs/acrylic/Grandex/S-207 wall.jpg","acrylic/Grandex/S-208-sl wall.jpg":"slabs/acrylic/Grandex/S-208-sl wall.jpg","acrylic/Grandex/S-209-sl wall.jpg":"slabs/acrylic/Grandex/S-209-sl wall.jpg","acrylic/Grandex/S-210-sl wall.jpg":"slabs/acrylic/Grandex/S-210-sl wall.jpg","acrylic/Grandex/S-211-sl wall.jpg":"slabs/acrylic/Grandex/S-211-sl wall.jpg","acrylic/Grandex/S-212-sl wall.jpg":"slabs/acrylic/Grandex/S-212-sl wall.jpg","acrylic/Grandex/S-214-sl wall.jpg":"slabs/acrylic/Grandex/S-214-sl wall.jpg","acrylic/Grandex/S-215-sl wall.jpg":"slabs/acrylic/Grandex/S-215-sl wall.jpg","acrylic/Grandex/S-217-sl wall.jpg":"slabs/acrylic/Grandex/S-217-sl wall.jpg","acrylic/Grandex/S-218-sl wall.jpg":"slabs/acrylic/Grandex/S-218-sl wall.jpg","acrylic/Grandex/S-220 Crystal snowflake_List.jpg":"slabs/acrylic/Grandex/S-220 Crystal snowflake_List.jpg","acrylic/Grandex/S-223 Silver Pearl_List.jpg":"slabs/acrylic/Grandex/S-223 Silver Pearl_List.jpg","acrylic/Grandex/S-229 Tempest Grey_List.jpg":"slabs/acrylic/Grandex/S-229 Tempest Grey_List.jpg","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-301.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-301.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-302.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-302.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-303.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-303.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-304.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-304.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-305.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-305.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-307.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-307.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-308.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-308.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-309.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-309.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-310.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-310.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-312.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-312.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-313.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-313.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-314.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-314.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-315.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-315.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-318.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-318.webp","acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-320.webp":"slabs/acrylic/Grandex/SABLON_WALL_SOLID_SURFACE_D-320.webp","acrylic/Grandex/М-724 Cloud Concrete.jpg":"slabs/acrylic/Grandex/М-724 Cloud Concrete.jpg","acrylic/Grandex/М-728-Obsidian-Soil.jpg":"slabs/acrylic/Grandex/М-728-Obsidian-Soil.jpg","quartz/Noblle/NOBLLE Shablon wall Q799 Теплая Калакатта_sv.jpg":"slabs/quartz/Noblle/NOBLLE Shablon wall Q799 Теплая Калакатта_sv.jpg","quartz/Noblle/Q104-White-Quartz.jpg":"slabs/quartz/Noblle/Q104-White-Quartz.jpg","quartz/Noblle/Q117-Белый-нефрит.jpg":"slabs/quartz/Noblle/Q117-Белый-нефрит.jpg","quartz/Noblle/Q122-White-Salt.jpg":"slabs/quartz/Noblle/Q122-White-Salt.jpg","quartz/Noblle/Q131-Черный-песок.jpg":"slabs/quartz/Noblle/Q131-Черный-песок.jpg","quartz/Noblle/Q703-Калакатта-Борджини.jpg":"slabs/quartz/Noblle/Q703-Калакатта-Борджини.jpg","quartz/Noblle/Q707-Черная-Сахара.jpg":"slabs/quartz/Noblle/Q707-Черная-Сахара.jpg","quartz/Noblle/Q715 Carrara.jpg":"slabs/quartz/Noblle/Q715 Carrara.jpg","quartz/Noblle/Q716-Солнечная-Каррара.jpg":"slabs/quartz/Noblle/Q716-Солнечная-Каррара.jpg","quartz/Noblle/Q717-Белая-Джойя.jpg":"slabs/quartz/Noblle/Q717-Белая-Джойя.jpg","quartz/Noblle/Q718-Лунная-Каррара.jpg":"slabs/quartz/Noblle/Q718-Лунная-Каррара.jpg","quartz/Noblle/Q719-Черная-Каррара.jpg":"slabs/quartz/Noblle/Q719-Черная-Каррара.jpg","quartz/Noblle/Q735-Белый-Венато.jpg":"slabs/quartz/Noblle/Q735-Белый-Венато.jpg","quartz/Noblle/Q740-Калакатта-Венато.jpg":"slabs/quartz/Noblle/Q740-Калакатта-Венато.jpg","quartz/Noblle/Q744-Калакатта-Белая.jpg":"slabs/quartz/Noblle/Q744-Калакатта-Белая.jpg","quartz/Noblle/Q757-Калакатта-Золото.jpg":"slabs/quartz/Noblle/Q757-Калакатта-Золото.jpg","quartz/Noblle/Q765-Марквина-Черная.jpg":"slabs/quartz/Noblle/Q765-Марквина-Черная.jpg","quartz/Noblle/Q785-Калакатта-Золотая.jpg":"slabs/quartz/Noblle/Q785-Калакатта-Золотая.jpg","quartz/Noblle/Q790 Venato Royal.jpg":"slabs/quartz/Noblle/Q790 Venato Royal.jpg","quartz/Noblle/Q795-Темная-волшебная-калакатта.jpg":"slabs/quartz/Noblle/Q795-Темная-волшебная-калакатта.jpg","quartz/Noblle/Q796-Белая-волшебная-калакатта.jpg":"slabs/quartz/Noblle/Q796-Белая-волшебная-калакатта.jpg","quartz/Noblle/Q797-Калакатта-истинный-свет.jpg":"slabs/quartz/Noblle/Q797-Калакатта-истинный-свет.jpg","quartz/Noblle/Q798-Элегантная-калакатта.jpg":"slabs/quartz/Noblle/Q798-Элегантная-калакатта.jpg","quartz/Noblle/Q801-Марквина-Бетон.jpg":"slabs/quartz/Noblle/Q801-Марквина-Бетон.jpg","quartz/Noblle/Q810-Серое-свечение.jpg":"slabs/quartz/Noblle/Q810-Серое-свечение.jpg","quartz/Noblle/Q811-Белый-бетон.jpg":"slabs/quartz/Noblle/Q811-Белый-бетон.jpg","quartz/Noblle/Q840-Белая-Тайна.jpg":"slabs/quartz/Noblle/Q840-Белая-Тайна.jpg","quartz/Noblle/Q850-Городской-Серый.jpg":"slabs/quartz/Noblle/Q850-Городской-Серый.jpg","quartz/Noblle/Q859-Бронзовый-бетон.jpg":"slabs/quartz/Noblle/Q859-Бронзовый-бетон.jpg","quartz/Noblle/Q880-Серый-бетон.jpg":"slabs/quartz/Noblle/Q880-Серый-бетон.jpg","quartz/Noblle/Q901-Золотая-патагония.jpg":"slabs/quartz/Noblle/Q901-Золотая-патагония.jpg","quartz/Noblle/Q902-Платиновая-Патагония-1.jpg":"slabs/quartz/Noblle/Q902-Платиновая-Патагония-1.jpg","quartz/Noblle/Q913-Белая-луна.jpg":"slabs/quartz/Noblle/Q913-Белая-луна.jpg","quartz/Noblle/Q921-Черная-Арабескато.jpg":"slabs/quartz/Noblle/Q921-Черная-Арабескато.jpg","quartz/Noblle/Q922-Белая-Арабескато.jpg":"slabs/quartz/Noblle/Q922-Белая-Арабескато.jpg","quartz/Noblle/Q923-Арабескато-Корхия.jpg":"slabs/quartz/Noblle/Q923-Арабескато-Корхия.jpg","quartz/Noblle/Q930-Королевский-бежевый.jpg":"slabs/quartz/Noblle/Q930-Королевский-бежевый.jpg","quartz/Noblle/Q931-Ореховый.jpg":"slabs/quartz/Noblle/Q931-Ореховый.jpg","quartz/Ceasarstone/1141-Чистый-Белый.jpg":"slabs/quartz/Ceasarstone/1141-Чистый-Белый.jpg","quartz/Ceasarstone/3100-Ультра-Черный.jpg":"slabs/quartz/Ceasarstone/3100-Ультра-Черный.jpg","quartz/Ceasarstone/4011-Бетонный-Ливень.jpg":"slabs/quartz/Ceasarstone/4011-Бетонный-Ливень.jpg","quartz/Ceasarstone/4023-Бетонный-континент.jpg":"slabs/quartz/Ceasarstone/4023-Бетонный-континент.jpg","quartz/Ceasarstone/4033-Прочный-Бетон-(1).jpg":"slabs/quartz/Ceasarstone/4033-Прочный-Бетон-(1).jpg","quartz/Ceasarstone/4044-Воздушный-Бетон-(1).jpg":"slabs/quartz/Ceasarstone/4044-Воздушный-Бетон-(1).jpg","quartz/Ceasarstone/4130-Ракушечник.jpg":"slabs/quartz/Ceasarstone/4130-Ракушечник.jpg","quartz/Ceasarstone/4230-Шитаке.jpg":"slabs/quartz/Ceasarstone/4230-Шитаке.jpg","quartz/Ceasarstone/5003-Серый-Камень.jpg":"slabs/quartz/Ceasarstone/5003-Серый-Камень.jpg","quartz/Ceasarstone/5043.jpg":"slabs/quartz/Ceasarstone/5043.jpg","quartz/Ceasarstone/5100-Черная-Ваниль.jpg":"slabs/quartz/Ceasarstone/5100-Черная-Ваниль.jpg","quartz/Ceasarstone/5110-Альпийский-Туман.jpg":"slabs/quartz/Ceasarstone/5110-Альпийский-Туман.jpg","quartz/Ceasarstone/5133-Серая-Симфония.jpg":"slabs/quartz/Ceasarstone/5133-Серая-Симфония.jpg","quartz/Ceasarstone/5141-Морозная-Каррина.jpg":"slabs/quartz/Ceasarstone/5141-Морозная-Каррина.jpg","quartz/Ceasarstone/5143-Белая-Аттика.jpg":"slabs/quartz/Ceasarstone/5143-Белая-Аттика.jpg","quartz/Ceasarstone/5212-Тот-Рояль.jpg":"slabs/quartz/Ceasarstone/5212-Тот-Рояль.jpg","quartz/Ceasarstone/5810-Черный-Храм.jpg":"slabs/quartz/Ceasarstone/5810-Черный-Храм.jpg","quartz/Ceasarstone/6003-Прибрежный-Серый.jpg":"slabs/quartz/Ceasarstone/6003-Прибрежный-Серый.jpg","quartz/Ceasarstone/6046-Туманная-Пустошь.jpg":"slabs/quartz/Ceasarstone/6046-Туманная-Пустошь.jpg","quartz/Ceasarstone/6131-Белый-Дрифт.jpg":"slabs/quartz/Ceasarstone/6131-Белый-Дрифт.jpg","quartz/Ceasarstone/6338-Лесные-Массивы.jpg":"slabs/quartz/Ceasarstone/6338-Лесные-Массивы.jpg","quartz/Ceasarstone/6600.jpg":"slabs/quartz/Ceasarstone/6600.jpg"};
+function slabRelative(m){const source=sources.find(x=>x.brand===m.brand);if(!source)return null;const file=decodeURIComponent(m.url.split('/').pop());return slabFiles[source.path+'/'+file]||null;}
+function slabCandidates(m){const path=slabRelative(m);if(!path)return [m.thumb];const encoded=path.split('/').map(encodeURIComponent).join('/');return ['../'+encoded,'https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/'+encoded];}
+function setSlabImage(img,m){const urls=slabCandidates(m);let i=0;img.onerror=()=>{if(++i<urls.length)img.src=urls[i];else {img.onerror=null;if(img.id==='slabPhoto')$('slabStatus').textContent='Оригинал недоступен; показана рабочая текстура.';img.src=m.thumb;}};if(img.id==='slabPhoto')img.onload=()=>{if(img.src===new URL(m.thumb,location.href).href)$('slabStatus').textContent='Оригинал недоступен; показана рабочая текстура.';else $('slabStatus').textContent='Оригинальная фотография из архива.';};img.src=urls[0];}
+function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;});}
+async function getSlab(m){for(const url of slabCandidates(m)){try{const r=await fetch(url);if(!r.ok)continue;const blob=await r.blob();if(!blob.type.startsWith('image/'))continue;return {blob,original:!!slabRelative(m)};}catch(e){}}if(slabRelative(m)){const r=await fetch(m.thumb);if(r.ok){const blob=await r.blob();if(blob.type.startsWith('image/'))return {blob,original:false};}}throw Error('Не удалось загрузить фотографию листа');}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+let slabSelected=null;
+$('openSlab').onclick=()=>{const m=mat;openImageViewer(m.brand+' '+m.code+' '+(m.name||''),[...slabCandidates(m),m.thumb],decodeURIComponent(m.url.split('/').pop()),m);};
+$('closeSlab').onclick=()=>$('slabDialog').close();
+$('saveSlab').onclick=async()=>{try{const {blob}=await getSlab(slabSelected);downloadBlob(blob,decodeURIComponent(slabSelected.url.split('/').pop()));}catch(e){$('slabStatus').textContent=e.message;}};
+$('shareSlab').onclick=async()=>{try{const {blob}=await getSlab(slabSelected);const f=new File([blob],decodeURIComponent(slabSelected.url.split('/').pop()),{type:blob.type});if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:slabSelected.brand+' '+slabSelected.code});}else{downloadBlob(blob,f.name);$('slabStatus').textContent='Фото сохранено для отправки клиенту.';}}catch(e){if(e.name!=='AbortError')$('slabStatus').textContent=e.message;}};
+async function imageFromBlob(blob){const u=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});return loadImage(u);}
+async function renderView(which){const prev=view;let xml;try{view=which;draw();xml=new XMLSerializer().serializeToString($('drawing'));}finally{view=prev;draw();}return imageFromBlob(new Blob([xml],{type:'image/svg+xml'}));}
+async function exportImages(){const items=[];const chosen=mat;if($('export3d').checked)items.push({title:'Объёмный вид',im:await renderView('3d')});if($('exportPlan').checked)items.push({title:'Чертёж сверху',im:await renderView('2d')});if($('exportSlab').checked){const {blob,original}=await getSlab(chosen);items.push({title:original?'Фотография целого листа':'Рабочая текстура (оригинал отсутствует)',im:await imageFromBlob(blob)});}if($('exportSinks').checked){for(const [prefix,modelId] of [['sink','model'],['sink2','model2']]){if(!$(prefix)?.checked)continue;if(vessel(prefix)){const m=vesselModel(prefix);items.push({title:'Massimo '+m.name+' · '+m.width_mm+' × '+m.depth_mm+' × '+m.height_mm+' мм · '+vesselFinishText($(prefix+'VFinish')?.value||'white'),im:await loadImage(m.card)});items.push({title:'Massimo '+m.name+' — интерьер',im:await loadImage(m.render)});continue;}if(chosen.type==='quartz')continue;const model=$(modelId)?.value;const card=sinkDrawings[model];if(!card)continue;const width=Number($(prefix+'W').value),depth=Number($(prefix+'D').value);const title=(cat==='b'?'Раковина':'Мойка')+(prefix==='sink2'?' 2':' 1')+' — модель '+model+' · '+width+' × '+depth+' мм';items.push({title,im:await loadImage(card)});}}return items;}
+$('save').onclick=async()=>{const status=$('stoneStatus');try{const chosen=mat;const items=await exportImages();if(!items.length)throw Error('Выберите хотя бы один элемент экспорта');const c=document.createElement('canvas'),w=1520,pad=50;const sizes=items.map(x=>Math.min(980,(w-2*pad)*x.im.height/x.im.width));c.width=w;c.height=150+items.reduce((a,x,i)=>a+sizes[i]+90,0);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,c.height);ctx.fillStyle='#263832';ctx.font='bold 36px Arial';ctx.fillText('АЗБУКА АКРИЛА',pad,58);ctx.font='26px Arial';ctx.fillText(chosen.brand+' '+chosen.code+' '+(chosen.name||''),pad,104);let y=145;for(let i=0;i<items.length;i++){const item=items[i],h=sizes[i],iw=h*item.im.width/item.im.height;ctx.font='bold 26px Arial';ctx.fillText(item.title,pad,y+30);ctx.drawImage(item.im,(w-iw)/2,y+48,iw,h);y+=h+90;}c.toBlob(blob=>{if(blob)downloadBlob(blob,'Azbuka-'+chosen.code+'.png');else status.textContent='Не удалось сохранить изображение';},'image/png');}catch(e){status.textContent='Экспорт: '+e.message;}};
+// Self-contained A4 PDF writer: embeds JPEG pages, no external library.
+function pdfFromCanvases(canvases){
+ const enc=new TextEncoder(),chunks=[],offsets=[0];let length=0;
+ const push=v=>{const a=typeof v==='string'?enc.encode(v):v;chunks.push(a);length+=a.length;};
+ const obj=(n,body)=>{offsets[n]=length;push(n+' 0 obj\n');push(body);push('\nendobj\n');};
+ const stream=(n,dict,bytes)=>{offsets[n]=length;push(n+' 0 obj\n<< '+dict+' /Length '+bytes.length+' >>\nstream\n');push(bytes);push('\nendstream\nendobj\n');};
+ push('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Count '+canvases.length+' /Kids ['+canvases.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+ canvases.forEach((c,i)=>{const n=3+i*3;obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>');const jpg=Uint8Array.from(atob(c.toDataURL('image/jpeg',.94).split(',')[1]),x=>x.charCodeAt(0));stream(n+1,'/Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',jpg);stream(n+2,'',enc.encode('q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ'));});
+ const start=length;push('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');for(let n=1;n<offsets.length;n++)push(String(offsets[n]).padStart(10,'0')+' 00000 n \n');push('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');return new Blob(chunks,{type:'application/pdf'});
+}
+function exportPage(items,chosen,i,total){const c=document.createElement('canvas');c.width=1654;c.height=2339;const ctx=c.getContext('2d'),p=100;ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#263832';ctx.font='bold 46px Arial';ctx.fillText('АЗБУКА АКРИЛА',p,120);ctx.font='32px Arial';ctx.fillText(chosen.brand+' '+chosen.code+' '+(chosen.name||''),p,180,c.width-2*p);ctx.strokeStyle='#d7ded8';ctx.beginPath();ctx.moveTo(p,215);ctx.lineTo(c.width-p,215);ctx.stroke();const top=250,bottom=c.height-160,gap=45,slot=(bottom-top-gap)/2;items.forEach((item,j)=>{const y=top+j*(slot+gap);ctx.fillStyle='#263832';ctx.font='bold 34px Arial';ctx.fillText(item.title,p,y+38,c.width-2*p);const available=slot-65;const scale=Math.min((c.width-2*p)/item.im.width,available/item.im.height);const w=item.im.width*scale,h=item.im.height*scale;ctx.drawImage(item.im,(c.width-w)/2,y+60+(available-h)/2,w,h);});ctx.font='26px Arial';ctx.fillStyle='#63756a';ctx.fillText('Эскиз для предварительного согласования',p,c.height-100);ctx.textAlign='right';ctx.fillText((i+1)+' / '+total,c.width-p,c.height-100);return c;}
+function exportPages(items,chosen){const total=Math.ceil(items.length/2);return Array.from({length:total},(_,i)=>exportPage(items.slice(i*2,i*2+2),chosen,i,total));}
+$('pdf').onclick=async()=>{const status=$('stoneStatus');const btn=$('pdf');btn.disabled=true;try{const chosen=mat;const items=await exportImages();if(!items.length)throw Error('Выберите хотя бы один элемент экспорта');const pages=exportPages(items,chosen);downloadBlob(pdfFromCanvases(pages),'Azbuka-'+chosen.code+'.pdf');}catch(e){status.textContent='PDF: '+e.message;}finally{btn.disabled=$('save').disabled;}};
+// Print the very same A4 page canvases used by PDF, in an isolated print document.
+$('print').onclick=async()=>{
+ const status=$('stoneStatus');
+ const popup=window.open('','_blank');
+ if(!popup){status.textContent='Разрешите всплывающие окна для печати.';return;}
+ try{
+  popup.document.write('<!doctype html><html lang="ru"><meta charset="utf-8"><title>АЗБУКА АКРИЛА — Печать</title><style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:white}article{width:210mm;height:297mm;break-inside:avoid;page-break-inside:avoid;overflow:hidden}article+article{break-before:page;page-break-before:always}article img{display:block;width:100%;height:100%;object-fit:contain}@media screen{body{background:#eee}article{margin:12px auto;background:white;max-width:100%}}</style><body><p id="loading">Подготовка страниц…</p></body></html>');popup.document.close();
+  const chosen=mat,items=await exportImages();if(!items.length)throw Error('Выберите хотя бы один элемент экспорта');
+  const pages=exportPages(items,chosen);const doc=popup.document;doc.body.replaceChildren();
+  await Promise.all(pages.map(canvas=>{const article=doc.createElement('article'),img=doc.createElement('img');img.alt='Страница эскиза';article.append(img);doc.body.append(article);return new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Не удалось подготовить страницу'));img.src=canvas.toDataURL('image/png');});}));
+  if(popup.closed)return;popup.focus();popup.print();
+ }catch(e){if(!popup.closed)popup.close();status.textContent='Печать: '+e.message;}
+};
+async function loadStone(m){
+ const status=document.getElementById('stoneStatus');
+ if(m.loaded){if(mat===m){status.textContent='';draw();}return;}
+ if(mat===m)status.textContent='Загрузка текстуры '+m.brand+'…';
+ try{const response=await fetch(m.url);if(!response.ok)throw Error('HTTP '+response.status);const blob=await response.blob();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});const image=new Image();image.src=data;await image.decode();m.texture=data;m.imageRatio=image.naturalWidth/image.naturalHeight;[m.tileW,m.tileH]=textureSize(m,m.imageRatio);m.loaded=true;if(mat===m){status.textContent='';draw();}}
+ catch(e){if(mat===m){status.textContent='Не удалось загрузить текстуру. Проверьте интернет и выберите материал ещё раз.';draw();}}
+}
+const catalogRoot='https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/';
+const catalogPath=src=>src.path.split('/').map(encodeURIComponent).join('/');
+function parseStoneCatalog(data,src){
+ if(data?.schema_version!==1||data.brand!==src.brand||data.material_type!==src.type||!Array.isArray(data.items)||!data.items.length)throw Error('Invalid catalog');
+ const seen=new Set();return data.items.map(item=>{
+  if(!item||typeof item.sku!=='string'||!item.sku.trim()||typeof item.image!=='string'||!item.image||/[\\/]/.test(item.image)||! /\.(jpg|jpeg|webp|png)$/i.test(item.image))throw Error('Invalid material');
+  const code=item.sku.trim();if(seen.has(code))throw Error('Duplicate SKU');seen.add(code);
+  const url=catalogRoot+catalogPath(src)+'/'+encodeURIComponent(item.image);
+  const previous=oldMeta.find(x=>x.code===code)||oldMeta.find(x=>x.code===code.replace(/ A$/,''));
+  return {code,name:typeof item.name==='string'?item.name:'',brand:src.brand,type:src.type,series:item.series||'',url,thumb:url,texture:blankStone,tileW:previous?.tileW||3000,tileH:previous?.tileH||750,loaded:false,texture_dimensions_mm:item.texture_dimensions_mm??null,sheet_dimensions_mm:item.sheet_dimensions_mm??null,price_group:item.price_group??null,status:item.status??null};
+ }).sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));
+}
+async function getCatalogJSON(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
+async function refreshStones(){
+ const fallback=[],failed=[];const lists=await Promise.all(sources.map(async src=>{
+  try{return parseStoneCatalog(await getCatalogJSON(catalogRoot+catalogPath(src)+'/catalog.json'),src);}
+  catch(e){fallback.push(src.brand);try{const files=await getCatalogJSON('https://api.github.com/repos/d89139102041-svg/Stone-catalog/contents/'+catalogPath(src));if(!Array.isArray(files))throw Error('Invalid list');const result=src.type==='acrylic'?decorateGrandex(files):quartzList(files,src);if(!result.length)throw Error('Empty list');return result;}catch(e){failed.push(src.brand);return materials.filter(m=>m.brand===src.brand);}}
+ }));
+ const old=mat,previous=new Map(materials.map(m=>[m.url,m]));materials=lists.flat().map(m=>{const prior=previous.get(m.url);return prior?Object.assign(prior,m,prior.loaded?{texture:prior.texture,loaded:true,imageRatio:prior.imageRatio,tileW:prior.tileW,tileH:prior.tileH}:{}):m;});
+ mat=materials.find(m=>m.url===old.url)||materials[0];if(mat.type!==old.type)materialMount(true);catalog();draw();loadStone(mat);
+ $('catalogStatus').textContent='Каталог · '+materials.length+' материалов'+(fallback.length?' · резервный список: '+fallback.join(', '):' · JSON')+(failed.length?' · сохранённый список: '+failed.join(', '):'');
+}
+
+setup();
+catalog();
+loadStone(mat);
+refreshStones();
+</script></html>
