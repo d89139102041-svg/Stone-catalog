@@ -242,12 +242,12 @@ function catalog(){
   const series=[...new Set(pool.map(groupOf).filter(Boolean))].sort((a,b)=>(order.includes(a)?order.indexOf(a):99)-(order.includes(b)?order.indexOf(b):99)||a.localeCompare(b));
   if(seriesFilter&&!series.includes(seriesFilter))seriesFilter='';
   const mobile=matchMedia('(max-width:760px)').matches;
-  if(mobile&&grandex&&!seriesFilter&&!q)seriesFilter=series[0]||'';
+  
   const seriesButtons=$('seriesButtons');
-  seriesButtons.hidden=!(mobile&&grandex&&series.length);
+  seriesButtons.hidden=true;
   seriesButtons.replaceChildren();
   if(!seriesButtons.hidden){for(const v of series){const b=document.createElement('button');b.type='button';b.textContent=v+' · '+pool.filter(m=>groupOf(m)===v).length;b.className=v===seriesFilter&&!q?'active':'';b.setAttribute('aria-pressed',String(v===seriesFilter&&!q));b.onclick=()=>{seriesFilter=v;$('search').value='';catalog();};seriesButtons.append(b);}}
-  $('seriesFilter').replaceChildren(new Option('Все серии',''),...series.map(v=>new Option('Серия '+v,v)));$('seriesFilter').value=seriesFilter;$('seriesFilter').hidden=!series.length||(mobile&&grandex);
+  $('seriesFilter').replaceChildren(new Option('Все серии',''),...series.map(v=>new Option('Серия '+v,v)));$('seriesFilter').value=seriesFilter;$('seriesFilter').hidden=!series.length;
   const list=pool.filter(m=>(!seriesFilter||(mobile&&grandex&&q)||groupOf(m)===seriesFilter)&&(!q||normalize(m.code).includes(q)||normalize(m.name).includes(q)||normalize(m.brand+' '+m.code).includes(q)));
   $('count').textContent=` ${list.length} материалов`;
   const nodes=[];let last='';for(const m of list){const group=m.brand+(groupOf(m)?' · Серия '+groupOf(m):'');if(group!==last){const h=document.createElement('div');h.className='seriesTitle';h.textContent=group;nodes.push(h);last=group;}
