@@ -1,0 +1,85 @@
+name: Prepare optimized configurator
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/configurator-speed.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Build previews and validate HTML
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          import hashlib, json, re, subprocess
+          root=Path("configurator")
+          preview=root/"previews"
+          preview.mkdir(exist_ok=True)
+          assets={}
+          stones={}
+          def thumb(src,dest,limit):
+              with Image.open(src) as im:
+                  im=ImageOps.exif_transpose(im)
+                  im.thumbnail(limit,Image.Resampling.LANCZOS)
+                  im.convert("RGB").save(dest,"WEBP",quality=78,method=6)
+          for src in sorted((root/"assets").iterdir()):
+              if src.suffix.lower() not in (".png",".jpg",".jpeg",".webp"): continue
+              name="a-"+src.stem+".webp"
+              thumb(src,preview/name,(720,720))
+              assets["assets/"+src.name]="previews/"+name
+          for path in ["acrylic/Grandex","quartz/Avant","quartz/Ceasarstone","quartz/Noblle","quartz/Аварус"]:
+              for item in json.loads((Path(path)/"catalog.json").read_text())["items"]:
+                  key=path+"/"+item["image"]
+                  name="s-"+hashlib.sha256(key.encode()).hexdigest()[:20]+".webp"
+                  thumb(Path(key),preview/name,(250,250))
+                  stones[key]="previews/"+name
+          assert len(stones)==263 and len(assets)==52,(len(stones),len(assets))
+          p=root/"index.html"
+          s=p.read_text()
+          def rep(a,b,n=1):
+              global s
+              assert s.count(a)>=n,a
+              s=s.replace(a,b,n)
+          helper="""const stoneHost=location.hostname==='d89139102041-svg.github.io'?'https://d89139102041-svg.github.io/Stone-catalog/':'https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/';
+          function previewSrc(img,original,preview){
+           if(!img||!original)return;
+           const url=preview||assetPreviews[original]||original;
+           if(img.dataset.previewSource===original&&img.dataset.previewTarget===url&&img.getAttribute('src'))return;
+           img.dataset.previewSource=original;img.dataset.previewTarget=url;
+           img.decoding='async';img.loading='lazy';
+           img.onerror=()=>{img.onerror=null;if(url!==original)img.src=original;};img.src=url;
+          }
+          function stonePreview(m){const src=sources.find(x=>x.brand===m.brand);return src&&stonePreviews[src.path+'/'+decodeURIComponent(m.url.split('/').pop())];}
+          """
+          rep("<script>const stoneBase='https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/acrylic/Grandex/';","<script>const assetPreviews="+json.dumps(assets,ensure_ascii=False)+";\nconst stonePreviews="+json.dumps(stones,ensure_ascii=False)+";\n"+helper+"const stoneBase=stoneHost+'acrylic/Grandex/';")
+          rep("const url='https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/'+src.path","const url=stoneHost+src.path")
+          rep("const catalogRoot='https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/';","const catalogRoot=stoneHost;")
+          rep("fetch('https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/bathroom-sinks/vessel/catalog.json')","fetch(stoneHost+'bathroom-sinks/vessel/catalog.json')")
+          rep("fetch(url,{cache:'no-store'})","fetch(url)")
+          rep("img.src=m.thumb;img.loading='lazy';img.alt=m.code;","previewSrc(img,m.thumb,stonePreview(m));img.alt=m.code;")
+          rep("setSlabImage(hover.querySelector('img'),m);","previewSrc(hover.querySelector('img'),m.thumb,stonePreview(m));")
+          rep("if(e.src!==url)e.src=url;e.onclick=()=>openImageViewer","previewSrc(e,url);e.onclick=()=>openImageViewer")
+          rep("      if($(id).getAttribute('src')!==url) $(id).src=url;","      if($('sink')?.checked&&!vessel('sink')&&mat.type!=='quartz')previewSrc($(id),url);")
+          rep("if($(id).getAttribute('src')!==url) $(id).src=url;","if($('sink2')?.checked&&!vessel('sink2')&&mat.type!=='quartz')previewSrc($(id),url);")
+          rep("async function exportImages(){const items=[];const chosen=mat;","async function exportImages(){const items=[];const chosen=mat;await loadStone(chosen);if(!chosen.loaded)throw Error('Дождитесь загрузки оригинальной текстуры');if(mat!==chosen)throw Error('Материал изменился. Повторите экспорт.');")
+          rep("async function loadStone(m){","const pendingTextures=new WeakMap();\nasync function loadStone(m){\n if(m.loaded)return loadStoneOriginal(m);\n if(pendingTextures.has(m))return pendingTextures.get(m);\n const task=loadStoneOriginal(m);pendingTextures.set(m,task);try{await task;}finally{pendingTextures.delete(m);}\n}\nasync function loadStoneOriginal(m){")
+          for i,js in enumerate(re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',s,re.S)):
+              tmp=Path("/tmp/configurator-check-"+str(i)+".js")
+              tmp.write_text(js)
+              subprocess.run(["node","--check",str(tmp)],check=True)
+          p.write_text(s)
+          print("Prepared",len(assets),len(stones),"previews")
+          
+          PY
+      - name: Commit validated files to review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add configurator/index.html configurator/previews
+          git commit -m "Optimize configurator images without changing originals"
+          git push origin HEAD:refs/heads/configurator-speed-build
