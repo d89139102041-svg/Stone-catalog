@@ -1,0 +1,75 @@
+name: Prepare fast slab previews
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/slab-speed.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Create slab previews and validate
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          import re,json,hashlib,subprocess
+          p=Path("configurator/index.html")
+          s=p.read_text()
+          files=json.loads(re.search(r"const slabFiles=(\{[^\n]+\});",s).group(1))
+          out=p.parent/"slab-previews";out.mkdir(exist_ok=True)
+          mapping={}
+          total=0
+          for src in sorted(set(files.values())):
+              source=Path(src)
+              if not source.is_file(): raise FileNotFoundError(src)
+              name=hashlib.sha256(src.encode()).hexdigest()[:20]+".webp"
+              dest=out/name
+              with Image.open(source) as im:
+                  im=ImageOps.exif_transpose(im)
+                  im.thumbnail((1400,1400),Image.Resampling.LANCZOS)
+                  im.convert("RGB").save(dest,"WEBP",quality=80,method=6)
+              mapping[src]="slab-previews/"+name
+              total+=source.stat().st_size
+          assert len(mapping)==263
+          def rep(a,b):
+              global s
+              assert s.count(a)==1,a
+              s=s.replace(a,b)
+          rep("function slabRelative(m){","const slabPreviews="+json.dumps(mapping,ensure_ascii=False)+";\nfunction slabPreview(m){return slabPreviews[slabRelative(m)]||null;}\nfunction slabRelative(m){")
+          rep("let zoom=false;const toggle=()=>{zoom=!zoom;","let zoom=false,originalRequested=false;const toggle=()=>{zoom=!zoom;if(zoom&&slab&&slabPreview(slab)&&!originalRequested)showOriginal();")
+          rep("btn('Увеличить / вписать',toggle);const save=btn('Скачать',async()=>{try{const r=await fetch(im.src);if(!r.ok)throw Error();downloadBlob(await r.blob(),filename);}", "btn('Увеличить / вписать',toggle);if(slab&&slabPreview(slab))btn('Оригинал',()=>showOriginal());const save=btn('Скачать',async()=>{try{if(slab){const {blob}=await getSlab(slab);downloadBlob(blob,filename);return;}const r=await fetch(im.src);if(!r.ok)throw Error();downloadBlob(await r.blob(),filename);}")
+          a=s.index("  let i=0;const candidates=urls.filter(Boolean)")
+          b=s.index("\n}",a)
+          s=s[:a]+"""  let i=0;const candidates=urls.filter(Boolean).map(u=>new URL(u,location.href).href);
+            const preview=slab&&slabPreview(slab);
+            function loadCandidate(){im.src=candidates[i];}
+            function showOriginal(){
+              if(originalRequested||!candidates.length)return;
+              originalRequested=true;status.textContent='Загрузка оригинала…';
+              const original=new Image();let j=0;
+              original.onload=()=>{if(!dialog.isConnected)return;im.onload=null;im.onerror=null;im.src=original.src;save.disabled=false;status.textContent=j===candidates.length-1?'Рабочая текстура (если оригинал недоступен)':'Оригинальная фотография листа';};
+              original.onerror=()=>{if(++j<candidates.length)original.src=candidates[j];else {originalRequested=false;status.textContent='Оригинал недоступен; показана копия для просмотра.';}};
+              original.src=candidates[j];
+            }
+            im.onload=()=>{save.disabled=false;status.textContent=preview&&!originalRequested?'Быстрый просмотр · оригинал доступен при увеличении и скачивании':slab?(i===candidates.length-1?'Рабочая текстура (если оригинал недоступен)':'Оригинальная фотография листа'):'';};
+            im.onerror=()=>{if(preview&&!originalRequested){originalRequested=true;i=0;if(candidates.length)loadCandidate();else status.textContent='Изображение отсутствует';return;}save.disabled=true;if(++i<candidates.length)loadCandidate();else status.textContent='Не удалось загрузить изображение';};
+            if(preview){im.decoding='async';im.src=preview;save.disabled=false;}else if(candidates.length){loadCandidate();}else status.textContent='Изображение отсутствует';
+            dialog.showModal();"""+s[b:]
+          for i,js in enumerate(re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',s,re.S)):
+              tmp=Path("/tmp/slab-check-"+str(i)+".js");tmp.write_text(js)
+              subprocess.run(["node","--check",str(tmp)],check=True)
+          p.write_text(s)
+          print("Slab previews:",len(mapping),"Original bytes:",total,"Preview bytes:",sum(x.stat().st_size for x in out.glob("*.webp")))
+          
+          PY
+      - name: Commit validated files to review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add configurator/index.html configurator/slab-previews
+          git commit -m "Load fast slab previews while retaining original exports"
+          git push origin HEAD:refs/heads/slab-speed-build
