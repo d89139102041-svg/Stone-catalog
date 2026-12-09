@@ -1101,7 +1101,7 @@ refreshStones();
   if(!choices.children.length){const p=document.createElement('p');p.textContent='Нет доступных вариантов';choices.append(p);}
   overlay.hidden=false;
  }
- document.addEventListener('pointerdown',e=>{const sel=e.target.closest?.('.mobileUx select');if(!mq.matches||!sel||sel.disabled)return;e.preventDefault();open(sel);},true);
+ document.addEventListener('pointerdown',e=>{const sel=e.target.closest?.('.mobileUx select');if(!mq.matches||!sel||sel.disabled)return;e.preventDefault();},true);
  document.addEventListener('click',e=>{const sel=e.target.closest?.('.mobileUx select');if(!mq.matches||!sel||sel.disabled)return;e.preventDefault();e.stopPropagation();if(overlay.hidden)open(sel);},true);
  document.addEventListener('keydown',e=>{const sel=e.target.closest?.('.mobileUx select');if(mq.matches&&sel&&(e.key==='Enter'||e.key===' '||e.key==='ArrowDown')){e.preventDefault();open(sel);}},true);
  mq.addEventListener?.('change',close);
