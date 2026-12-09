@@ -16,13 +16,16 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           from PIL import Image, ImageOps
-          import re,json,hashlib,subprocess
+          import re,json,hashlib,subprocess,unicodedata
           p=Path("configurator/index.html")
           s=p.read_text()
           files=json.loads(re.search(r"const slabFiles=(\{[^\n]+\});",s).group(1))
           out=p.parent/"slab-previews";out.mkdir(exist_ok=True)
           mapping={}
           total=0
+          actual={unicodedata.normalize('NFC',str(x)):str(x) for x in Path('slabs').rglob('*') if x.is_file()}
+          files={k:actual.get(unicodedata.normalize('NFC',v),v) for k,v in files.items()}
+          s=re.sub(r'const slabFiles=\{[^\n]+\};',lambda m:'const slabFiles='+json.dumps(files,ensure_ascii=False)+';',s,count=1)
           for src in sorted(set(files.values())):
               source=Path(src)
               if not source.is_file(): raise FileNotFoundError(src)
