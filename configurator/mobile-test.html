@@ -1072,13 +1072,13 @@ function orbitDisposeGroup(group){
   if(!group)return;
   while(group.children.length){const obj=group.children[0];group.remove(obj);obj.traverse?.(n=>{n.geometry?.dispose?.();if(Array.isArray(n.material))n.material.forEach(m=>m.dispose?.());else n.material?.dispose?.();});}
 }
-function orbitFitModules(length){
+function orbitFitModules(length,balanced=false){
   const target=Math.max(0,Math.min(20000,Math.floor(length))),sizes=[800,600,500,450,400,300];
   const best=Array(target+1).fill(null);best[0]=[];
   for(let n=0;n<=target;n++)if(best[n])for(const size of sizes){
     const next=n+size;if(next>target)continue;
     const candidate=[...best[n],size];
-    if(!best[next]||candidate.length<best[next].length)best[next]=candidate;
+    if(!best[next]||candidate.length<best[next].length||(balanced&&candidate.length===best[next].length&&candidate.reduce((sum,w)=>sum+w*w,0)<best[next].reduce((sum,w)=>sum+w*w,0)))best[next]=candidate;
   }
   let used=target;while(used>0&&!best[used])used--;
   return {widths:best[used]||[],filler:target-used};
@@ -1094,10 +1094,10 @@ function cabinetRuns(cfg){
 }
 function cabinetLayout(cfg){
  const runs=cabinetRuns(cfg),main=runs.find(r=>r.main)||runs[0],result=[];
- for(const run of runs){let left=0,right=0;if(cfg.form==='U'&&run.main){left=Math.min(1000,run.length/2);right=Math.min(1000,run.length-left);if(left>0)result.push({run,start:run.start,width:left,corner:'left'});if(right>0)result.push({run,start:run.start+run.length-right,width:right,corner:'right'});}const fit=orbitFitModules(run.length-left-right);let start=run.start+left+fit.filler/2;fit.widths.forEach((width,i)=>{result.push({run,start,width,drawer:run===main&&i===Math.floor(fit.widths.length/2)});start+=width;});}
+ for(const run of runs){let left=0,right=0;if(cfg.form==='U'&&run.main){left=Math.min(1000,run.length/2);right=Math.min(1000,run.length-left);if(left>0)result.push({run,start:run.start,width:left,corner:'left'});if(right>0)result.push({run,start:run.start+run.length-right,width:right,corner:'right'});}const fit=orbitFitModules(run.length-left-right,cfg.category==='b');let start=run.start+left+fit.filler/2;fit.widths.forEach((width,i)=>{result.push({run,start,width,drawer:run===main&&i===Math.floor(fit.widths.length/2)});start+=width;});}
  return result;
 }
-function currentCabinetConfig(){const n=id=>Number($(id)?.value||0);return {form,rightWing:rightWing(),w:n('w'),d:n('d'),h:n('h'),a:n('a'),j:n('j'),b:n('b')};}
+function currentCabinetConfig(){const n=id=>Number($(id)?.value||0);return {form,category:cat,rightWing:rightWing(),w:n('w'),d:n('d'),h:n('h'),a:n('a'),j:n('j'),b:n('b')};}
 function sinkLocal(prefix){const zone=$(prefix+'Zone')?.value||'main',[rx,ry,rw,rh]=regionFor(zone);return {zone,rx,ry,rw,rh,along:zone==='main'?rw:rh,depth:zone==='main'?rh:rw};}
 function sinkPosition(prefix,dx,dy,cw,ch){
  const q=sinkLocal(prefix);
@@ -1212,13 +1212,14 @@ function orbitBuildModel(points,cfg){
   for(const item of cfg.items.filter(v=>v.prefix!=='hob'&&!v.vessel)){const pts=orbitContour(item,item.under?6:0);const hole=new THREE.Path();hole.moveTo(...pts[0]);for(const p of pts.slice(1))hole.lineTo(...p);hole.closePath();shape.holes.push(hole);}
   const topGeo=new THREE.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:false,steps:1,curveSegments:1});topGeo.computeVertexNormals();const top=new THREE.Mesh(topGeo,stoneMat);top.position.z=topZ;top.castShadow=true;top.receiveShadow=true;group.add(top);const topEdges=new THREE.LineSegments(new THREE.EdgesGeometry(topGeo,30),new THREE.LineBasicMaterial({color:0x4b514e,transparent:true,opacity:.65}));top.add(topEdges);
   // Bathroom fronts use a procedural oak-style visual approximation, not a manufacturer scan.
-  if(bath){
+  if(bath&&!s.bathOakTexture){
     const canvas=document.createElement('canvas');canvas.width=512;canvas.height=256;const ctx=canvas.getContext('2d');
     if(ctx){ctx.fillStyle='#b49a76';ctx.fillRect(0,0,512,256);let seed=149;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
       for(let i=0;i<620;i++){const y=rand()*256,a=rand()*2.6+.3;ctx.strokeStyle=i%4===0?'rgba(248,226,185,.20)':'rgba(73,45,24,.12)';ctx.lineWidth=.25+rand()*.8;ctx.beginPath();for(let x=0;x<=512;x+=8){const v=y+Math.sin(x*.021+y*.13)*a+Math.sin(x*.006+y*.04)*a*2;if(x===0)ctx.moveTo(x,v);else ctx.lineTo(x,v);}ctx.stroke();}
-      const tex=new THREE.CanvasTexture(canvas);tex.encoding=THREE.sRGBEncoding;frontMat.map=tex;frontMat.color.set(0xffffff);frontMat.needsUpdate=true;caseMat.color.set(0xb49a76);
+      const tex=new THREE.CanvasTexture(canvas);tex.encoding=THREE.sRGBEncoding;s.bathOakTexture=tex;
     }
   }
+  if(bath&&s.bathOakTexture){frontMat.map=s.bathOakTexture;frontMat.color.set(0xffffff);frontMat.needsUpdate=true;caseMat.color.set(0xb49a76);}
   const golaMat=new THREE.MeshStandardMaterial({color:0x202124,metalness:.65,roughness:.38});
   const mats={bodyH,baseZ:plinth,case:caseMat,back:backMat,shelf:shelfMat,front:frontMat,kick:kickMat,gola:golaMat,handle:handleMat,steel:steelMat,basin:basinMat,basinInner:basinInnerMat,hob:hobMat,burner:burnerMat};
   let moduleCount=0,drawerCount=0;
