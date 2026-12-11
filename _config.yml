@@ -1,0 +1,3 @@
+# Full-resolution slab photos are served from the repository by the configurator.
+exclude:
+  - slabs
