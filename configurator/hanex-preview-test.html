@@ -226,6 +226,7 @@ const sinkSpecs={
 const sinkDrawings={"201": "assets/58a8364df69eb270d439.jpg", "202": "assets/efb52f0cf2f623111ef5.jpg", "203": "assets/277bf8948db508f11568.jpg", "205": "assets/b235f879f4d082eb4fa4.jpg", "205L": "assets/77a31463d25db888a7c1.jpg", "206": "assets/386802694dcbc6b829c5.jpg", "210": "assets/e928c94a25181e78a73a.jpg", "211": "assets/649283c746b0b109e658.jpg", "300": "assets/ab2653e626967c339006.jpg", "380": "assets/264740663b2f059a27d9.jpg", "413": "assets/83b51069643aea87b153.jpg", "450": "assets/3ddc89a89a674ccf36a6.jpg", "500": "assets/41d20a1291e637278ef0.jpg", "K": "assets/61f5608bbef2507ffe63.jpg", "KK": "assets/1f1512e7661d1f5c13fa.jpg"};const sinkPhotos={"201": "assets/966104bf03d958e86dfc.webp", "202": "assets/8b7c9411305d78953f20.webp", "203": "assets/7efe4d67f4840399ddce.webp", "205": "assets/d3f7a2c042a7c22d4b59.webp", "205L": "assets/06fb1c57046958c037f0.webp", "206": "assets/99e4082ff0b05d7b040f.webp", "210": "assets/85bb05453e26ef28928d.webp", "211": "assets/cd72a91b0a205e3281e6.webp", "300": "assets/e58e8db3777a4cfa053f.webp", "380": "assets/3a1e5f84b84efec1c524.webp", "413": "assets/9c1b173a75cd85ea7df6.webp", "450": "assets/b35d933df0f8d8165615.webp", "500": "assets/1f5f86070c714220d1c3.webp", "K": "assets/12445312b07a13629f60.webp", "KK": "assets/6cc9c0e3e3bec8d110f7.webp"};const base='https://d89139102041-svg.github.io/AA-slader/';
 const models={k:['300','413','450','500','380','K'],b:['201','202','203','206','205','205L','210','211','KK']};
 const cabinetSideMm=18;
+const cabinetWidths=[800,600,500,450,400,300];
 const hobTypes={
   '4':{label:'4 конфорки', w:560, d:490},
   '3':{label:'3 конфорки', w:450, d:510},
@@ -985,6 +986,8 @@ function draw(){
     const vertical=aa[0]===bb[0];
     return {x:vertical?(aa[0]===0?0:w-wallThick):0,y:vertical?aa[1]:0,bw:vertical?wallThick:w,bh:vertical?bb[1]-aa[1]:wallThick};
   });
+  const cabinetConfig=currentCabinetConfig();
+  let cabinetPlan=cat==='k'||cat==='b'?cabinetLayout(cabinetConfig):[];
   let sinkBox=null, sink2Box=null, hobBox=null;
   if($('sink')?.checked){
     sinkBox=placeItem('sink','sink');
@@ -995,8 +998,10 @@ function draw(){
     if(sink2Box.error){$('error').textContent='Вторая мойка: '+sink2Box.error; $('pdf').disabled=$('save').disabled=$('print').disabled=true;}
   }
   if($('hob')?.checked){
-    const blockers=[sinkBox,sink2Box,...wallBoxes].filter(box=>box&&!box.error);
-    if(snapHobToCabinet(blockers)){
+    const sinks=[sinkBox,sink2Box].filter(box=>box&&!box.error);
+    const placement=placeHobInCabinets(cabinetConfig,cabinetPlan,sinks,wallBoxes);
+    if(placement){
+      cabinetPlan=placement.plan;
       hobBox=placeItem('hob','hob');
       if(!hobBox.error)$('hobLimits').textContent='Панель по центру короба. Измените отступ, чтобы выбрать другой короб.';
     }else{
@@ -1020,7 +1025,7 @@ function draw(){
   for(const prefix of ['sink','sink2'])for(const suffix of ['X','Y','W','D']){$(prefix+suffix)?.classList.remove('cabinetConflict');$(prefix+suffix)?.removeAttribute('aria-invalid');}
   if(cat==='k'||cat==='b')for(const box of placed.filter(v=>v.prefix!=='hob'&&!(cat==='b'&&vessel(v.prefix)))){
     const q=sinkLocal(box.prefix),along=q.zone==='main'?box.x:box.y,size=q.zone==='main'?box.bw:box.bh;
-    const fits=cabinetLayout(currentCabinetConfig()).some(m=>(q.zone==='main'?m.run.main:m.run.side===q.zone)&&along-12>=m.start+18&&along+size+12<=m.start+m.width-18);
+    const fits=cabinetPlan.some(m=>(q.zone==='main'?m.run.main:m.run.side===q.zone)&&cabinetFitsSink(m,along,size));
     if(!fits){box.cabinetConflict=true;for(const suffix of ['X','W']){$(box.prefix+suffix)?.classList.add('cabinetConflict');$(box.prefix+suffix)?.setAttribute('aria-invalid','true');}
       $('error').textContent='Невозможно: мойка пересекает боковину тумбы или не помещается в ней. Измените отступ.';
       $('pdf').disabled=$('save').disabled=$('print').disabled=true;
@@ -1084,7 +1089,7 @@ function draw(){
   parts.push(iso?'Визуализация':'Вид сверху');
   out+=`<text x="380" y="416" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-size="12">${parts.slice(0,2).join(' · ')}</text><text x="380" y="432" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="2.5" paint-order="stroke" font-size="10">${parts.slice(2).join(' · ')}</text>`;
 
-  $('drawing').innerHTML=out; if(!mat.loaded){$('pdf').disabled=true;$('save').disabled=true; $('print').disabled=true;} syncOrbitView(p,{w,d,h,a,j,b,thickness,form,category:cat,rightWing:rightWing(),maxX,maxY:H,texture:mat.texture,loaded:mat.loaded,tileW,tileH,wallRuns,wallHeight,wallThick,items:placed.map(v=>({...v,model:v.prefix==='hob'?null:effectiveSinkModel(v.prefix),vessel:v.prefix!=='hob'&&vessel(v.prefix),vesselHeight:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).height_mm:0,vesselId:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).id:null,finish:$(v.prefix+'Finish')?.value,under:!!$(v.prefix+'Under')?.checked,vFinish:$(v.prefix+'VFinish')?.value,hobType:$('hobType')?.value}))});
+  $('drawing').innerHTML=out; if(!mat.loaded){$('pdf').disabled=true;$('save').disabled=true; $('print').disabled=true;} syncOrbitView(p,{w,d,h,a,j,b,thickness,form,category:cat,rightWing:rightWing(),maxX,maxY:H,texture:mat.texture,loaded:mat.loaded,tileW,tileH,wallRuns,wallHeight,wallThick,cabinetPlan,items:placed.map(v=>({...v,model:v.prefix==='hob'?null:effectiveSinkModel(v.prefix),vessel:v.prefix!=='hob'&&vessel(v.prefix),vesselHeight:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).height_mm:0,vesselId:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).id:null,finish:$(v.prefix+'Finish')?.value,under:!!$(v.prefix+'Under')?.checked,vFinish:$(v.prefix+'VFinish')?.value,hobType:$('hobType')?.value}))});
 }
 
 $('search').oninput=catalog;
@@ -1207,9 +1212,9 @@ function orbitDisposeGroup(group){
   while(group.children.length){const obj=group.children[0];group.remove(obj);obj.traverse?.(n=>{n.geometry?.dispose?.();if(Array.isArray(n.material))n.material.forEach(m=>m.dispose?.());else n.material?.dispose?.();});}
 }
 function orbitFitModules(length,balanced=false){
-  const target=Math.max(0,Math.min(20000,Math.floor(length))),sizes=[800,600,500,450,400,300];
+  const target=Math.max(0,Math.min(20000,Math.floor(length)));
   const best=Array(target+1).fill(null);best[0]=[];
-  for(let n=0;n<=target;n++)if(best[n])for(const size of sizes){
+  for(let n=0;n<=target;n++)if(best[n])for(const size of cabinetWidths){
     const next=n+size;if(next>target)continue;
     const candidate=[...best[n],size];
     if(!best[next]||candidate.length<best[next].length||(balanced&&candidate.length===best[next].length&&candidate.reduce((sum,w)=>sum+w*w,0)<best[next].reduce((sum,w)=>sum+w*w,0)))best[next]=candidate;
@@ -1235,7 +1240,52 @@ function currentCabinetConfig(){const n=id=>Number($(id)?.value||0);return {form
 function worktopItemsOverlap(a,b){
   return a.x<b.x+b.bw&&a.x+a.bw>b.x&&a.y<b.y+b.bh&&a.y+a.bh>b.y;
 }
-function snapHobToCabinet(blockers){
+function cabinetFitsSink(cabinet,along,size){
+  const clearance=cabinetSideMm+12;
+  return along>=cabinet.start+clearance&&along+size<=cabinet.start+cabinet.width-clearance;
+}
+function fitRunForHob(run,regularStart,regularLength,sinks,hobPosition){
+  // Standard modules are all multiples of 50 mm. Keep any leftover space as side fillers.
+  const longest=Math.floor(Math.min(regularLength,20000)/50)*50;
+  for(let total=longest;total>=300&&longest-total<300;total-=50){
+    const first=regularStart+(regularLength-total)/2;
+    const steps=total/50;
+    const states=Array.from({length:steps+1},()=>[null,null]);
+    states[0][0]={modules:[],hob:null};
+    const save=(index,used,modules,hob)=>{
+      const previous=states[index][used];
+      if(!previous||modules.length<previous.modules.length||
+         (used&&modules.length===previous.modules.length&&hob.distance<previous.hob.distance)){
+        states[index][used]={modules,hob};
+      }
+    };
+    for(let i=0;i<steps;i++){
+      if(!states[i][0]&&!states[i][1])continue;
+      for(const width of cabinetWidths){
+        const next=i+width/50;
+        if(next>steps)continue;
+        const cabinet={run,start:first+i*50,width};
+        if(sinks.some(({along,size})=>along-12<cabinet.start+width+cabinetSideMm&&
+          along+size+12>cabinet.start-cabinetSideMm&&!cabinetFitsSink(cabinet,along,size)))continue;
+        const before=states[i][0],after=states[i][1];
+        if(before){
+          const modules=[...before.modules,cabinet];
+          save(next,0,modules,null);
+          const hob=hobPosition(cabinet);
+          if(hob)save(next,1,modules,hob);
+        }
+        if(after)save(next,1,[...after.modules,cabinet],after.hob);
+      }
+    }
+    const result=states[steps][1];
+    if(result&&sinks.every(({along,size})=>result.modules.some(m=>cabinetFitsSink(m,along,size)))){
+      result.modules.forEach((cabinet,i)=>{cabinet.drawer=run.main&&i===Math.floor(result.modules.length/2);});
+      return result;
+    }
+  }
+  return null;
+}
+function placeHobInCabinets(config,plan,sinks,walls){
   const zone=$('hobZone').value;
   const [rx,ry,rw,rh]=regionFor(zone);
   const straight=zone==='main';
@@ -1243,28 +1293,47 @@ function snapHobToCabinet(blockers){
   const depthField=$(straight?'hobY':'hobX');
   const width=+$('hobW').value,depth=+$('hobD').value;
   const requested=alongField.valueAsNumber,cross=depthField.valueAsNumber;
-  if(!Number.isFinite(requested)||!Number.isFinite(cross)||width<+$('hobW').min||depth<+$('hobD').min)return false;
+  if(!Number.isFinite(requested)||!Number.isFinite(cross)||width<+$('hobW').min||depth<+$('hobD').min)return null;
   const alongOrigin=straight?rx:ry,alongLength=straight?rw:rh;
-  const crossLength=straight?rh:rw;
-  if(cross<0||cross+depth>crossLength)return false;
+  if(cross<0||cross+depth>(straight?rh:rw))return null;
+
+  const matchesRun=run=>straight?run.main:run.side===zone;
+  const blockers=[...sinks,...walls];
+  function hobPosition(cabinet){
+    if(cabinet.corner||width+2*cabinetSideMm>cabinet.width)return null;
+    const along=cabinet.start+(cabinet.width-width)/2-alongOrigin;
+    if(along<0||along+width>alongLength)return null;
+    const bounds=straight?{x:rx+along,y:ry+cross,bw:width,bh:depth}:{x:rx+cross,y:ry+along,bw:depth,bh:width};
+    const center=(straight?cabinet.run.centerY:cabinet.run.centerX)*1000;
+    const halfDepth=cabinet.run.depth*500;
+    const crossStart=straight?bounds.y:bounds.x;
+    if(crossStart<center-halfDepth||crossStart+depth>center+halfDepth)return null;
+    if(blockers.some(box=>worktopItemsOverlap(bounds,box)))return null;
+    return {along,distance:Math.abs(along-requested)};
+  }
 
   let best=null;
-  for(const cabinet of cabinetLayout(currentCabinetConfig())){
-    if(cabinet.corner||!(straight?cabinet.run.main:cabinet.run.side===zone)||width+2*cabinetSideMm>cabinet.width)continue;
-    const along=cabinet.start+(cabinet.width-width)/2-alongOrigin;
-    if(along<0||along+width>alongLength)continue;
-    const bounds=straight?{x:rx+along,y:ry+cross,bw:width,bh:depth}:{x:rx+cross,y:ry+along,bw:depth,bh:width};
-    const cabinetCross=(straight?cabinet.run.centerY:cabinet.run.centerX)*1000;
-    const cabinetDepth=cabinet.run.depth*1000;
-    const crossStart=straight?bounds.y:bounds.x;
-    if(crossStart<cabinetCross-cabinetDepth/2||crossStart+depth>cabinetCross+cabinetDepth/2)continue;
-    if(blockers.some(box=>worktopItemsOverlap(bounds,box)))continue;
-    const distance=Math.abs(along-requested);
-    if(!best||distance<best.distance)best={along,distance};
+  for(const cabinet of plan.filter(m=>matchesRun(m.run))){
+    const position=hobPosition(cabinet);
+    if(position&&(!best||position.distance<best.distance))best=position;
   }
-  if(!best)return false;
-  alongField.value=best.along;
-  return true;
+  if(best){
+    alongField.value=best.along;
+    return {plan};
+  }
+
+  const run=cabinetRuns(config).find(matchesRun);
+  if(!run||width+2*cabinetSideMm>cabinetWidths[0])return null;
+  const corners=plan.filter(m=>matchesRun(m.run)&&m.corner);
+  const left=corners.find(m=>m.corner==='left')?.width||0;
+  const right=corners.find(m=>m.corner==='right')?.width||0;
+  const occupied=sinks.filter(sink=>sink.zone===zone)
+    .map(sink=>({along:straight?sink.x:sink.y,size:straight?sink.bw:sink.bh}))
+    .filter(({along,size})=>!corners.some(m=>cabinetFitsSink(m,along,size)));
+  const fit=fitRunForHob(run,run.start+left,run.length-left-right,occupied,hobPosition);
+  if(!fit)return null;
+  alongField.value=fit.hob.along;
+  return {plan:[...plan.filter(m=>m.corner||!matchesRun(m.run)),...fit.modules]};
 }
 function sinkLocal(prefix){const zone=$(prefix+'Zone')?.value||'main',[rx,ry,rw,rh]=regionFor(zone);return {zone,rx,ry,rw,rh,along:zone==='main'?rw:rh,depth:zone==='main'?rh:rw};}
 function sinkPosition(prefix,dx,dy,cw,ch){
@@ -1745,7 +1814,7 @@ function orbitBuildModel(points,cfg){
     const runs=cabinetRuns(cfg);
     // Continuous toe-kick and recessed black Gola rail along each cabinet run.
     for(const run of runs){const len=run.length/1000;if(len<=0)continue;const c=(run.start+run.length/2)/1000,sign=run.axis==='x'||run.side==='left'?1:-1;const cross=run.axis==='x'?run.centerY:run.centerX;const front=cross+sign*run.depth/2;const kick=front-sign*.07;const rail=front-sign*.004;if(run.axis==='x'){if(!bath)orbitAddBox(group,THREE,[len,.018,plinth],[c,kick,plinth/2],mats.kick);orbitAddBox(group,THREE,[len,.018,.035],[c,rail,topZ-.0175],mats.gola);}else{if(!bath)orbitAddBox(group,THREE,[.018,len,plinth],[kick,c,plinth/2],mats.kick);orbitAddBox(group,THREE,[.018,len,.035],[rail,c,topZ-.0175],mats.gola);}}
-    const modules=cabinetLayout(cfg);
+    const modules=cfg.cabinetPlan;
     const hasBasin=m=>bath&&cfg.items.some(v=>v.prefix!=='hob'&&!v.vessel&&(v.zone==='main'?m.run.main:m.run.side===v.zone)&&(m.run.axis==='x'?v.x:v.y)<m.start+m.width&&(m.run.axis==='x'?v.x+v.bw:v.y+v.bh)>m.start);
     if(bath){const preferred=modules.find(m=>m.drawer&&!hasBasin(m))||modules.find(m=>!m.corner&&!hasBasin(m));for(const m of modules)m.drawer=m===preferred;}
     for(const m of modules){orbitAddCabinet(group,m.run,m.start,m.width,m.drawer?'drawers':'doors',bath?{...mats,skipShelf:hasBasin(m)}:mats,m.corner);moduleCount++;if(m.drawer)drawerCount++;}
