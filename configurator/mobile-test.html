@@ -89,7 +89,7 @@ main>header{display:flex;flex-direction:column;align-items:center;text-align:cen
 .materialToolsPopup input,.materialToolsPopup select{display:block;width:100%;margin-top:3px;padding:7px 8px;font-size:12px;min-width:0}
 .materialToolsPopup #count{font-size:10px;color:#68746d}
 .materialTools[open]>summary{border-color:#9eafa2}
-@media(max-width:760px){.materialTools{margin:0 0 6px}.materialToolsPopup{width:min(260px,84vw)}}
+@media(max-width:760px){.materialTools{display:block;width:100%;margin:0 0 8px;z-index:auto}.materialToolsPopup{position:static;left:auto;top:auto;width:100%;max-width:100%;margin-top:6px;box-shadow:none;z-index:auto}.materialTools[open]{position:static}.materialTools>summary{display:inline-block;max-width:100%}}
 </style><style id="orbit3d-style">
 input.cabinetConflict{border:2px solid #c52222!important;background:#fff0f0!important;color:#a31515!important}
 #orbit3d[hidden]{display:none!important}
