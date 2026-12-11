@@ -101,12 +101,12 @@ main>header{display:flex;flex-direction:column;align-items:center;text-align:cen
 .sketchExportArea{min-width:0}
 .sketchExportArea .exportOptions{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0}
 .sketchExportArea .exportOptions label{white-space:nowrap}
-.sketchDownloadRow{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px;margin:0}
-.sketchDownloadRow .compactExportOptions{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:3px 9px;margin-left:5px;min-width:0}
-.sketchDownloadRow .compactExportOptions label{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-size:10px;line-height:1.2;color:#56615b}
+.sketchDownloadRow{display:flex;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:7px;margin:0;min-width:0}
+.sketchDownloadRow .compactExportOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:4px 10px;margin-left:5px;width:300px;min-width:260px;flex:0 0 300px}
+.sketchDownloadRow .compactExportOptions label{display:inline-flex;align-items:center;gap:3px;white-space:normal;font-size:10px;line-height:1.2;color:#56615b;min-width:0}
 .sketchDownloadRow .compactExportOptions input{width:12px;height:12px;margin:0;flex:0 0 auto}
 .sketchActionsRow .hint{margin:0;font-size:11px;color:#737b75}
-@media(max-width:760px){.sketchTopRow{align-items:flex-start;gap:6px}.sketchPhotoAction{min-width:0}.sketchDownloadRow{gap:6px}.sketchDownloadRow .compactExportOptions{margin-left:0;gap:5px 9px}.sketchDownloadRow .compactExportOptions label{font-size:10px;white-space:normal}}
+@media(max-width:1050px){.sketchTopRow{flex-wrap:wrap}.sketchDownloadRow{flex-wrap:wrap}.sketchDownloadRow .compactExportOptions{margin-left:0}}@media(max-width:760px){.sketchTopRow{align-items:flex-start;gap:6px}.sketchPhotoAction{min-width:0}.sketchDownloadRow{gap:6px}.sketchDownloadRow .compactExportOptions{width:100%;min-width:0;flex:1 1 100%;margin-left:0;gap:5px 9px}.sketchDownloadRow .compactExportOptions label{font-size:10px;white-space:normal}}
 </style><style id="orbit3d-style">
 input.cabinetConflict{border:2px solid #c52222!important;background:#fff0f0!important;color:#a31515!important}
 #orbit3d[hidden]{display:none!important}
