@@ -478,9 +478,9 @@ function setup(){
       `:''}
       ${cat==='k'?`
         <label><input id="hob" type="checkbox"> Варочная панель</label>
-        <div id="hobDetails" hidden style="display:none!important">
+        <div id="hobDetails" hidden>
           <label style="display:block;margin:10px 0">Тип панели<select id="hobType" style="width:100%"><option value="4">4 конфорки</option><option value="3">3 конфорки</option><option value="domino">Домино · 2 конфорки</option></select></label>
-          <div class="fields">
+          <div style="display:none!important"><div class="fields">
             <label>Ширина панели, мм<input id="hobW" type="number" min="200" value="560"></label>
             <label>Глубина панели, мм<input id="hobD" type="number" min="200" value="490"></label>
           </div>
@@ -492,7 +492,7 @@ function setup(){
             <select id="hobRot" hidden style="display:none!important"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
           </div>
           <p id="hobLimits" class="hint"></p>
-          <p class="hint">Можно выбрать 4-конфорочную, 3-конфорочную или domino-панель и независимо выставить её положение.</p>
+          <p class="hint">Можно выбрать тип панели.</p></div>
         </div>`:''}
     `;
   }
@@ -620,7 +620,7 @@ function draw(){
     for(const [id,url] of [['sink2Photo',sinkPhotos[m]],['sink2Draw',sinkDrawings[m]]]) if($('sink2')?.checked&&!vessel('sink2')&&mat.type!=='quartz')previewSrc($(id),url);
   }
   for(const prefix of ['sink','sink2']) syncMountMode(prefix);
-  if($('hobDetails')) $('hobDetails').hidden=true; if($('wallDetails')) $('wallDetails').hidden=!$('wall').checked;
+  if($('hobDetails')) $('hobDetails').hidden=!$('hob').checked; if($('wallDetails')) $('wallDetails').hidden=!$('wall').checked;
 
   buttons('views',{'3d':'Объёмный вид','2d':'Эскиз с размерами','orbit':'3D с вращением'},view,v=>{view=v; draw();});
 
@@ -1286,7 +1286,7 @@ function fitRunForHob(run,regularStart,regularLength,sinks,hobPosition){
   return null;
 }
 function placeHobInCabinets(config,plan,sinks,walls){
-  $('hobType').value='4'; applyHobType(true);
+  applyHobType(true);
   const width=+$('hobW').value,depth=+$('hobD').value;
   const candidates=[];
   for(const m of plan){
