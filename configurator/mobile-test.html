@@ -1532,7 +1532,7 @@ function orbitBuildModel(points,cfg){
 function syncOrbitView(points,cfg){
   const orbit=$('orbit3d'),drawing=$('drawing')?.closest('.preview');const active=view==='orbit';
   if(orbit)orbit.hidden=!active;if(drawing)drawing.hidden=active;
-  const toggle=$('orbitCabinetsToggle'),label=$('orbitCabinetsLabel');if(toggle){toggle.closest('label').hidden=cfg.category==='w';if(label)label.textContent=cfg.category==='b'?'Подвесные тумбы':'Кухонные модули';}
+  const toggle=$('orbitCabinetsToggle'),label=$('orbitCabinetsLabel');if(toggle){toggle.closest('label').hidden=cfg.category!=='b';if(label)label.textContent='Подвесные тумбы';}
   const egger=$('eggerControls');if(egger)egger.hidden=cfg.category!=='k'||toggle?.checked===false;
    if(active){try{orbitBuildModel(points,cfg);}catch(error){console.error('3D preview:',error);if(orbit)orbit.hidden=true;if(drawing)drawing.hidden=false;const status=$('error');if(status)status.textContent='Интерактивный 3D временно недоступен. Настройки изделия и эскиз сохранены.';}}
 }
