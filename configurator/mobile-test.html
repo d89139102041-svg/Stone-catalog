@@ -96,6 +96,13 @@ main>header{display:flex;flex-direction:column;align-items:center;text-align:cen
 .materialTools>summary{display:inline-block;max-width:100%}
 @media(max-width:760px){.materialTools{display:block;width:100%;margin:0 0 8px;z-index:auto}.materialToolsPopup{position:static;left:auto;top:auto;width:100%;max-width:100%;margin-top:6px;box-shadow:none;z-index:auto}.materialTools[open]{position:static}.materialTools>summary{display:inline-block;max-width:100%}}
 @media screen and (min-width:1051px){
+ .sketchTopRow{display:flex!important;flex-flow:row nowrap!important;align-items:center;gap:6px;width:100%;overflow:visible}
+ .sketchDownloadRow{display:flex!important;flex:1 1 auto;flex-flow:row nowrap!important;align-items:center;gap:4px;min-width:0;overflow:visible}
+ .sketchDownloadRow>button{flex:0 0 auto;font-size:9px;padding:5px 5px;white-space:nowrap}
+ .sketchDownloadRow .compactExportOptions{display:grid!important;visibility:visible!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:4px 7px;flex:0 0 320px;width:320px;min-width:320px;margin:0 0 0 3px;overflow:visible}
+ .sketchDownloadRow .compactExportOptions label{display:flex!important;visibility:visible!important;align-items:center;white-space:normal;font-size:10px;line-height:1.2;min-width:0;overflow:visible}
+ .sketchDownloadRow .compactExportOptions input{display:inline-block!important;visibility:visible!important;opacity:1!important;appearance:auto!important;-webkit-appearance:checkbox!important;width:13px;height:13px;min-width:13px;margin:0 3px 0 0}
+}@media screen and (min-width:1051px){
  .sketchTopRow{display:flex;flex-flow:row nowrap;align-items:center;gap:7px;width:100%}
  .sketchPhotoAction{min-width:0;flex:0 0 auto}
  .sketchPhotoAction button{font-size:11px;padding:6px 8px;white-space:nowrap}
