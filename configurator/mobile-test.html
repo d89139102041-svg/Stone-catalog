@@ -95,6 +95,16 @@ main>header{display:flex;flex-direction:column;align-items:center;text-align:cen
 .materialTools[open]{position:static}
 .materialTools>summary{display:inline-block;max-width:100%}
 @media(max-width:760px){.materialTools{display:block;width:100%;margin:0 0 8px;z-index:auto}.materialToolsPopup{position:static;left:auto;top:auto;width:100%;max-width:100%;margin-top:6px;box-shadow:none;z-index:auto}.materialTools[open]{position:static}.materialTools>summary{display:inline-block;max-width:100%}}
+@media screen and (min-width:1051px){
+ .sketchTopRow{display:flex;flex-flow:row nowrap;align-items:center;gap:7px;width:100%}
+ .sketchPhotoAction{min-width:0;flex:0 0 auto}
+ .sketchPhotoAction button{font-size:11px;padding:6px 8px;white-space:nowrap}
+ .sketchDownloadRow{display:flex;flex:1 1 auto;flex-flow:row nowrap;align-items:center;gap:5px;min-width:0}
+ .sketchDownloadRow>button{font-size:10px;padding:6px 7px;white-space:nowrap;flex:0 0 auto}
+ .sketchDownloadRow .compactExportOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px;width:auto;min-width:0;flex:1 1 250px;margin-left:2px}
+ .sketchDownloadRow .compactExportOptions label{font-size:9px;line-height:1.1;gap:2px;white-space:nowrap}
+ .sketchDownloadRow .compactExportOptions input{width:11px;height:11px}
+}
 .sketchActionsRow{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:10px 0 12px;padding:10px 0;border-top:1px solid #e5e8e4}
 .sketchTopRow{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .sketchPhotoAction{min-width:150px}
