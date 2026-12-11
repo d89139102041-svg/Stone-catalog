@@ -1,0 +1,784 @@
+{
+  "schema_version": 1,
+  "brand": "HANEX",
+  "material_type": "acrylic",
+  "items": [
+    {
+      "sku": "B-039",
+      "name": "Дикий Огонь",
+      "series": "B",
+      "image": "B-039 Дикий Огонь.webp",
+      "texture_image": "B-039.webp"
+    },
+    {
+      "sku": "BL-201",
+      "name": "Кашемир",
+      "series": "BL",
+      "image": "BL-201 Кашемир.jpg",
+      "texture_image": "BL-201.webp",
+      "slab_image": "BL-201 Кашемир.jpg"
+    },
+    {
+      "sku": "BL-206",
+      "name": "Пьетра Грей",
+      "series": "BL",
+      "image": "BL-206 Пьетра Грей.jpg",
+      "texture_image": "BL-206.webp",
+      "slab_image": "BL-206 Пьетра Грей.jpg"
+    },
+    {
+      "sku": "BL-209",
+      "name": "Макассар",
+      "series": "BL",
+      "image": "BL-209 Макассар.webp",
+      "texture_image": "BL-209.webp"
+    },
+    {
+      "sku": "BL-219",
+      "name": "Марфим",
+      "series": "BL",
+      "image": "BL-219 Марфим.webp",
+      "texture_image": "BL-219.webp"
+    },
+    {
+      "sku": "BL-256",
+      "name": "Каррара Фрост",
+      "series": "BL",
+      "image": "BL-256 Каррара Фрост.jpg",
+      "texture_image": "BL-256.webp",
+      "slab_image": "BL-256 Каррара Фрост.jpg"
+    },
+    {
+      "sku": "BL-302",
+      "name": "Белый Лён",
+      "series": "BL",
+      "image": "BL-302 Белый Лён.jpg",
+      "texture_image": "BL-302.webp",
+      "slab_image": "BL-302 Белый Лён.jpg"
+    },
+    {
+      "sku": "C-007",
+      "name": "Облачный Каскад",
+      "series": "C",
+      "image": "C-007 Облачный Каскад.webp",
+      "texture_image": "C-007.webp"
+    },
+    {
+      "sku": "CC-001",
+      "name": "Ледянной Каскад",
+      "series": "CC",
+      "image": "CC-001 Ледянной Каскад.webp",
+      "texture_image": "CC-001.webp"
+    },
+    {
+      "sku": "CC-002",
+      "name": "Каррара Снежная",
+      "series": "CC",
+      "image": "CC-002 Каррара Снежная.jpg",
+      "texture_image": "CC-002.webp",
+      "slab_image": "CC-002 Каррара Снежная.jpg"
+    },
+    {
+      "sku": "CC-004",
+      "name": "Каррара Кремовая",
+      "series": "CC",
+      "image": "CC-004 Каррара Кремовая.jpg",
+      "texture_image": "CC-004.webp",
+      "slab_image": "CC-004 Каррара Кремовая.jpg"
+    },
+    {
+      "sku": "CC-005",
+      "name": "Белый Каскад",
+      "series": "CC",
+      "image": "CC-005 Белый Каскад.webp",
+      "texture_image": "CC-005.webp"
+    },
+    {
+      "sku": "CC-006",
+      "name": "Каррара Империал",
+      "series": "CC",
+      "image": "CC-006 Каррара Империал.jpg",
+      "texture_image": "CC-006.webp",
+      "slab_image": "CC-006 Каррара Империал.jpg"
+    },
+    {
+      "sku": "CC-007",
+      "name": "Жемчужный Мрамор",
+      "series": "CC",
+      "image": "CC-007 Жемчужный Мрамор.jpg",
+      "texture_image": "CC-007.webp",
+      "slab_image": "CC-007 Жемчужный Мрамор.jpg"
+    },
+    {
+      "sku": "CC-008",
+      "name": "Лунный Мрамор",
+      "series": "CC",
+      "image": "CC-008 Лунный Мрамор.jpg",
+      "texture_image": "CC-008.webp",
+      "slab_image": "CC-008 Лунный Мрамор.jpg"
+    },
+    {
+      "sku": "CC-009",
+      "name": "Серебристый Мрамор",
+      "series": "CC",
+      "image": "CC-009 Серебристый Мрамор.jpg",
+      "texture_image": "CC-009.webp",
+      "slab_image": "CC-009 Серебристый Мрамор.jpg"
+    },
+    {
+      "sku": "CC-010",
+      "name": "Альба Мрамор",
+      "series": "CC",
+      "image": "CC-010 Альба Мрамор.jpg",
+      "texture_image": "CC-010.webp",
+      "slab_image": "CC-010 Альба Мрамор.jpg"
+    },
+    {
+      "sku": "CS-405",
+      "name": "Карибское Золото",
+      "series": "CS",
+      "image": "CS-405 Карибское Золото.jpg",
+      "texture_image": "CS-405.webp",
+      "slab_image": "CS-405 Карибское Золото.jpg"
+    },
+    {
+      "sku": "CS-406",
+      "name": "Карибский Туман",
+      "series": "CS",
+      "image": "CS-406 Карибский Туман.jpg",
+      "texture_image": "CS-406.webp",
+      "slab_image": "CS-406 Карибский Туман.jpg"
+    },
+    {
+      "sku": "CS-501",
+      "name": "Калакатта Глория",
+      "series": "CS",
+      "image": "CS-501 Калакатта Глория.jpg",
+      "texture_image": "CS-501.webp",
+      "slab_image": "CS-501 Калакатта Глория.jpg"
+    },
+    {
+      "sku": "CS-502",
+      "name": "Черная Жемчужина",
+      "series": "CS",
+      "image": "CS-502 Черная Жемчужина.webp",
+      "texture_image": "CS-502.webp"
+    },
+    {
+      "sku": "CS-506",
+      "name": "Калакатта Сицилия",
+      "series": "CS",
+      "image": "CS-506 Калакатта Сицилия.jpg",
+      "texture_image": "CS-506.webp",
+      "slab_image": "CS-506 Калакатта Сицилия.jpg"
+    },
+    {
+      "sku": "CS-508",
+      "name": "Калакатта Милано",
+      "series": "CS",
+      "image": "CS-508 Калакатта Милано.jpg",
+      "texture_image": "CS-508.webp",
+      "slab_image": "CS-508 Калакатта Милано.jpg"
+    },
+    {
+      "sku": "CT-002",
+      "name": "Урбан Светлый",
+      "series": "CT",
+      "image": "CT-002 Урбан Светлый.webp",
+      "texture_image": "CT-002.webp"
+    },
+    {
+      "sku": "CT-003",
+      "name": "Урбан Графит",
+      "series": "CT",
+      "image": "CT-003 Урбан Графит.webp",
+      "texture_image": "CT-003.webp"
+    },
+    {
+      "sku": "D-001",
+      "name": "Светлый Гранит",
+      "series": "D",
+      "image": "D-001 Светлый Гранит.webp",
+      "texture_image": "D-001.webp"
+    },
+    {
+      "sku": "D-003",
+      "name": "Золотистый Песок",
+      "series": "D",
+      "image": "D-003 Золотистый Песок.webp",
+      "texture_image": "D-003.webp"
+    },
+    {
+      "sku": "D-007",
+      "name": "Серебристый Туман",
+      "series": "D",
+      "image": "D-007 Серебристый Туман.webp",
+      "texture_image": "D-007.webp"
+    },
+    {
+      "sku": "D-012",
+      "name": "Светлый Песчаник",
+      "series": "D",
+      "image": "D-012 Светлый Песчаник.webp",
+      "texture_image": "D-012.webp"
+    },
+    {
+      "sku": "D-013",
+      "name": "Звёздная Ночь",
+      "series": "D",
+      "image": "D-013 Звёздная Ночь.webp",
+      "texture_image": "D-013.webp"
+    },
+    {
+      "sku": "D-024",
+      "name": "Серебристый Белый",
+      "series": "D",
+      "image": "D-024 Серебристый Белый.webp",
+      "texture_image": "D-024.webp"
+    },
+    {
+      "sku": "D-025",
+      "name": "Белая Дюна",
+      "series": "D",
+      "image": "D-025 Белая Дюна.webp",
+      "texture_image": "D-025.webp"
+    },
+    {
+      "sku": "D-027",
+      "name": "Каштановый Блеск",
+      "series": "D",
+      "image": "D-027 Каштановый Блеск.webp",
+      "texture_image": "D-027.webp"
+    },
+    {
+      "sku": "D-028",
+      "name": "Ночная Галактика",
+      "series": "D",
+      "image": "D-028 Ночная Галактика.webp",
+      "texture_image": "D-028.webp"
+    },
+    {
+      "sku": "D-039",
+      "name": "Пески Навахо",
+      "series": "D",
+      "image": "D-039 Пески Навахо.webp",
+      "texture_image": "D-039.webp"
+    },
+    {
+      "sku": "D-047",
+      "name": "Кремовый Песок",
+      "series": "D",
+      "image": "D-047 Кремовый Песок.webp",
+      "texture_image": "D-047.webp"
+    },
+    {
+      "sku": "D-048",
+      "name": "Альпийский Кристалл",
+      "series": "D",
+      "image": "D-048 Альпийский Кристалл.webp",
+      "texture_image": "D-048.webp"
+    },
+    {
+      "sku": "D-101",
+      "name": "Песчаный Берег",
+      "series": "D",
+      "image": "D-101 Песчаный Берег.webp",
+      "texture_image": "D-101.webp"
+    },
+    {
+      "sku": "D-102",
+      "name": "Морская Отмель",
+      "series": "D",
+      "image": "D-102 Морская Отмель.webp",
+      "texture_image": "D-102.webp"
+    },
+    {
+      "sku": "D-104",
+      "name": "Гравитация",
+      "series": "D",
+      "image": "D-104 Гравитация.webp",
+      "texture_image": "D-104.webp"
+    },
+    {
+      "sku": "D-211",
+      "name": "Молочный Песок",
+      "series": "D",
+      "image": "D-211 Молочный Песок.webp",
+      "texture_image": "D-211.webp"
+    },
+    {
+      "sku": "D-212",
+      "name": "Солнечный Песок",
+      "series": "D",
+      "image": "D-212 Солнечный Песок.webp",
+      "texture_image": "D-212.webp"
+    },
+    {
+      "sku": "D-213",
+      "name": "Скальный Гранит",
+      "series": "D",
+      "image": "D-213 Скальный Гранит.webp",
+      "texture_image": "D-213.webp"
+    },
+    {
+      "sku": "D-214",
+      "name": "Бронзовый Гранит",
+      "series": "D",
+      "image": "D-214 Бронзовый Гранит.webp",
+      "texture_image": "D-214.webp"
+    },
+    {
+      "sku": "D-215",
+      "name": "Чёрная Дымка",
+      "series": "D",
+      "image": "D-215 Чёрная Дымка.webp",
+      "texture_image": "D-215.webp"
+    },
+    {
+      "sku": "D-216",
+      "name": "Кварцевый Туман",
+      "series": "D",
+      "image": "D-216 Кварцевый Туман.webp",
+      "texture_image": "D-216.webp"
+    },
+    {
+      "sku": "D-217",
+      "name": "Снежный Камень",
+      "series": "D",
+      "image": "D-217 Снежный Камень.webp",
+      "texture_image": "D-217.webp"
+    },
+    {
+      "sku": "D-218",
+      "name": "Светлая Вуаль",
+      "series": "D",
+      "image": "D-218 Светлая Вуаль.webp",
+      "texture_image": "D-218.webp"
+    },
+    {
+      "sku": "GAD-003",
+      "name": "Терраццо Светлый",
+      "series": "GAD",
+      "image": "GAD-003 Терраццо Светлый.webp",
+      "texture_image": "GAD-003.webp"
+    },
+    {
+      "sku": "GAD-007",
+      "name": "Терраццо Тёплый",
+      "series": "GAD",
+      "image": "GAD-007 Терраццо Тёплый.webp",
+      "texture_image": "GAD-007.webp"
+    },
+    {
+      "sku": "GAD-020",
+      "name": "Терраццо Серый",
+      "series": "GAD",
+      "image": "GAD-020 Терраццо Серый.webp",
+      "texture_image": "GAD-020.webp"
+    },
+    {
+      "sku": "GAM-001",
+      "name": "Северный Кварц",
+      "series": "GAM",
+      "image": "GAM-001 Северный Кварц.webp",
+      "texture_image": "GAM-001.webp"
+    },
+    {
+      "sku": "GAM-004",
+      "name": "Песчаный Кварц",
+      "series": "GAM",
+      "image": "GAM-004 Песчаный Кварц.webp",
+      "texture_image": "GAM-004.webp"
+    },
+    {
+      "sku": "M-003",
+      "name": "Рубиновый Красный",
+      "series": "M",
+      "image": "M-003 Рубиновый Красный.webp",
+      "texture_image": "M-003.webp"
+    },
+    {
+      "sku": "M-007",
+      "name": "Чёрный Оникс",
+      "series": "M",
+      "image": "M-007 Чёрный Оникс.webp",
+      "texture_image": "M-007.webp"
+    },
+    {
+      "sku": "M-009",
+      "name": "Антрацит",
+      "series": "M",
+      "image": "M-009 Антрацит.webp",
+      "texture_image": "M-009.webp"
+    },
+    {
+      "sku": "M-015",
+      "name": "Оливковый Зелёный",
+      "series": "M",
+      "image": "M-015 Оливковый Зелёный.webp",
+      "texture_image": "M-015.webp"
+    },
+    {
+      "sku": "P-002",
+      "name": "Серый Кварц",
+      "series": "P",
+      "image": "P-002 Серый Кварц.webp",
+      "texture_image": "P-002.webp"
+    },
+    {
+      "sku": "P-004",
+      "name": "Снежное Сияние",
+      "series": "P",
+      "image": "P-004 Снежное Сияние.webp",
+      "texture_image": "P-004.webp"
+    },
+    {
+      "sku": "P-005",
+      "name": "Блеск Ночи",
+      "series": "P",
+      "image": "P-005 Блеск Ночи.webp",
+      "texture_image": "P-005.webp"
+    },
+    {
+      "sku": "P-007",
+      "name": "Горный Кристалл",
+      "series": "P",
+      "image": "P-007 Горный Кристалл.webp",
+      "texture_image": "P-007.webp"
+    },
+    {
+      "sku": "S-004",
+      "name": "Слоновая Кость",
+      "series": "S",
+      "image": "S-004 Слоновая Кость.webp",
+      "texture_image": "S-004.webp"
+    },
+    {
+      "sku": "S-006",
+      "name": "Светлый Серый",
+      "series": "S",
+      "image": "S-006 Светлый Серый.webp",
+      "texture_image": "S-006.webp"
+    },
+    {
+      "sku": "S-008",
+      "name": "Чистый Белый",
+      "series": "S",
+      "image": "S-008 Чистый Белый.webp",
+      "texture_image": "S-008.webp"
+    },
+    {
+      "sku": "S-022",
+      "name": "Тёплый Серый",
+      "series": "S",
+      "image": "S-022 Тёплый Серый.webp",
+      "texture_image": "S-022.webp"
+    },
+    {
+      "sku": "S-108",
+      "name": "Имперский Серый",
+      "series": "S",
+      "image": "S-108 Имперский Серый.webp",
+      "texture_image": "S-108.webp"
+    },
+    {
+      "sku": "ST-101",
+      "name": "Фарфоровый Мрамор",
+      "series": "ST",
+      "image": "ST-101 Фарфоровый Мрамор.jpg",
+      "texture_image": "ST-101.webp",
+      "slab_image": "ST-101 Фарфоровый Мрамор.jpg"
+    },
+    {
+      "sku": "ST-102",
+      "name": "Кремовый Оникс",
+      "series": "ST",
+      "image": "ST-102 Кремовый Оникс.jpg",
+      "texture_image": "ST-102.webp",
+      "slab_image": "ST-102 Кремовый Оникс.jpg"
+    },
+    {
+      "sku": "ST-103",
+      "name": "Северный Оникс",
+      "series": "ST",
+      "image": "ST-103 Северный Оникс.jpg",
+      "texture_image": "ST-103.webp",
+      "slab_image": "ST-103 Северный Оникс.jpg"
+    },
+    {
+      "sku": "ST-104",
+      "name": "Ардозия",
+      "series": "ST",
+      "image": "ST-104 Ардозия.webp",
+      "texture_image": "ST-104.webp"
+    },
+    {
+      "sku": "ST-105",
+      "name": "Песчаный Травертин",
+      "series": "ST",
+      "image": "ST-105 Песчаный Травертин.jpg",
+      "texture_image": "ST-105.webp",
+      "slab_image": "ST-105 Песчаный Травертин.jpg"
+    },
+    {
+      "sku": "ST-106",
+      "name": "Греницио",
+      "series": "ST",
+      "image": "ST-106 Греницио.webp",
+      "texture_image": "ST-106.webp"
+    },
+    {
+      "sku": "ST-201",
+      "name": "Римский Травертин",
+      "series": "ST",
+      "image": "ST-201 Римский Травертин.jpg",
+      "texture_image": "ST-201.webp",
+      "slab_image": "ST-201 Римский Травертин.jpg"
+    },
+    {
+      "sku": "ST-204",
+      "name": "Бронзовый Травертин",
+      "series": "ST",
+      "image": "ST-204 Бронзовый Травертин.jpg",
+      "texture_image": "ST-204.webp",
+      "slab_image": "ST-204 Бронзовый Травертин.jpg"
+    },
+    {
+      "sku": "ST-205",
+      "name": "Карамельный Травертин",
+      "series": "ST",
+      "image": "ST-205 Карамельный Травертин.jpg",
+      "texture_image": "ST-205.webp",
+      "slab_image": "ST-205 Карамельный Травертин.jpg"
+    },
+    {
+      "sku": "ST-302",
+      "name": "Светлый Травертин",
+      "series": "ST",
+      "image": "ST-302 Светлый Травертин.jpg",
+      "texture_image": "ST-302.webp",
+      "slab_image": "ST-302 Светлый Травертин.jpg"
+    },
+    {
+      "sku": "ST-303",
+      "name": "Мерцающий Оникс",
+      "series": "ST",
+      "image": "ST-303 Мерцающий Оникс.jpg",
+      "texture_image": "ST-303.webp",
+      "slab_image": "ST-303 Мерцающий Оникс.jpg"
+    },
+    {
+      "sku": "T-021",
+      "name": "Арктический Лёд",
+      "series": "T",
+      "image": "T-021 Арктический Лёд.webp",
+      "texture_image": "T-021.webp"
+    },
+    {
+      "sku": "T-025",
+      "name": "Каштановый Камень",
+      "series": "T",
+      "image": "T-025 Каштановый Камень.webp",
+      "texture_image": "T-025.webp"
+    },
+    {
+      "sku": "T-050",
+      "name": "Полярный Кристалл",
+      "series": "T",
+      "image": "T-050 Полярный Кристалл.webp",
+      "texture_image": "T-050.webp"
+    },
+    {
+      "sku": "T-071",
+      "name": "Натуральный Хлопок",
+      "series": "T",
+      "image": "T-071 Натуральный Хлопок.webp",
+      "texture_image": "T-071.webp"
+    },
+    {
+      "sku": "T-089",
+      "name": "Светлая Органика",
+      "series": "T",
+      "image": "T-089 Светлая Органика.webp",
+      "texture_image": "T-089.webp"
+    },
+    {
+      "sku": "T-102",
+      "name": "Тихая Долина",
+      "series": "T",
+      "image": "T-102 Тихая Долина.webp",
+      "texture_image": "T-102.webp"
+    },
+    {
+      "sku": "T-105",
+      "name": "Мерцающий Кварцит",
+      "series": "T",
+      "image": "T-105 Мерцающий Кварцит.webp",
+      "texture_image": "T-105.webp"
+    },
+    {
+      "sku": "T-206",
+      "name": "Архитектурный Беж",
+      "series": "T",
+      "image": "T-206 Архитектурный Беж.webp",
+      "texture_image": "T-206.webp"
+    },
+    {
+      "sku": "T-210",
+      "name": "Тёплый Кашемир",
+      "series": "T",
+      "image": "T-210 Тёплый Кашемир.webp",
+      "texture_image": "T-210.webp"
+    },
+    {
+      "sku": "T-212",
+      "name": "Песочная Пудра",
+      "series": "T",
+      "image": "T-212 Песочная Пудра.webp",
+      "texture_image": "T-212.webp"
+    },
+    {
+      "sku": "T-218",
+      "name": "Светлая Гармония",
+      "series": "T",
+      "image": "T-218 Светлая Гармония.webp",
+      "texture_image": "T-218.webp"
+    },
+    {
+      "sku": "T-219",
+      "name": "Нежный Свет",
+      "series": "T",
+      "image": "T-219 Нежный Свет.webp",
+      "texture_image": "T-219.webp"
+    },
+    {
+      "sku": "T-222",
+      "name": "Темный Шоколад",
+      "series": "T",
+      "image": "T-222 Темный Шоколад.webp",
+      "texture_image": "T-222.webp"
+    },
+    {
+      "sku": "T-223",
+      "name": "Теплый Кристаллит",
+      "series": "T",
+      "image": "T-223 Теплый Кристаллит.webp",
+      "texture_image": "T-223.webp"
+    },
+    {
+      "sku": "T-233",
+      "name": "Каменная Грация",
+      "series": "T",
+      "image": "T-233 Каменная Грация.webp",
+      "texture_image": "T-233.webp"
+    },
+    {
+      "sku": "T-234",
+      "name": "Тёплый Тауп",
+      "series": "T",
+      "image": "T-234 Тёплый Тауп.webp",
+      "texture_image": "T-234.webp"
+    },
+    {
+      "sku": "T-235",
+      "name": "Скальная Галька",
+      "series": "T",
+      "image": "T-235 Скальная Галька.webp",
+      "texture_image": "T-235.webp"
+    },
+    {
+      "sku": "T-237",
+      "name": "Кристальный Лёд",
+      "series": "T",
+      "image": "T-237 Кристальный Лёд.webp",
+      "texture_image": "T-237.webp"
+    },
+    {
+      "sku": "T-239",
+      "name": "Архитектурный Серый",
+      "series": "T",
+      "image": "T-239 Архитектурный Серый.webp",
+      "texture_image": "T-239.webp"
+    },
+    {
+      "sku": "T-240",
+      "name": "Графитовая Ночь",
+      "series": "T",
+      "image": "T-240 Графитовая Ночь.webp",
+      "texture_image": "T-240.webp"
+    },
+    {
+      "sku": "T-243",
+      "name": "Песочный Бисквит",
+      "series": "T",
+      "image": "T-243 Песочный Бисквит.webp",
+      "texture_image": "T-243.webp"
+    },
+    {
+      "sku": "T-411",
+      "name": "Ледяная Крошка",
+      "series": "T",
+      "image": "T-411 Ледяная Крошка.webp",
+      "texture_image": "T-411.webp"
+    },
+    {
+      "sku": "T-412",
+      "name": "Мягкая Гармония",
+      "series": "T",
+      "image": "T-412 Мягкая Гармония.webp",
+      "texture_image": "T-412.webp"
+    },
+    {
+      "sku": "T-507",
+      "name": "Минеральный Белый",
+      "series": "T",
+      "image": "T-507 Минеральный Белый.webp",
+      "texture_image": "T-507.webp"
+    },
+    {
+      "sku": "T-509",
+      "name": "Архитектурный Лофт",
+      "series": "T",
+      "image": "T-509 Архитектурный Лофт.webp",
+      "texture_image": "T-509.webp"
+    },
+    {
+      "sku": "T-510",
+      "name": "Природный Минерал",
+      "series": "T",
+      "image": "T-510 Природный Минерал.webp",
+      "texture_image": "T-510.webp"
+    },
+    {
+      "sku": "T-511",
+      "name": "Каменная Ария",
+      "series": "T",
+      "image": "T-511 Каменная Ария.webp",
+      "texture_image": "T-511.webp"
+    },
+    {
+      "sku": "VM-001",
+      "name": "Венато Кристалл",
+      "series": "VM",
+      "image": "VM-001 Венато Кристалл.jpg",
+      "texture_image": "VM-001.webp",
+      "slab_image": "VM-001 Венато Кристалл.jpg"
+    },
+    {
+      "sku": "VM-002",
+      "name": "Венато Пепел",
+      "series": "VM",
+      "image": "VM-002 Венато Пепел.jpg",
+      "texture_image": "VM-002.webp",
+      "slab_image": "VM-002 Венато Пепел.jpg"
+    },
+    {
+      "sku": "VM-003",
+      "name": "Венато Оникс",
+      "series": "VM",
+      "image": "VM-003 Венато Оникс.jpg",
+      "texture_image": "VM-003.webp",
+      "slab_image": "VM-003 Венато Оникс.jpg"
+    }
+  ]
+}
