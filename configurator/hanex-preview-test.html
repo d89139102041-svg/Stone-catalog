@@ -225,6 +225,7 @@ const sinkSpecs={
 };
 const sinkDrawings={"201": "assets/58a8364df69eb270d439.jpg", "202": "assets/efb52f0cf2f623111ef5.jpg", "203": "assets/277bf8948db508f11568.jpg", "205": "assets/b235f879f4d082eb4fa4.jpg", "205L": "assets/77a31463d25db888a7c1.jpg", "206": "assets/386802694dcbc6b829c5.jpg", "210": "assets/e928c94a25181e78a73a.jpg", "211": "assets/649283c746b0b109e658.jpg", "300": "assets/ab2653e626967c339006.jpg", "380": "assets/264740663b2f059a27d9.jpg", "413": "assets/83b51069643aea87b153.jpg", "450": "assets/3ddc89a89a674ccf36a6.jpg", "500": "assets/41d20a1291e637278ef0.jpg", "K": "assets/61f5608bbef2507ffe63.jpg", "KK": "assets/1f1512e7661d1f5c13fa.jpg"};const sinkPhotos={"201": "assets/966104bf03d958e86dfc.webp", "202": "assets/8b7c9411305d78953f20.webp", "203": "assets/7efe4d67f4840399ddce.webp", "205": "assets/d3f7a2c042a7c22d4b59.webp", "205L": "assets/06fb1c57046958c037f0.webp", "206": "assets/99e4082ff0b05d7b040f.webp", "210": "assets/85bb05453e26ef28928d.webp", "211": "assets/cd72a91b0a205e3281e6.webp", "300": "assets/e58e8db3777a4cfa053f.webp", "380": "assets/3a1e5f84b84efec1c524.webp", "413": "assets/9c1b173a75cd85ea7df6.webp", "450": "assets/b35d933df0f8d8165615.webp", "500": "assets/1f5f86070c714220d1c3.webp", "K": "assets/12445312b07a13629f60.webp", "KK": "assets/6cc9c0e3e3bec8d110f7.webp"};const base='https://d89139102041-svg.github.io/AA-slader/';
 const models={k:['300','413','450','500','380','K'],b:['201','202','203','206','205','205L','210','211','KK']};
+const cabinetSideMm=18;
 const hobTypes={
   '4':{label:'4 конфорки', w:560, d:490},
   '3':{label:'3 конфорки', w:450, d:510},
@@ -538,6 +539,13 @@ function setup(){
     bindPositionControls('hob');
     const zoneLabels={main:'Основная часть',left:'Левое крыло',right:'Правое крыло'};
     const refreshZone=()=>{ const zone=$('hobZone').value; buttons('hobMap',Object.fromEntries([...$('hobZone').options].map(o=>[o.value,zoneLabels[o.value]])),zone,v=>{ $('hobZone').value=v; $('hobZone').oninput(); }); $('hobXLabel').textContent=zone==='main'?'Отступ слева, мм':'Поперёк крыла, мм'; $('hobYLabel').textContent=zone==='main'?'Отступ сзади, мм':'Вдоль крыла от стыка, мм'; };
+    // The offset can be typed freely. Snap after the edit is committed.
+    for(const suffix of ['X','Y']){
+      const offset=$('hob'+suffix);
+      offset.step='any';
+      offset.oninput=null;
+      offset.onchange=draw;
+    }
     $('hobZone').refreshZone=refreshZone; const oldZone=$('hobZone').oninput; $('hobZone').oninput=()=>{oldZone();refreshZone();}; refreshZone();
     if(!saved[cat+form]) centerControl('hob', false);
   }
@@ -884,7 +892,7 @@ function draw(){
   function placeItem(prefix,type){
     const cw=n(prefix+'W'), ch=n(prefix+'D'), dx=n(prefix+'X'), dy=n(prefix+'Y');
     const local=(cat==='k'||cat==='b')&&type==='sink',q=sinkLocal(prefix),[rx,ry,rw,rh]=regionFor($(prefix+'Zone').value);
-    const rawRot=n(prefix+'Rot'),pos=local?sinkPosition(prefix,dx,dy,cw,ch):{x:rx+dx,y:ry+dy,bw:rawRot%180?ch:cw,bh:rawRot%180?cw:ch,rot:rawRot};
+    const rawRot=type==='hob'?(q.zone==='main'?0:90):n(prefix+'Rot'),pos=local?sinkPosition(prefix,dx,dy,cw,ch):{x:rx+dx,y:ry+dy,bw:rawRot%180?ch:cw,bh:rawRot%180?cw:ch,rot:rawRot};
     const {x,y,bw,bh}=pos,rot=(pos.rot+(local&&effectiveSinkModel(prefix)==='210'?180:0))%360;
     const mx=local?q.along-cw:rw-bw,my=local?q.depth-ch:rh-bh;
     const limits=$(prefix+'Limits');
@@ -973,6 +981,10 @@ function draw(){
     return {x,y,bw,bh,dx,dy,rx,ry,cw,ch,rot,prefix,front,frontEdge,local,zone:q.zone};
   }
 
+  const wallBoxes=wallRuns.map(([aa,bb])=>{
+    const vertical=aa[0]===bb[0];
+    return {x:vertical?(aa[0]===0?0:w-wallThick):0,y:vertical?aa[1]:0,bw:vertical?wallThick:w,bh:vertical?bb[1]-aa[1]:wallThick};
+  });
   let sinkBox=null, sink2Box=null, hobBox=null;
   if($('sink')?.checked){
     sinkBox=placeItem('sink','sink');
@@ -983,7 +995,14 @@ function draw(){
     if(sink2Box.error){$('error').textContent='Вторая мойка: '+sink2Box.error; $('pdf').disabled=$('save').disabled=$('print').disabled=true;}
   }
   if($('hob')?.checked){
-    hobBox=placeItem('hob','hob');
+    const blockers=[sinkBox,sink2Box,...wallBoxes].filter(box=>box&&!box.error);
+    if(snapHobToCabinet(blockers)){
+      hobBox=placeItem('hob','hob');
+      if(!hobBox.error)$('hobLimits').textContent='Панель по центру короба. Измените отступ, чтобы выбрать другой короб.';
+    }else{
+      hobBox={error:'Для варочной панели нет свободного короба подходящего размера на этом участке. Измените размер панели, отступ или участок.'};
+      $('hobLimits').textContent='';
+    }
     if(hobBox.error){ $('error').textContent=hobBox.error; $('pdf').disabled=$('save').disabled=$('print').disabled=true; }
   }
 
@@ -1010,15 +1029,16 @@ function draw(){
   }
   for(let i=0;i<placed.length;i++)for(let k=i+1;k<placed.length;k++){
     const A=placed[i],B=placed[k];
-    if(A.x<B.x+B.bw && A.x+A.bw>B.x && A.y<B.y+B.bh && A.y+A.bh>B.y){
+    if(worktopItemsOverlap(A,B)){
       $('error').textContent='Чаши или варочная панель пересекаются. Измените отступы.';
       $('pdf').disabled=$('save').disabled=$('print').disabled=true;
     }
   }
 
-  if(wall){for(const [aa,bb] of wallRuns){const vertical=aa[0]===bb[0];const x=vertical?(aa[0]===0?0:w-wallThick):0,y=vertical?aa[1]:0,bw=vertical?wallThick:w,bh=vertical?bb[1]-aa[1]:wallThick;
-    if(placed.some(A=>A.x<x+bw&&A.x+A.bw>x&&A.y<y+bh&&A.y+A.bh>y)){$('error').textContent='Мойка или варочная панель пересекается со стеновой панелью. Измените отступы.';$('pdf').disabled=$('save').disabled=$('print').disabled=true;}
-  }}
+  if(wallBoxes.some(panel=>placed.some(item=>worktopItemsOverlap(item,panel)))){
+    $('error').textContent='Мойка или варочная панель пересекается со стеновой панелью. Измените отступы.';
+    $('pdf').disabled=$('save').disabled=$('print').disabled=true;
+  }
 
   function dim(x1,y1,x2,y2,off,vertical,label){
     const u=P(x1,y1), v=P(x2,y2);
@@ -1212,6 +1232,40 @@ function cabinetLayout(cfg){
  return result;
 }
 function currentCabinetConfig(){const n=id=>Number($(id)?.value||0);return {form,category:cat,rightWing:rightWing(),w:n('w'),d:n('d'),h:n('h'),a:n('a'),j:n('j'),b:n('b')};}
+function worktopItemsOverlap(a,b){
+  return a.x<b.x+b.bw&&a.x+a.bw>b.x&&a.y<b.y+b.bh&&a.y+a.bh>b.y;
+}
+function snapHobToCabinet(blockers){
+  const zone=$('hobZone').value;
+  const [rx,ry,rw,rh]=regionFor(zone);
+  const straight=zone==='main';
+  const alongField=$(straight?'hobX':'hobY');
+  const depthField=$(straight?'hobY':'hobX');
+  const width=+$('hobW').value,depth=+$('hobD').value;
+  const requested=alongField.valueAsNumber,cross=depthField.valueAsNumber;
+  if(!Number.isFinite(requested)||!Number.isFinite(cross)||width<+$('hobW').min||depth<+$('hobD').min)return false;
+  const alongOrigin=straight?rx:ry,alongLength=straight?rw:rh;
+  const crossLength=straight?rh:rw;
+  if(cross<0||cross+depth>crossLength)return false;
+
+  let best=null;
+  for(const cabinet of cabinetLayout(currentCabinetConfig())){
+    if(cabinet.corner||!(straight?cabinet.run.main:cabinet.run.side===zone)||width+2*cabinetSideMm>cabinet.width)continue;
+    const along=cabinet.start+(cabinet.width-width)/2-alongOrigin;
+    if(along<0||along+width>alongLength)continue;
+    const bounds=straight?{x:rx+along,y:ry+cross,bw:width,bh:depth}:{x:rx+cross,y:ry+along,bw:depth,bh:width};
+    const cabinetCross=(straight?cabinet.run.centerY:cabinet.run.centerX)*1000;
+    const cabinetDepth=cabinet.run.depth*1000;
+    const crossStart=straight?bounds.y:bounds.x;
+    if(crossStart<cabinetCross-cabinetDepth/2||crossStart+depth>cabinetCross+cabinetDepth/2)continue;
+    if(blockers.some(box=>worktopItemsOverlap(bounds,box)))continue;
+    const distance=Math.abs(along-requested);
+    if(!best||distance<best.distance)best={along,distance};
+  }
+  if(!best)return false;
+  alongField.value=best.along;
+  return true;
+}
 function sinkLocal(prefix){const zone=$(prefix+'Zone')?.value||'main',[rx,ry,rw,rh]=regionFor(zone);return {zone,rx,ry,rw,rh,along:zone==='main'?rw:rh,depth:zone==='main'?rh:rw};}
 function sinkPosition(prefix,dx,dy,cw,ch){
  const q=sinkLocal(prefix);
@@ -1335,7 +1389,7 @@ function orbitAddBox(group,THREERef,dimensions,position,material,cast=true){
   const geometry=new THREERef.BoxGeometry(...dimensions);if(material.userData?.stonePhysicalUV)orbitStoneUV(geometry,position);else eggerKitchenBoxUV(geometry,position,material);const mesh=new THREERef.Mesh(geometry,material);mesh.position.set(...position);mesh.castShadow=cast;mesh.receiveShadow=true;group.add(mesh);if(cast){const edges=new THREERef.LineSegments(new THREERef.EdgesGeometry(mesh.geometry,30),new THREERef.LineBasicMaterial({color:0x525550,transparent:true,opacity:.4}));mesh.add(edges);}return mesh;
 }
 function orbitAddCabinet(group,run,startMm,widthMm,type,materials,corner){
-  const p=.018,bodyH=materials.bodyH??.72,plinth=materials.baseZ??.10,width=widthMm/1000,depth=run.depth;
+  const p=cabinetSideMm/1000,bodyH=materials.bodyH??.72,plinth=materials.baseZ??.10,width=widthMm/1000,depth=run.depth;
   const axis=run.axis,centerAlong=(startMm+widthMm/2)/1000;
   const cx=axis==='x'?centerAlong:run.centerX,cy=axis==='x'?run.centerY:centerAlong;
   const dx=axis==='x'?width:depth,dy=axis==='x'?depth:width;
