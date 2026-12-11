@@ -620,7 +620,7 @@ function draw(){
     for(const [id,url] of [['sink2Photo',sinkPhotos[m]],['sink2Draw',sinkDrawings[m]]]) if($('sink2')?.checked&&!vessel('sink2')&&mat.type!=='quartz')previewSrc($(id),url);
   }
   for(const prefix of ['sink','sink2']) syncMountMode(prefix);
-  if($('hobDetails')) $('hobDetails').hidden=!$('hob').checked; if($('wallDetails')) $('wallDetails').hidden=!$('wall').checked;
+  if($('hobDetails')) $('hobDetails').hidden=true; if($('wallDetails')) $('wallDetails').hidden=!$('wall').checked;
 
   buttons('views',{'3d':'Объёмный вид','2d':'Эскиз с размерами','orbit':'3D с вращением'},view,v=>{view=v; draw();});
 
@@ -1008,7 +1008,7 @@ function draw(){
       hobBox={error:'Для варочной панели нет свободного короба подходящего размера на всей кухне.'};
       $('hobLimits').textContent='';
     }
-    if(hobBox.error){ $('error').textContent=hobBox.error; $('pdf').disabled=$('save').disabled=$('print').disabled=true; }
+    if(hobBox.error){ $('error').textContent='Нет свободного места для варочной панели.'; }
   }
 
   if(iso){
@@ -1287,61 +1287,24 @@ function fitRunForHob(run,regularStart,regularLength,sinks,hobPosition){
 }
 function placeHobInCabinets(config,plan,sinks,walls){
   $('hobType').value='4'; applyHobType(true);
-  const zones=[...$('hobZone').options].map(o=>o.value);
-  for(const zone of zones){$('hobZone').value=zone; const result=placeHobOnRun(config,plan,sinks,walls); if(result)return result;}
-  return null;
-}
-function placeHobOnRun(config,plan,sinks,walls){
-  const zone=$('hobZone').value;
-  const [rx,ry,rw,rh]=regionFor(zone);
-  const straight=zone==='main';
-  const alongField=$(straight?'hobX':'hobY');
-  const depthField=$(straight?'hobY':'hobX');
   const width=+$('hobW').value,depth=+$('hobD').value;
-  const requested=((straight?rw:rh)-width)/2,cross=((straight?rh:rw)-depth)/2;
-  depthField.value=cross;
-  if(!Number.isFinite(requested)||!Number.isFinite(cross)||width<+$('hobW').min||depth<+$('hobD').min)return null;
-  const alongOrigin=straight?rx:ry,alongLength=straight?rw:rh;
-  if(cross<0||cross+depth>(straight?rh:rw))return null;
-
-  const matchesRun=run=>straight?run.main:run.side===zone;
-  const blockers=[...sinks,...walls];
-  function hobPosition(cabinet){
-    if(cabinet.corner||width+2*cabinetSideMm>cabinet.width)return null;
-    const along=cabinet.start+(cabinet.width-width)/2-alongOrigin;
-    if(along<0||along+width>alongLength)return null;
-    const bounds=straight?{x:rx+along,y:ry+cross,bw:width,bh:depth}:{x:rx+cross,y:ry+along,bw:depth,bh:width};
-    const center=(straight?cabinet.run.centerY:cabinet.run.centerX)*1000;
-    const halfDepth=cabinet.run.depth*500;
-    const crossStart=straight?bounds.y:bounds.x;
-    if(crossStart<center-halfDepth||crossStart+depth>center+halfDepth)return null;
-    if(blockers.some(box=>worktopItemsOverlap(bounds,box)))return null;
-    if(sinks.some(box=>{const start=straight?box.x:box.y, size=straight?box.bw:box.bh;return box.zone===zone&&start<cabinet.start+cabinet.width&&start+size>cabinet.start;}))return null;
-    return {along,distance:Math.abs(along-requested)};
+  const candidates=[];
+  for(const m of plan){
+    if(m.corner||m.width<width+2*cabinetSideMm)continue;
+    const straight=m.run.main,zone=straight?'main':m.run.side;
+    const [rx,ry,rw,rh]=regionFor(zone);
+    const x=straight?m.start+(m.width-width)/2:m.run.centerX*1000-depth/2;
+    const y=straight?m.run.centerY*1000-depth/2:m.start+(m.width-width)/2;
+    const box={x,y,bw:straight?width:depth,bh:straight?depth:width};
+    if(x<rx||y<ry||x+box.bw>rx+rw||y+box.bh>ry+rh)continue;
+    if([...sinks,...walls].some(s=>worktopItemsOverlap(box,s)))continue;
+    if(sinks.some(s=>s.zone===zone&&(straight?s.x:s.y)<m.start+m.width&&(straight?s.x+s.bw:s.y+s.bh)>m.start))continue;
+    candidates.push({zone,x:x-rx,y:y-ry,score:Number(!straight)*100000+Math.abs(m.start+m.width/2-(straight?rx+rw/2:ry+rh/2))});
   }
-
-  let best=null;
-  for(const cabinet of plan.filter(m=>matchesRun(m.run))){
-    const position=hobPosition(cabinet);
-    if(position&&(!best||position.distance<best.distance))best=position;
-  }
-  if(best){
-    alongField.value=best.along;
-    return {plan};
-  }
-
-  const run=cabinetRuns(config).find(matchesRun);
-  if(!run||width+2*cabinetSideMm>cabinetWidths[0])return null;
-  const corners=plan.filter(m=>matchesRun(m.run)&&m.corner);
-  const left=corners.find(m=>m.corner==='left')?.width||0;
-  const right=corners.find(m=>m.corner==='right')?.width||0;
-  const occupied=sinks.filter(sink=>sink.zone===zone)
-    .map(sink=>({along:straight?sink.x:sink.y,size:straight?sink.bw:sink.bh}))
-    .filter(({along,size})=>!corners.some(m=>cabinetFitsSink(m,along,size)));
-  const fit=fitRunForHob(run,run.start+left,run.length-left-right,occupied,hobPosition);
-  if(!fit)return null;
-  alongField.value=fit.hob.along;
-  return {plan:[...plan.filter(m=>m.corner||!matchesRun(m.run)),...fit.modules]};
+  candidates.sort((a,b)=>a.score-b.score);
+  const p=candidates[0];if(!p)return null;
+  $('hobZone').value=p.zone;$('hobX').value=p.x;$('hobY').value=p.y;$('hobRot').value=p.zone==='main'?0:90;
+  return {plan};
 }
 function sinkLocal(prefix){const zone=$(prefix+'Zone')?.value||'main',[rx,ry,rw,rh]=regionFor(zone);return {zone,rx,ry,rw,rh,along:zone==='main'?rw:rh,depth:zone==='main'?rh:rw};}
 function sinkPosition(prefix,dx,dy,cw,ch){
