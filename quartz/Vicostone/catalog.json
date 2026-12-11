@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "brand": "VICOSTONE",
+  "material_type": "quartz",
+  "source": "filename",
+  "items": [
+    {
+      "sku": "BQ200",
+      "name": "ARTIC SNOW",
+      "series": null,
+      "image": "BQ200 ARTIC SNOW — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ200%20ARTIC%20SNOW%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ2101",
+      "name": "PURE BLACK",
+      "series": null,
+      "image": "BQ2101 PURE BLACK — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ2101%20PURE%20BLACK%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ2600",
+      "name": "VALLEY WHITE",
+      "series": null,
+      "image": "BQ2600 VALLEY WHITE — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ2600%20VALLEY%20WHITE%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ2605",
+      "name": "DENALI (H)",
+      "series": null,
+      "image": "BQ2605 DENALI (H) — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ2605%20DENALI%20%28H%29%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ2607",
+      "name": "SERIZZO MONTEROSA",
+      "series": null,
+      "image": "BQ2607 SERIZZO MONTEROSA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ2607%20SERIZZO%20MONTEROSA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ2612",
+      "name": "POLARIS",
+      "series": null,
+      "image": "BQ2612 POLARIS — слэб.webp",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ2612%20POLARIS%20%E2%80%94%20%D1%81%D0%BB%D1%8D%D0%B1.webp",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ2616",
+      "name": "POLARIS GOLD",
+      "series": null,
+      "image": "BQ2616 POLARIS GOLD — слэб.webp",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ2616%20POLARIS%20GOLD%20%E2%80%94%20%D1%81%D0%BB%D1%8D%D0%B1.webp",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ3603",
+      "name": "GALILEA (H)",
+      "series": null,
+      "image": "BQ3603 GALILEA (H) — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ3603%20GALILEA%20%28H%29%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ6700",
+      "name": "COVELANI",
+      "series": null,
+      "image": "BQ6700 COVELANI — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ6700%20COVELANI%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ6701",
+      "name": "CAMARINA",
+      "series": null,
+      "image": "BQ6701 CAMARINA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ6701%20CAMARINA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ6702",
+      "name": "COSTA NOVA",
+      "series": null,
+      "image": "BQ6702 COSTA NOVA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ6702%20COSTA%20NOVA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ6716",
+      "name": "VITORIA REGIA",
+      "series": null,
+      "image": "BQ6716 VITORIA REGIA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ6716%20VITORIA%20REGIA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ6800",
+      "name": "GREY MONET (H)",
+      "series": null,
+      "image": "BQ6800 GREY MONET (H) — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ6800%20GREY%20MONET%20%28H%29%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ6981",
+      "name": "ROXANA",
+      "series": null,
+      "image": "BQ6981 ROXANA — текстура.png",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ6981%20ROXANA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.png",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ7702",
+      "name": "MOONGLADE",
+      "series": null,
+      "image": "BQ7702 MOONGLADE — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ7702%20MOONGLADE%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8220",
+      "name": "CARRARA",
+      "series": null,
+      "image": "BQ8220 CARRARA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8220%20CARRARA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8402",
+      "name": "DELTA",
+      "series": null,
+      "image": "BQ8402 DELTA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8402%20DELTA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8430",
+      "name": "BOTTICINO CLASSIC",
+      "series": null,
+      "image": "BQ8430 BOTTICINO CLASSIC — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8430%20BOTTICINO%20CLASSIC%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8440",
+      "name": "BIANCO VENATO",
+      "series": null,
+      "image": "BQ8440 BIANCO VENATO — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8440%20BIANCO%20VENATO%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8560",
+      "name": "DARK EMPERADOR",
+      "series": null,
+      "image": "BQ8560 DARK EMPERADOR — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8560%20DARK%20EMPERADOR%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8583",
+      "name": "AKOYA",
+      "series": null,
+      "image": "BQ8583 AKOYA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8583%20AKOYA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8590",
+      "name": "DOLCE VITA",
+      "series": null,
+      "image": "BQ8590 DOLCE VITA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8590%20DOLCE%20VITA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8614",
+      "name": "ALTISSIMO",
+      "series": null,
+      "image": "BQ8614 ALTISSIMO — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8614%20ALTISSIMO%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8628",
+      "name": "STATUARIO",
+      "series": null,
+      "image": "BQ8628 STATUARIO — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8628%20STATUARIO%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8660",
+      "name": "VENATINO",
+      "series": null,
+      "image": "BQ8660 VENATINO — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8660%20VENATINO%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8668",
+      "name": "ICE LAKE",
+      "series": null,
+      "image": "BQ8668 ICE LAKE — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8668%20ICE%20LAKE%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8730",
+      "name": "CEMENTO (B)",
+      "series": null,
+      "image": "BQ8730 CEMENTO (B) — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8730%20CEMENTO%20%28B%29%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8738",
+      "name": "GREYLAC",
+      "series": null,
+      "image": "BQ8738 GREYLAC — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8738%20GREYLAC%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8740",
+      "name": "NERO MARQUINA",
+      "series": null,
+      "image": "BQ8740 NERO MARQUINA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8740%20NERO%20MARQUINA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8780",
+      "name": "ARGENTO",
+      "series": null,
+      "image": "BQ8780 ARGENTO — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8780%20ARGENTO%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8786",
+      "name": "THUNDER BLUE",
+      "series": null,
+      "image": "BQ8786 THUNDER BLUE — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8786%20THUNDER%20BLUE%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8788",
+      "name": "DIAMANTE",
+      "series": null,
+      "image": "BQ8788 DIAMANTE — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8788%20DIAMANTE%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8800",
+      "name": "BETTOGLIO",
+      "series": null,
+      "image": "BQ8800 BETTOGLIO — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8800%20BETTOGLIO%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8812",
+      "name": "JAVA NOIR",
+      "series": null,
+      "image": "BQ8812 JAVA NOIR — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8812%20JAVA%20NOIR%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8815",
+      "name": "MISTERIO",
+      "series": null,
+      "image": "BQ8815 MISTERIO — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8815%20MISTERIO%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8820",
+      "name": "MISTERIO GOLD",
+      "series": null,
+      "image": "BQ8820 MISTERIO GOLD — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8820%20MISTERIO%20GOLD%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8860",
+      "name": "CONCRETO (H)",
+      "series": null,
+      "image": "BQ8860 CONCRETO (H) — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8860%20CONCRETO%20%28H%29%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8863",
+      "name": "TARTUFO (H)",
+      "series": null,
+      "image": "BQ8863 TARTUFO (H) — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8863%20TARTUFO%20%28H%29%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8864",
+      "name": "NAXOS (H)",
+      "series": null,
+      "image": "BQ8864 NAXOS (H) — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8864%20NAXOS%20%28H%29%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8870",
+      "name": "OLYMPUS WHITE (H)",
+      "series": null,
+      "image": "BQ8870 OLYMPUS WHITE (H) — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8870%20OLYMPUS%20WHITE%20%28H%29%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8881",
+      "name": "GAN EDEN",
+      "series": null,
+      "image": "BQ8881 GAN EDEN — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8881%20GAN%20EDEN%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8887",
+      "name": "AMADEUS",
+      "series": null,
+      "image": "BQ8887 AMADEUS — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8887%20AMADEUS%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8891",
+      "name": "MADREPEROLA (H)",
+      "series": null,
+      "image": "BQ8891 MADREPEROLA (H) — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8891%20MADREPEROLA%20%28H%29%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8918",
+      "name": "VIVALIORO",
+      "series": null,
+      "image": "BQ8918 VIVALIORO — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8918%20VIVALIORO%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8920",
+      "name": "FORZA",
+      "series": null,
+      "image": "BQ8920 FORZA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8920%20FORZA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ8926",
+      "name": "CALACATTA CALDIA (H)",
+      "series": null,
+      "image": "BQ8926 CALACATTA CALDIA (H) — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ8926%20CALACATTA%20CALDIA%20%28H%29%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ9310",
+      "name": "SILVER SEA",
+      "series": null,
+      "image": "BQ9310 SILVER SEA — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ9310%20SILVER%20SEA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ9453",
+      "name": "TAJ MAHAL",
+      "series": null,
+      "image": "BQ9453 TAJ MAHAL — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ9453%20TAJ%20MAHAL%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ9470",
+      "name": "AZUL ARAN",
+      "series": null,
+      "image": "BQ9470 AZUL ARAN — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ9470%20AZUL%20ARAN%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ9661",
+      "name": "MELINDA",
+      "series": null,
+      "image": "BQ9661 MELINDA — текстура.png",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ9661%20MELINDA%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.png",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ9662",
+      "name": "MARILLIE",
+      "series": null,
+      "image": "BQ9662 MARILLIE — текстура.png",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ9662%20MARILLIE%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.png",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BQ9700",
+      "name": "SAHARA NOIR",
+      "series": null,
+      "image": "BQ9700 SAHARA NOIR — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BQ9700%20SAHARA%20NOIR%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    },
+    {
+      "sku": "BS124",
+      "name": "SATINET",
+      "series": null,
+      "image": "BS124 SATINET — текстура.jpg",
+      "image_url": "https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/quartz/Vicostone/BS124%20SATINET%20%E2%80%94%20%D1%82%D0%B5%D0%BA%D1%81%D1%82%D1%83%D1%80%D0%B0.jpg",
+      "sheet_dimensions_mm": null,
+      "price_group": null,
+      "status": null
+    }
+  ]
+}
