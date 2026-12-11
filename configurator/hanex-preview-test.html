@@ -366,7 +366,7 @@ function catalog(){
   if(grandex)list.sort((a,b)=>series.indexOf(groupOf(a))-series.indexOf(groupOf(b))||a.code.localeCompare(b.code,undefined,{numeric:true}));
   const nodes=[];let last='';for(const m of list){const group=m.brand+(groupOf(m)?' · Серия '+groupOf(m):'');if(group!==last){const h=document.createElement('div');h.className='seriesTitle';h.textContent=group;nodes.push(h);last=group;}
     const b=document.createElement('button');b.className='swatch'+(m===mat?' selected':'');b.title=m.brand+' '+m.code+' '+(m.name||'');
-    const img=uniformStoneSample(m);
+    const img=m.brand==='HANEX'&&/\.jpe?g$/i.test(m.url)&&m.slabPath&&m.textureUrl!==m.url?uniformStoneSample(m):document.createElement('img');if(img.tagName==='IMG'){previewSrc(img,m.thumb,stonePreview(m));img.alt=m.code;}
     const code=document.createElement('strong');code.textContent=m.code;const name=document.createElement('span');name.textContent=m.name||'Название не указано';b.append(img,code,name);
     const hover=$('stoneHover');const show=()=>{previewSrc(hover.querySelector('img'),m.thumb,stonePreview(m));hover.querySelector('div').textContent=b.title;const r=b.getBoundingClientRect();hover.style.left=Math.max(4,Math.min(innerWidth-Math.min(340,innerWidth*.85)-8,r.right+8))+'px';hover.style.top=Math.max(4,Math.min(innerHeight-260,r.top))+'px';hover.hidden=false;};
     b.onmouseenter=show;b.onfocus=show;b.onmouseleave=b.onblur=()=>hover.hidden=true;
