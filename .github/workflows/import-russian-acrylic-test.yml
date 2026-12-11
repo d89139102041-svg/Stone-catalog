@@ -1,0 +1,188 @@
+name: Import Russian acrylic palettes (test only)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-russian-acrylic-test.yml'
+permissions:
+  contents: write
+concurrency:
+  group: import-russian-acrylic-test
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image and HTML parsers
+        run: python -m pip install requests beautifulsoup4 Pillow
+      - name: Download original supplier assets and build catalogs
+        shell: bash
+        run: |
+          python - <<'PY'
+          import io, json, re, time
+          from pathlib import Path
+          from urllib.parse import urljoin, urlparse
+          import requests
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          from concurrent.futures import ThreadPoolExecutor
+          HOSTS={'staron.ru','www.staron.ru','hi-macs.ru','www.hi-macs.ru'}
+          def get(url):
+              if urlparse(url).hostname not in HOSTS: raise ValueError('unexpected host')
+              for attempt in range(2):
+                  try:
+                      with requests.get(url,headers={'User-Agent':'Mozilla/5.0 (compatible; StoneCatalog/1.0)'},timeout=(10,25),stream=True,allow_redirects=False) as r:
+                          r.raise_for_status()
+                          if r.status_code != 200: raise ValueError('unexpected response')
+                          chunks=[]; size=0
+                          for chunk in r.iter_content(65536):
+                              size+=len(chunk)
+                              if size>20*1024*1024: raise ValueError('response too large')
+                              chunks.append(chunk)
+                          return b''.join(chunks)
+                  except (requests.RequestException,ValueError):
+                      if attempt: raise
+                      time.sleep(1)
+          def soup(url): return BeautifulSoup(get(url),'html.parser')
+          def image_data(url):
+              b=get(url)
+              with Image.open(io.BytesIO(b)) as im:
+                  w,h=im.size
+                  ext={'JPEG':'jpg','PNG':'png','WEBP':'webp'}.get(im.format)
+                  if not ext or min(w,h)<90 or w*h>45000000: raise ValueError('unsupported image')
+                  im.verify()
+              return b,ext,w,h
+          def store(root,code,asset,subdir=''):
+              b,ext,w,h=asset
+              folder=root/subdir
+              folder.mkdir(parents=True,exist_ok=True)
+              name=code+'.'+ext
+              (folder/name).write_bytes(b)
+              return name
+          def url_attr(tag,base,allowed_path):
+              for key in ('data-src','data-original','src','href'):
+                  value=tag.get(key)
+                  if isinstance(value,str):
+                      url=urljoin(base,value)
+                      p=urlparse(url)
+                      if p.hostname in HOSTS and allowed_path in p.path and re.search(r'\.(?:jpe?g|png|webp)$',p.path,re.I):
+                          return url
+          def save_manifest(root,brand,items,issues,expected):
+              if not items: raise ValueError('No verified assets for '+brand)
+              root.mkdir(parents=True,exist_ok=True)
+              target=root/'catalog.json'
+              if target.exists():
+                  prior=json.loads(target.read_text())
+                  if len(items)<len(prior.get('items',[])): raise ValueError('Refusing to shrink '+brand)
+              data={'schema_version':1,'brand':brand,'material_type':'acrylic','items':sorted(items,key=lambda x:(x['series'],x['sku']))}
+              target.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+              summary={'source_records':expected,'imported':len(items),'textures':sum('texture_image' in i for i in items),'slabs':sum('slab_image' in i for i in items),'issues':issues}
+              (root/'import-report.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+              print(brand,json.dumps(summary,ensure_ascii=False),flush=True)
+          def staron():
+              base='https://staron.ru/decors/'
+              doc=soup(base)
+              entries={}
+              for a in doc.select('a[href]'):
+                  url=urljoin(base,a['href']); p=urlparse(url)
+                  if p.hostname not in HOSTS or not re.match(r'^/catalog/[^/]+/[^/]+/?$',p.path): continue
+                  label=' '.join(a.stripped_strings)
+                  if not label: label=' '.join(str(im.get('alt','')) for im in a.select('img'))
+                  m=re.search(r'\b([A-Z]{2}\d{3})\b',label,re.I)
+                  if not m: continue
+                  code=m.group(1).upper()
+                  name=label[:m.start()].strip()
+                  if not name: continue
+                  heading=a.find_previous('h2')
+                  series=' '.join(heading.stripped_strings) if heading else p.path.split('/')[2]
+                  # Catalog duplicates from promotions are not separate colors.
+                  if code not in entries: entries[code]=(code,name,series,url)
+              if len(entries)<80: raise ValueError('STARON source parsing incomplete: '+str(len(entries)))
+              root=Path('acrylic/Staron')
+              def one(record):
+                  code,name,series,url=record
+                  try:
+                      page=soup(url); imgs=[]
+                      for tag in page.select('img[alt]'):
+                          alt=tag.get('alt','')
+                          if not re.search(r'\b'+re.escape(code)+r'\b',alt,re.I): continue
+                          parent=tag.find_parent('a',href=True)
+                          u=(url_attr(parent,url,'/upload/iblock/') if parent else None) or url_attr(tag,url,'/upload/iblock/')
+                          if u and u not in imgs: imgs.append(u)
+                      if not imgs: raise ValueError('No matching supplier photo')
+                      first=image_data(imgs[0])
+                      item={'sku':code,'name':name,'series':series,'source_url':url,'image':store(root,code,first)}
+                      if 'вывод' in series.lower(): item['status']='archive'
+                      if len(imgs)>1:
+                          try:
+                              second=image_data(imgs[1])
+                              if 0.65<=second[2]/second[3]<=1.8 and min(second[2],second[3])>=300:
+                                  item['texture_image']=store(root,code,second,'textures')
+                              else: item['texture_missing']=True
+                          except Exception: item['texture_missing']=True
+                      else: item['texture_missing']=True
+                      for u in imgs[2:]:
+                          try:
+                              slab=image_data(u)
+                              if slab[2]/slab[3]>=3.0:
+                                  item['slab_image']=store(root,code+'-slab',slab); break
+                          except Exception: continue
+                      return item,None
+                  except Exception as e: return None,code+': '+str(e)
+              with ThreadPoolExecutor(max_workers=3) as pool: results=list(pool.map(one,entries.values()))
+              save_manifest(root,'STARON',[x for x,e in results if x],[e for x,e in results if e],len(entries))
+          def himacs():
+              base='https://hi-macs.ru/colors'
+              doc=soup(base); entries={}
+              for tag in doc.select('img[alt]'):
+                  alt=' '.join(tag.get('alt','').split())
+                  m=re.search(r'\b([A-Z]\d{3}|V[A-Z]\d{2})\b',alt)
+                  if not m: continue
+                  code=m.group(1)
+                  u=url_attr(tag,base,'/img/colors/')
+                  if not u or not alt[m.end():].strip(): continue
+                  if code not in entries: entries[code]=(code,alt[m.end():].strip(),alt[:m.start()].strip(),u,tag)
+              if len(entries)<90: raise ValueError('HI-MACS source parsing incomplete: '+str(len(entries)))
+              root=Path('acrylic/Hi-Macs')
+              def one(record):
+                  code,name,series,url,tag=record
+                  try:
+                      item={'sku':code,'name':name,'series':series,'source_url':base,'image':store(root,code,image_data(url)),'texture_missing':True}
+                      # Only explicit texture/sheet fields qualify; never use the angled swatch as a texture.
+                      for node in [tag,tag.parent,tag.parent.parent]:
+                          for key in ('data-texture','data-texture-src','data-slab','data-sheet'):
+                              value=node.get(key) if node else None
+                              if not isinstance(value,str): continue
+                              u=urljoin(base,value)
+                              if urlparse(u).hostname not in HOSTS: continue
+                              try:
+                                  asset=image_data(u)
+                                  if key.startswith('data-texture') and min(asset[2],asset[3])>=300:
+                                      item['texture_image']=store(root,code,asset,'textures'); item.pop('texture_missing',None)
+                                  elif key in ('data-slab','data-sheet') and asset[2]/asset[3]>=3:
+                                      item['slab_image']=store(root,code+'-slab',asset)
+                              except Exception: continue
+                      return item,None
+                  except Exception as e: return None,code+': '+str(e)
+              with ThreadPoolExecutor(max_workers=3) as pool: results=list(pool.map(one,entries.values()))
+              save_manifest(root,'HI-MACS',[x for x,e in results if x],[e for x,e in results if e],len(entries))
+          failures=[]
+          for fn in (staron,himacs):
+              try: fn()
+              except Exception as e: failures.append(str(e)); print('IMPORT FAILED:',e,flush=True)
+          Path('/tmp/acrylic-import-failures.json').write_text(json.dumps(failures))
+          PY
+      - name: Save test catalog assets only
+        run: |
+          for d in acrylic/Staron acrylic/Hi-Macs; do
+            if test -f "$d/catalog.json"; then git add -- "$d"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Import Russian STARON and HI-MACS supplier assets for test configurator'
+            git push origin HEAD:main
+          fi
+          python -c "import json; x=json.load(open('/tmp/acrylic-import-failures.json')); print(x); raise SystemExit(bool(x))"
