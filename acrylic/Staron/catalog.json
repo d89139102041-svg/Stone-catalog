@@ -1,0 +1,879 @@
+{
+  "schema_version": 1,
+  "brand": "STARON",
+  "material_type": "acrylic",
+  "items": [
+    {
+      "sku": "AB632",
+      "name": "Brown",
+      "series": "Aspen",
+      "source_url": "https://staron.ru/catalog/aspen/Brown-AB632/",
+      "image": "AB632.png",
+      "texture_image": "AB632.jpg",
+      "slab_image": "AB632-slab.jpg"
+    },
+    {
+      "sku": "AG612",
+      "name": "Glacier",
+      "series": "Aspen",
+      "source_url": "https://staron.ru/catalog/aspen/Glacier-AG612/",
+      "image": "AG612.png",
+      "texture_image": "AG612.jpg",
+      "slab_image": "AG612-slab.jpg"
+    },
+    {
+      "sku": "AM633",
+      "name": "Mine",
+      "series": "Aspen",
+      "source_url": "https://staron.ru/catalog/aspen/Mine-AM633/",
+      "image": "AM633.png",
+      "texture_image": "AM633.jpg",
+      "slab_image": "AM633-slab.jpg"
+    },
+    {
+      "sku": "AM681",
+      "name": "Misto",
+      "series": "Aspen",
+      "source_url": "https://staron.ru/catalog/aspen/Misto-AM681/",
+      "image": "AM681.png",
+      "texture_image": "AM681.jpg",
+      "slab_image": "AM681-slab.jpg"
+    },
+    {
+      "sku": "AP640",
+      "name": "Pepper",
+      "series": "Aspen",
+      "source_url": "https://staron.ru/catalog/aspen/Pepper-AP640/",
+      "image": "AP640.png",
+      "texture_image": "AP640.jpg",
+      "slab_image": "AP640-slab.jpg"
+    },
+    {
+      "sku": "AS610",
+      "name": "Snow",
+      "series": "Aspen",
+      "source_url": "https://staron.ru/catalog/aspen/Snow-AS610/",
+      "image": "AS610.png",
+      "texture_image": "AS610.jpg",
+      "slab_image": "AS610-slab.jpg"
+    },
+    {
+      "sku": "AS642",
+      "name": "Seashell",
+      "series": "Aspen",
+      "source_url": "https://staron.ru/catalog/aspen/Seashell-AS642/",
+      "image": "AS642.png",
+      "texture_image": "AS642.jpg",
+      "slab_image": "AS642-slab.jpg"
+    },
+    {
+      "sku": "EG595",
+      "name": "Galaxy",
+      "series": "Metallic",
+      "source_url": "https://staron.ru/catalog/metallic/Galaxy-EG595/",
+      "image": "EG595.jpg",
+      "texture_image": "EG595.jpg"
+    },
+    {
+      "sku": "ES582",
+      "name": "Sleeksilver",
+      "series": "Metallic",
+      "source_url": "https://staron.ru/catalog/metallic/Sleeksilver-ES582/",
+      "image": "ES582.jpg",
+      "texture_image": "ES582.jpg"
+    },
+    {
+      "sku": "EY510",
+      "name": "Yukon",
+      "series": "Metallic",
+      "source_url": "https://staron.ru/catalog/metallic/Yukon-EY510/",
+      "image": "EY510.png",
+      "texture_image": "EY510.jpg"
+    },
+    {
+      "sku": "QD212",
+      "name": "Dalmatian",
+      "series": "Mosaic",
+      "source_url": "https://staron.ru/catalog/mosaic/Dalmatian-QD212/",
+      "image": "QD212.jpg",
+      "texture_image": "QD212.jpg"
+    },
+    {
+      "sku": "QN287",
+      "name": "Nimbus",
+      "series": "Mosaic",
+      "source_url": "https://staron.ru/catalog/mosaic/Nimbus-QN287/",
+      "image": "QN287.jpg",
+      "texture_image": "QN287.webp"
+    },
+    {
+      "sku": "PA860",
+      "name": "Aqua",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Aqua-PA860/",
+      "image": "PA860.png",
+      "texture_image": "PA860.webp"
+    },
+    {
+      "sku": "PB870",
+      "name": "Blue",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Blue-PB870/",
+      "image": "PB870.png",
+      "texture_image": "PB870.webp"
+    },
+    {
+      "sku": "PE814",
+      "name": "Ebony",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Ebony-PE814/",
+      "image": "PE814.png",
+      "texture_image": "PE814.webp"
+    },
+    {
+      "sku": "PG810",
+      "name": "Grey",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Grey-PG810/",
+      "image": "PG810.jpg",
+      "texture_image": "PG810.webp"
+    },
+    {
+      "sku": "PG840",
+      "name": "Gold",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Gold-PG840/",
+      "image": "PG840.jpg",
+      "texture_image": "PG840.webp"
+    },
+    {
+      "sku": "PI811",
+      "name": "Ice",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Ice-PI811/",
+      "image": "PI811.jpg",
+      "texture_image": "PI811.webp"
+    },
+    {
+      "sku": "PK843",
+      "name": "Kernel",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Kernel-PK843/",
+      "image": "PK843.jpg",
+      "texture_image": "PK843.webp"
+    },
+    {
+      "sku": "PP868",
+      "name": "Ponderosa",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Ponderosa-PP868/",
+      "image": "PP868.jpg",
+      "texture_image": "PP868.webp"
+    },
+    {
+      "sku": "PS813",
+      "name": "Swan",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Swan-PS813/",
+      "image": "PS813.jpg",
+      "texture_image": "PS813.webp"
+    },
+    {
+      "sku": "PS820",
+      "name": "Saratoga",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Saratoga-PS820/",
+      "image": "PS820.jpg",
+      "texture_image": "PS820.webp"
+    },
+    {
+      "sku": "PT857",
+      "name": "Terrain",
+      "series": "Pebble",
+      "source_url": "https://staron.ru/catalog/Pebble/Terrain-PT857/",
+      "image": "PT857.jpg",
+      "texture_image": "PT857.webp"
+    },
+    {
+      "sku": "VG392",
+      "name": "PREMIERE Gravita",
+      "series": "Premier",
+      "source_url": "https://staron.ru/catalog/premiere/premiere-gravita-vg392/",
+      "image": "VG392.jpg",
+      "texture_image": "VG392.jpg"
+    },
+    {
+      "sku": "VL312",
+      "name": "PREMIERE Largo",
+      "series": "Premier",
+      "source_url": "https://staron.ru/catalog/premiere/premiere-largo-vl312/",
+      "image": "VL312.png",
+      "texture_image": "VL312.jpg",
+      "slab_image": "VL312-slab.jpg"
+    },
+    {
+      "sku": "VL322",
+      "name": "PREMIERE Legato",
+      "series": "Premier",
+      "source_url": "https://staron.ru/catalog/premiere/premiere-legato-vl322/",
+      "image": "VL322.png",
+      "texture_image": "VL322.jpg"
+    },
+    {
+      "sku": "BW010",
+      "name": "Bright White",
+      "series": "Project",
+      "source_url": "https://staron.ru/catalog/project/Bright-White-BW010/",
+      "image": "BW010.png",
+      "texture_image": "BW010.webp"
+    },
+    {
+      "sku": "SQ019",
+      "name": "Quasar White",
+      "series": "Project",
+      "source_url": "https://staron.ru/catalog/project/Quasar-White-SQ019/",
+      "image": "SQ019.png",
+      "texture_image": "SQ019.webp"
+    },
+    {
+      "sku": "QS288",
+      "name": "Starred",
+      "series": "Quarry",
+      "source_url": "https://staron.ru/catalog/Quarry/Starred-QS288/",
+      "image": "QS288.jpg",
+      "texture_image": "QS288.jpg"
+    },
+    {
+      "sku": "TO310",
+      "name": "Oyster",
+      "series": "Quarry",
+      "source_url": "https://staron.ru/catalog/Quarry/Oyster-TO310/",
+      "image": "TO310.jpg",
+      "texture_image": "TO310.jpg"
+    },
+    {
+      "sku": "DN421",
+      "name": "Dark Nebula",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Dark-Nebula-DN421/",
+      "image": "DN421.png",
+      "texture_image": "DN421.webp"
+    },
+    {
+      "sku": "SB412",
+      "name": "Birch",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Birch-SB412/",
+      "image": "SB412.png",
+      "texture_image": "SB412.webp"
+    },
+    {
+      "sku": "SC433",
+      "name": "Cornmeal",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Cornmeal-SC433/",
+      "image": "SC433.png",
+      "texture_image": "SC433.webp"
+    },
+    {
+      "sku": "SC457",
+      "name": "Chestnut",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Chestnut-SC457/",
+      "image": "SC457.png",
+      "texture_image": "SC457.webp"
+    },
+    {
+      "sku": "SG420",
+      "name": "Grey",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Grey-SG420/",
+      "image": "SG420.png",
+      "texture_image": "SG420.webp"
+    },
+    {
+      "sku": "SG428",
+      "name": "Goose",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Goose-SG428/",
+      "image": "SG428.png",
+      "texture_image": "SG428.webp"
+    },
+    {
+      "sku": "SG441",
+      "name": "Gold Dust",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Gold-Dust-SG441/",
+      "image": "SG441.png",
+      "texture_image": "SG441.webp"
+    },
+    {
+      "sku": "SI414",
+      "name": "Icicle",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Icicle-SI414/",
+      "image": "SI414.png",
+      "texture_image": "SI414.webp"
+    },
+    {
+      "sku": "SM421",
+      "name": "Cream",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Cream-SM421/",
+      "image": "SM421.png",
+      "texture_image": "SM421.webp"
+    },
+    {
+      "sku": "SM453",
+      "name": "Mocha",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Mocha-SM453/",
+      "image": "SM453.png",
+      "texture_image": "SM453.webp"
+    },
+    {
+      "sku": "SO423",
+      "name": "Onyx",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Onyx-SO423/",
+      "image": "SO423.png",
+      "texture_image": "SO423.webp"
+    },
+    {
+      "sku": "SO446",
+      "name": "Oatmeal",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Oatmeal-SO446/",
+      "image": "SO446.png",
+      "texture_image": "SO446.webp"
+    },
+    {
+      "sku": "SS418",
+      "name": "Stratus",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Stratus-SS418/",
+      "image": "SS418.png",
+      "texture_image": "SS418.webp"
+    },
+    {
+      "sku": "SS440",
+      "name": "Sahara",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Sahara-SS440/",
+      "image": "SS440.png",
+      "texture_image": "SS440.webp"
+    },
+    {
+      "sku": "ST482",
+      "name": "Tundra",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Tundra-ST482/",
+      "image": "ST482.png",
+      "texture_image": "ST482.webp"
+    },
+    {
+      "sku": "SV430",
+      "name": "Vermillion",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/Vermillion-SV430/",
+      "image": "SV430.png",
+      "texture_image": "SV430.webp"
+    },
+    {
+      "sku": "WP410",
+      "name": "White Pepper",
+      "series": "Sanded",
+      "source_url": "https://staron.ru/catalog/Sanded/White-Pepper-WP410/",
+      "image": "WP410.png",
+      "texture_image": "WP410.webp"
+    },
+    {
+      "sku": "ON095",
+      "name": "Onyx",
+      "series": "Solid",
+      "source_url": "https://staron.ru/catalog/Solid/Onyx-ON095/",
+      "image": "ON095.png",
+      "texture_image": "ON095.webp"
+    },
+    {
+      "sku": "SB022",
+      "name": "Bliss",
+      "series": "Solid",
+      "source_url": "https://staron.ru/catalog/Solid/Bliss-SB022/",
+      "image": "SB022.png",
+      "texture_image": "SB022.webp"
+    },
+    {
+      "sku": "SC052",
+      "name": "California Poppy",
+      "series": "Solid",
+      "source_url": "https://staron.ru/catalog/Solid/California-Poppy-SC052/",
+      "image": "SC052.png",
+      "texture_image": "SC052.webp"
+    },
+    {
+      "sku": "SD001",
+      "name": "Dazzling White",
+      "series": "Solid",
+      "source_url": "https://staron.ru/catalog/Solid/Dazzling-White-SD001/",
+      "image": "SD001.png",
+      "texture_image": "SD001.webp"
+    },
+    {
+      "sku": "SF020",
+      "name": "Fog",
+      "series": "Solid",
+      "source_url": "https://staron.ru/catalog/Solid/Fog-SF020/",
+      "image": "SF020.png",
+      "texture_image": "SF020.webp"
+    },
+    {
+      "sku": "SI040",
+      "name": "Ivory",
+      "series": "Solid",
+      "source_url": "https://staron.ru/catalog/Solid/Ivory-SI040/",
+      "image": "SI040.png",
+      "texture_image": "SI040.webp"
+    },
+    {
+      "sku": "SP011",
+      "name": "Pearl",
+      "series": "Solid",
+      "source_url": "https://staron.ru/catalog/Solid/Pearl-SP011/",
+      "image": "SP011.png",
+      "texture_image": "SP011.webp"
+    },
+    {
+      "sku": "ST023",
+      "name": "Steel",
+      "series": "Solid",
+      "source_url": "https://staron.ru/catalog/Solid/Steel-ST023/",
+      "image": "ST023.png",
+      "texture_image": "ST023.webp"
+    },
+    {
+      "sku": "SV041",
+      "name": "Natural",
+      "series": "Solid",
+      "source_url": "https://staron.ru/catalog/Solid/Natural-SV041/",
+      "image": "SV041.png",
+      "texture_image": "SV041.webp"
+    },
+    {
+      "sku": "IF188",
+      "name": "Infinity",
+      "series": "Super flex",
+      "source_url": "https://staron.ru/catalog/super-flex/infinity-if-188/",
+      "image": "IF188.jpg",
+      "texture_image": "IF188.webp"
+    },
+    {
+      "sku": "VA311",
+      "name": "Arctic White",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Arctic-White/",
+      "image": "VA311.png",
+      "texture_image": "VA311.webp"
+    },
+    {
+      "sku": "VB172",
+      "name": "Beige Granite",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Beige-Granite-VB172/",
+      "image": "VB172.png",
+      "texture_image": "VB172.webp",
+      "slab_image": "VB172-slab.jpg"
+    },
+    {
+      "sku": "VC110",
+      "name": "Cotton White",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Cotton-White-VC110/",
+      "image": "VC110.png",
+      "texture_image": "VC110.jpg",
+      "slab_image": "VC110-slab.jpg"
+    },
+    {
+      "sku": "VC118",
+      "name": "Cloudbank",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Cloudbank-VC118/",
+      "image": "VC118.png",
+      "texture_image": "VC118.jpg",
+      "slab_image": "VC118-slab.jpg"
+    },
+    {
+      "sku": "VC157",
+      "name": "Concerto",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Concerto-VC157/",
+      "image": "VC157.jpg",
+      "texture_image": "VC157.jpg",
+      "slab_image": "VC157-slab.jpg"
+    },
+    {
+      "sku": "VD126",
+      "name": "Dawn",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Dawn-VD126/",
+      "image": "VD126.jpg",
+      "texture_image": "VD126.jpg",
+      "slab_image": "VD126-slab.jpg"
+    },
+    {
+      "sku": "VD173",
+      "name": "Desert Wind",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Desert-Wind-VD173/",
+      "image": "VD173.jpg",
+      "texture_image": "VD173.webp",
+      "slab_image": "VD173-slab.jpg"
+    },
+    {
+      "sku": "VD175",
+      "name": "Dandelion",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Dandelion-VD175/",
+      "image": "VD175.jpg",
+      "texture_image": "VD175.jpg"
+    },
+    {
+      "sku": "VL155",
+      "name": "Loam",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Loam-VL155/",
+      "image": "VL155.jpg",
+      "texture_image": "VL155.webp",
+      "slab_image": "VL155-slab.jpg"
+    },
+    {
+      "sku": "VL343",
+      "name": "Latte Cream",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Latte-Cream-VL343/",
+      "image": "VL343.png",
+      "texture_image": "VL343.webp"
+    },
+    {
+      "sku": "VM143",
+      "name": "Magnolia",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Magnolia-VM143/",
+      "image": "VM143.jpg",
+      "texture_image": "VM143.webp",
+      "slab_image": "VM143-slab.jpg"
+    },
+    {
+      "sku": "VN144",
+      "name": "Natural Bridge",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Natural-Bridge-VN144/",
+      "image": "VN144.jpg",
+      "texture_image": "VN144.webp",
+      "slab_image": "VN144-slab.jpg"
+    },
+    {
+      "sku": "VO171",
+      "name": "Ocean View",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Ocean-View-VO171/",
+      "image": "VO171.jpg",
+      "texture_image": "VO171.jpg",
+      "slab_image": "VO171-slab.jpg"
+    },
+    {
+      "sku": "VO173",
+      "name": "Odyssey",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Odyssey-VO173/",
+      "image": "VO173.jpg",
+      "texture_image": "VO173.jpg",
+      "slab_image": "VO173-slab.jpg"
+    },
+    {
+      "sku": "VR173",
+      "name": "Rainier",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Rainier-VR173/",
+      "image": "VR173.jpg",
+      "texture_image": "VR173.webp",
+      "slab_image": "VR173-slab.jpg"
+    },
+    {
+      "sku": "VR322",
+      "name": "Rotor Cloud",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Rotor-Cloud-VR322/",
+      "image": "VR322.png",
+      "texture_image": "VR322.webp"
+    },
+    {
+      "sku": "VT115",
+      "name": "Tranquil",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Tranquil-VT115/",
+      "image": "VT115.jpg",
+      "texture_image": "VT115.webp"
+    },
+    {
+      "sku": "VU127",
+      "name": "Urban Grey",
+      "series": "Supreme",
+      "source_url": "https://staron.ru/catalog/Supreme/Urban-Grey-VU127/",
+      "image": "VU127.png",
+      "texture_image": "VU127.webp",
+      "slab_image": "VU127-slab.jpg"
+    },
+    {
+      "sku": "FC158",
+      "name": "Coffee Bean",
+      "series": "Tempest",
+      "source_url": "https://staron.ru/catalog/Tempest/Coffee-Bean-FC158/",
+      "image": "FC158.jpg",
+      "texture_image": "FC158.jpg"
+    },
+    {
+      "sku": "FC188",
+      "name": "Caviar",
+      "series": "Tempest",
+      "source_url": "https://staron.ru/catalog/Tempest/Caviar-FC188/",
+      "image": "FC188.jpg",
+      "texture_image": "FC188.jpg"
+    },
+    {
+      "sku": "FG144",
+      "name": "Glimmer",
+      "series": "Tempest",
+      "source_url": "https://staron.ru/catalog/Tempest/Glimmer-FG144/",
+      "image": "FG144.jpg",
+      "texture_image": "FG144.webp"
+    },
+    {
+      "sku": "FH114",
+      "name": "Horizon",
+      "series": "Tempest",
+      "source_url": "https://staron.ru/catalog/Tempest/Horizon-FH114/",
+      "image": "FH114.jpg",
+      "texture_image": "FH114.webp"
+    },
+    {
+      "sku": "FM111",
+      "name": "Meteor",
+      "series": "Tempest",
+      "source_url": "https://staron.ru/catalog/Tempest/Meteor-FM111/",
+      "image": "FM111.png",
+      "texture_image": "FM111.jpg"
+    },
+    {
+      "sku": "FP100",
+      "name": "Peak",
+      "series": "Tempest",
+      "source_url": "https://staron.ru/catalog/Tempest/Peak-FP100/",
+      "image": "FP100.png",
+      "texture_image": "FP100.jpg"
+    },
+    {
+      "sku": "FR148",
+      "name": "Shimmer",
+      "series": "Tempest",
+      "source_url": "https://staron.ru/catalog/Tempest/Radiance-Shimmer-FR148/",
+      "image": "FR148.jpg",
+      "texture_image": "FR148.jpg"
+    },
+    {
+      "sku": "FS115",
+      "name": "Shell",
+      "series": "Tempest",
+      "source_url": "https://staron.ru/catalog/Tempest/Shell-FS115/",
+      "image": "FS115.jpg",
+      "texture_image": "FS115.webp"
+    },
+    {
+      "sku": "FZ184",
+      "name": "Zenith",
+      "series": "Tempest",
+      "source_url": "https://staron.ru/catalog/Tempest/Zenith-FZ184/",
+      "image": "FZ184.jpg",
+      "texture_image": "FZ184.jpg"
+    },
+    {
+      "sku": "NT150",
+      "name": "Venezia",
+      "series": "Terrazzo",
+      "source_url": "https://staron.ru/catalog/terrazzo/terrazzo-NT150-Venezia/",
+      "image": "NT150.jpg",
+      "texture_image": "NT150.jpg"
+    },
+    {
+      "sku": "VB325",
+      "name": "Breeze",
+      "series": "Аria",
+      "source_url": "https://staron.ru/catalog/aria/aria-VB325-breeze/",
+      "image": "VB325.jpg",
+      "texture_image": "VB325.webp",
+      "slab_image": "VB325-slab.jpg"
+    },
+    {
+      "sku": "VS351",
+      "name": "Soft",
+      "series": "Аria",
+      "source_url": "https://staron.ru/catalog/aria/aria-VS351-soft/",
+      "image": "VS351.jpg",
+      "texture_image": "VS351.jpg",
+      "slab_image": "VS351-slab.jpg"
+    },
+    {
+      "sku": "VS385",
+      "name": "Slate",
+      "series": "Аria",
+      "source_url": "https://staron.ru/catalog/aria/aria-VS385-slate/",
+      "image": "VS385.jpg",
+      "texture_image": "VS385.jpg",
+      "slab_image": "VS385-slab.jpg"
+    },
+    {
+      "sku": "VV351",
+      "name": "Veil",
+      "series": "Аria",
+      "source_url": "https://staron.ru/catalog/aria/aria-VV351-veil/",
+      "image": "VV351.jpg",
+      "texture_image": "VV351.jpg",
+      "slab_image": "VV351-slab.jpg"
+    },
+    {
+      "sku": "GP790",
+      "name": "Solid Piano Black",
+      "series": "АКЦИЯ",
+      "source_url": "https://staron.ru/catalog/action/piano-black-gp790-action/",
+      "image": "GP790.webp",
+      "texture_image": "GP790.webp"
+    },
+    {
+      "sku": "SG065",
+      "name": "Solid Green Tea",
+      "series": "АКЦИЯ",
+      "source_url": "https://staron.ru/catalog/action/solid-green-tea-SG065/",
+      "image": "SG065.webp",
+      "texture_missing": true
+    },
+    {
+      "sku": "AG614",
+      "name": "Gold Rush",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Goldrush-AG614/",
+      "image": "AG614.jpg",
+      "status": "archive",
+      "texture_image": "AG614.jpg",
+      "slab_image": "AG614-slab.jpg"
+    },
+    {
+      "sku": "AS670",
+      "name": "Sky",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Sky-AS670/",
+      "image": "AS670.webp",
+      "status": "archive",
+      "texture_image": "AS670.jpg",
+      "slab_image": "AS670-slab.jpg"
+    },
+    {
+      "sku": "EB545",
+      "name": "Beach",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Beach-EB545/",
+      "image": "EB545.webp",
+      "status": "archive",
+      "texture_image": "EB545.webp"
+    },
+    {
+      "sku": "EC596",
+      "name": "Cosmos",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Cosmos-EC596/",
+      "image": "EC596.webp",
+      "status": "archive",
+      "texture_image": "EC596.webp"
+    },
+    {
+      "sku": "FA159",
+      "name": "Adamantine",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Adamantine-FA159/",
+      "image": "FA159.webp",
+      "status": "archive",
+      "texture_missing": true
+    },
+    {
+      "sku": "FB147",
+      "name": "Blaze",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Blaze-FB147/",
+      "image": "FB147.webp",
+      "status": "archive",
+      "texture_image": "FB147.webp"
+    },
+    {
+      "sku": "FB154",
+      "name": "Bronzestar",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Bronzestar-FB154/",
+      "image": "FB154.webp",
+      "status": "archive",
+      "texture_image": "FB154.webp"
+    },
+    {
+      "sku": "FD191",
+      "name": "Dazzle",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Dazzle-FD191/",
+      "image": "FD191.webp",
+      "status": "archive",
+      "texture_image": "FD191.webp"
+    },
+    {
+      "sku": "FG174",
+      "name": "Genesis",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Genesis-FG174/",
+      "image": "FG174.webp",
+      "status": "archive",
+      "texture_missing": true
+    },
+    {
+      "sku": "FG196",
+      "name": "Gold Leaf",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Gold-Leaf-FG196/",
+      "image": "FG196.webp",
+      "status": "archive",
+      "texture_missing": true
+    },
+    {
+      "sku": "FP142",
+      "name": "Praire",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Praire-FP142/",
+      "image": "FP142.webp",
+      "status": "archive",
+      "texture_missing": true
+    },
+    {
+      "sku": "PR850",
+      "name": "Rose",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Rose-PR850/",
+      "image": "PR850.webp",
+      "status": "archive",
+      "texture_image": "PR850.webp"
+    },
+    {
+      "sku": "VP177",
+      "name": "Pastoral",
+      "series": "Вывод из коллекции",
+      "source_url": "https://staron.ru/catalog/out/Pastoral-VP177/",
+      "image": "VP177.webp",
+      "status": "archive",
+      "texture_image": "VP177.webp"
+    }
+  ]
+}

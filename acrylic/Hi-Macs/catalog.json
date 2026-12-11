@@ -1,0 +1,783 @@
+{
+  "schema_version": 1,
+  "brand": "HI-MACS",
+  "material_type": "acrylic",
+  "items": [
+    {
+      "sku": "VA01",
+      "name": "Санта Анна",
+      "series": "Волканикс",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "VA01.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "VE01",
+      "name": "Тамбора",
+      "series": "Волканикс",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "VE01.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "VW01",
+      "name": "Джемини",
+      "series": "Волканикс",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "VW01.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G034",
+      "name": "Арктический Гранит",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G034.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G077",
+      "name": "Ювелирный Гранит",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G077.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G103",
+      "name": "Серый Оникс",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G103.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G107",
+      "name": "Жемчужная Галька",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G107.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G109",
+      "name": "Бежевый Остров",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G109.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G110",
+      "name": "Корона",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G110.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G111",
+      "name": "Маккиато",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G111.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G112",
+      "name": "Карамель",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G112.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G113",
+      "name": "Айсберг",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G113.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G114",
+      "name": "Глина",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G114.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G134",
+      "name": "Цельное Зерно",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G134.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G135",
+      "name": "Ромашка",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G135.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G136",
+      "name": "Дарджилинг",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G136.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G137",
+      "name": "Холодный серый",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G137.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G139",
+      "name": "Ройбуш",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G139.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G174",
+      "name": "Гранит цвета Мокко",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G174.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G185",
+      "name": "Нежно-Белый",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G185.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G186",
+      "name": "Нежно-Серый",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G186.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G193",
+      "name": "Лебяжий пух",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G193.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G235",
+      "name": "Карамельно-Белый",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G235.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G295",
+      "name": "Байкал",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G295.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G501",
+      "name": "Белая Стелла",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G501.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G503",
+      "name": "Ночная Стелла",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G503.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G554",
+      "name": "Городской Бетон",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G554.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G555",
+      "name": "Стальной Бетон",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G555.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G556",
+      "name": "Снежный Бетон",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G556.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G557",
+      "name": "Воздушный Бетон",
+      "series": "Гранит",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G557.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G004",
+      "name": "Белый Кварц",
+      "series": "Кварц",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G004.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G038",
+      "name": "Морской Кварц",
+      "series": "Кварц",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G038.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G101",
+      "name": "Кристально-Бежевый",
+      "series": "Кварц",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G101.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S302",
+      "name": "Опал",
+      "series": "Люсент",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S302.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S303",
+      "name": "Сапфир",
+      "series": "Люсент",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S303.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "W001",
+      "name": "Ледяная Королева",
+      "series": "Лючия",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "W001.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "W002",
+      "name": "Облако",
+      "series": "Лючия",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "W002.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "W003",
+      "name": "Королева Теней",
+      "series": "Лючия",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "W003.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "W021",
+      "name": "Утреннее Спокойствие",
+      "series": "Лючия",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "W021.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "W022",
+      "name": "Лунные Сумерки",
+      "series": "Лючия",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "W022.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M351",
+      "name": "Милан",
+      "series": "Мармо",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M351.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "M552",
+      "name": "Тенистый Бетон",
+      "series": "Мармо",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M552.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M553",
+      "name": "Эбонитовый Бетон",
+      "series": "Мармо",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M553.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M904",
+      "name": "Неаполь",
+      "series": "Мармо",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M904.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M601",
+      "name": "Аврора Торано",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M601.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M603",
+      "name": "Аврора Павия",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M603.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M605",
+      "name": "Аврора Санремо",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M605.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M607",
+      "name": "Аврора Крем",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M607.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M612",
+      "name": "Аврора Биск",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M612.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M613",
+      "name": "Аврора Грейдж",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M613.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M614",
+      "name": "Аврора Янтарь",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M614.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M615",
+      "name": "Аврора Хлопок",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M615.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M617",
+      "name": "Аврора Бланк",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M617.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M623",
+      "name": "Аврора Льняной Крем",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M623.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M625",
+      "name": "Аврора Земля",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M625.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M626",
+      "name": "Современный серый",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M626.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M627",
+      "name": "Аврора Масло и Крем",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M627.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M633",
+      "name": "Аврора Шалфей",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M633.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M701",
+      "name": "Аврора Экрю",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M701.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M702",
+      "name": "Аврора Лёд",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M702.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M703",
+      "name": "Аврора Полночь",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M703.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M704",
+      "name": "Серый Камень",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M704.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M705",
+      "name": "Аврора Каньон",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M705.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M706",
+      "name": "Аврора Ангора",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M706.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M707",
+      "name": "Аврора Магнолия",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M707.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M812",
+      "name": "Калакатта Полная луна",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M812.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M813",
+      "name": "Калакатта Снежная луна",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M813.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M815",
+      "name": "Калакатта Луна на озере",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M815.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M816",
+      "name": "Калакатта Луна в пустыне",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M816.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "M831",
+      "name": "Калакатта Виста",
+      "series": "Мармо Аврора",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "M831.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G010",
+      "name": "Черный Жемчуг",
+      "series": "Песок и жемчуг",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G010.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G048",
+      "name": "Пляжный Песок",
+      "series": "Песок и жемчуг",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G048.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "G108",
+      "name": "Лунный Песок",
+      "series": "Песок и жемчуг",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G108.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G194",
+      "name": "Белый Песок",
+      "series": "Песок и жемчуг",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G194.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G195",
+      "name": "Бежевый Песок",
+      "series": "Песок и жемчуг",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G195.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "G196",
+      "name": "Серый Песок",
+      "series": "Песок и жемчуг",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "G196.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "P001",
+      "name": "Белый Перламутр",
+      "series": "Песок и жемчуг",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "P001.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "P004",
+      "name": "Белый Перламутр",
+      "series": "Песок и жемчуг",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "P004.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S005",
+      "name": "Серый",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S005.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S006",
+      "name": "Арктический Белый",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S006.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S009",
+      "name": "Кремовый",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S009.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S022",
+      "name": "Черный",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S022.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S025",
+      "name": "Огненно-Красный",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S025.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S026",
+      "name": "Банана",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S026.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S027",
+      "name": "Оранж",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S027.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "S028",
+      "name": "Альпийский Белый",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S028.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S034",
+      "name": "Бриллиантовый Белый",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S034.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S100",
+      "name": "Кофейно-Коричневый",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S100.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "S103",
+      "name": "Серый Бетон",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S103.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "S111",
+      "name": "Темная Ночь",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S111.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "S201",
+      "name": "Кремовая Нуга",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S201.jpg",
+      "texture_missing": true
+    },
+    {
+      "sku": "S233",
+      "name": "Нежно-Розовый",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S233.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "S235",
+      "name": "Городской Шалфей",
+      "series": "Солид",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "S235.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "Q102",
+      "name": "Терраццо Олива",
+      "series": "Терраццо",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "Q102.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "Q103",
+      "name": "Терраццо Нувола",
+      "series": "Терраццо",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "Q103.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "Q104",
+      "name": "Терраццо Альба",
+      "series": "Терраццо",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "Q104.png",
+      "texture_missing": true
+    },
+    {
+      "sku": "Q106",
+      "name": "Терраццо Марсала",
+      "series": "Терраццо",
+      "source_url": "https://hi-macs.ru/colors",
+      "image": "Q106.png",
+      "texture_missing": true
+    }
+  ]
+}
