@@ -503,7 +503,13 @@ function setup(){
 
 const textureDefaults={acrylic:[3500,760],quartz:[3050,1400]};
 const textureAdjustments=new Map();
-function textureSize(m,ratio){
+function textureSize(m,ratio,footprintWidth,footprintDepth){
+ if(m.type==='quartz'&&footprintWidth>0&&footprintDepth>0){
+  const imageRatio=Number.isFinite(ratio)&&ratio>0?ratio:textureDefaults.quartz[0]/textureDefaults.quartz[1];
+  // Cover the complete outline with one proportional image at 100%.
+  const width=Math.max(footprintWidth,footprintDepth*imageRatio);
+  return [width,width/imageRatio];
+ }
  const nominal=textureDefaults[m.type]||textureDefaults.acrylic;
  const custom=m.texture_dimensions_mm;
  const [w,h]=Array.isArray(custom)&&custom.length===2&&custom.every(v=>Number.isFinite(+v)&&+v>0)?custom.map(Number):nominal;
@@ -545,9 +551,6 @@ function draw(){
 
   materialMount();
   syncTextureControls();
-  const [baseTileW,baseTileH]=textureSize(mat,mat.imageRatio);
-  const factor=(textureAdjustments.get(mat.url)||100)/100;
-  const tileW=baseTileW*factor,tileH=baseTileH*factor;
   for(const prefix of ['sink','sink2']) syncMountMode(prefix);
   if($('model')){
     const m=$('model').value;
@@ -594,6 +597,11 @@ function draw(){
   $('area').textContent=(area/1e6).toLocaleString('ru-RU',{maximumFractionDigits:3})+' м²';
 
   const minX=Math.min(...p.map(v=>v[0])), maxX=Math.max(...p.map(v=>v[0])), H=Math.max(...p.map(v=>v[1]));
+  const fitQuartz=mat.type==='quartz'&&!$('oldScale')?.checked;
+  const [baseTileW,baseTileH]=fitQuartz?textureSize(mat,mat.imageRatio,maxX-minX,H):textureSize(mat,mat.imageRatio);
+  const factor=(textureAdjustments.get(mat.url)||100)/100;
+  const tileW=baseTileW*factor,tileH=baseTileH*factor;
+  const textureOriginX=fitQuartz?minX:0;
   const iso=view==='3d';
   const project=(x,y)=>iso?[0.92*x+0.5*y,-0.26*x+0.52*y]:[x,y];
   const raw=p.map(v=>project(...v));
@@ -605,9 +613,10 @@ function draw(){
   const ox=(760-ww*s)/2-x0*s, oy=78+(255-hh*s-(iso?edgeDepth+Math.max(wallHeight,vesselH)*s:0))/2-y0*s+(iso?Math.max(wallHeight,vesselH)*s:0);
   let P=(x,y,z=0)=>{ const v=project(x,y); return [ox+v[0]*s, oy+v[1]*s+z]; };
   const points=(arr,z=0)=>arr.map(v=>P(...v,z).join(',')).join(' ');
+  const [textureX,textureY]=P(textureOriginX,0);
 
   let out=`<defs>
-    ${tileW && !$('oldScale')?.checked?`<image id="stoneSheet" href="${mat.texture}" width="${tileW}" height="${tileH}" preserveAspectRatio="none"/><pattern id="stone" patternUnits="userSpaceOnUse" width="${2*tileW}" height="${2*tileH}" x="0" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})"><use href="#stoneSheet"/><use href="#stoneSheet" transform="translate(${2*tileW} 0) scale(-1 1)"/><use href="#stoneSheet" transform="translate(0 ${2*tileH}) scale(1 -1)"/><use href="#stoneSheet" transform="translate(${2*tileW} ${2*tileH}) scale(-1 -1)"/></pattern>`:`<pattern id="stone" patternUnits="userSpaceOnUse" width="${Math.max(1,maxX-minX)}" height="${H}" x="${minX}" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})"><image href="${mat.texture}" x="0" y="0" width="${maxX-minX}" height="${H}" preserveAspectRatio="xMidYMid slice"/></pattern>`}
+    ${tileW && !$('oldScale')?.checked?`<image id="stoneSheet" href="${mat.texture}" width="${tileW}" height="${tileH}" preserveAspectRatio="none"/><pattern id="stone" patternUnits="userSpaceOnUse" width="${2*tileW}" height="${2*tileH}" x="0" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${textureX} ${textureY})"><use href="#stoneSheet"/><use href="#stoneSheet" transform="translate(${2*tileW} 0) scale(-1 1)"/><use href="#stoneSheet" transform="translate(0 ${2*tileH}) scale(1 -1)"/><use href="#stoneSheet" transform="translate(${2*tileW} ${2*tileH}) scale(-1 -1)"/></pattern>`:`<pattern id="stone" patternUnits="userSpaceOnUse" width="${Math.max(1,maxX-minX)}" height="${H}" x="${minX}" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})"><image href="${mat.texture}" x="0" y="0" width="${maxX-minX}" height="${H}" preserveAspectRatio="xMidYMid slice"/></pattern>`}
     <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
     <linearGradient id="side" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
   </defs>
@@ -1017,7 +1026,7 @@ function draw(){
   parts.push(iso?'Визуализация':'Вид сверху');
   out+=`<text x="380" y="416" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-size="12">${parts.slice(0,2).join(' · ')}</text><text x="380" y="432" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="2.5" paint-order="stroke" font-size="10">${parts.slice(2).join(' · ')}</text>`;
 
-  $('drawing').innerHTML=out; if(!mat.loaded){$('pdf').disabled=true;$('save').disabled=true; $('print').disabled=true;} syncOrbitView(p,{w,d,h,a,j,b,thickness,form,category:cat,rightWing:rightWing(),maxX,maxY:H,texture:mat.texture,loaded:mat.loaded,tileW,tileH,oldScale:!!$('oldScale')?.checked,wallRuns,wallHeight,wallThick,items:placed.map(v=>({...v,model:v.prefix==='hob'?null:effectiveSinkModel(v.prefix),vessel:v.prefix!=='hob'&&vessel(v.prefix),vesselHeight:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).height_mm:0,vesselId:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).id:null,finish:$(v.prefix+'Finish')?.value,under:!!$(v.prefix+'Under')?.checked,vFinish:$(v.prefix+'VFinish')?.value,hobType:$('hobType')?.value}))});
+  $('drawing').innerHTML=out; if(!mat.loaded){$('pdf').disabled=true;$('save').disabled=true; $('print').disabled=true;} syncOrbitView(p,{w,d,h,a,j,b,thickness,form,category:cat,rightWing:rightWing(),maxX,maxY:H,texture:mat.texture,loaded:mat.loaded,tileW,tileH,fitQuartz,textureOriginX,oldScale:!!$('oldScale')?.checked,wallRuns,wallHeight,wallThick,items:placed.map(v=>({...v,model:v.prefix==='hob'?null:effectiveSinkModel(v.prefix),vessel:v.prefix!=='hob'&&vessel(v.prefix),vesselHeight:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).height_mm:0,vesselId:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).id:null,finish:$(v.prefix+'Finish')?.value,under:!!$(v.prefix+'Under')?.checked,vFinish:$(v.prefix+'VFinish')?.value,hobType:$('hobType')?.value}))});
 }
 
 $('oldScale').oninput=draw;
@@ -1435,7 +1444,10 @@ function orbitBuildModel(points,cfg){
   const windowActive=cfg.category==='w',windowH=windowActive?1.412:0;const maxDim=Math.max((maxX-minX)/1000,(maxY-minY)/1000,windowH,1.5);s.span=maxDim;s.targetZ=windowActive?topZ+thick+windowH*.43:.45;const cameraKey=windowActive?'window':'other';if(s.cameraKey!==cameraKey){s.fitted=false;s.cameraKey=cameraKey;}
   const caseMat=new THREE.MeshStandardMaterial({color:0xd8d4cb,roughness:.88}),backMat=new THREE.MeshStandardMaterial({color:0xb9b5ac,roughness:1}),shelfMat=new THREE.MeshStandardMaterial({color:0xc9c4b9,roughness:.9}),frontMat=new THREE.MeshStandardMaterial({color:0xc0b5a4,roughness:.8}),kickMat=new THREE.MeshStandardMaterial({color:0x343936,roughness:.85}),handleMat=new THREE.MeshStandardMaterial({color:0x555b58,metalness:.72,roughness:.28}),steelMat=new THREE.MeshStandardMaterial({color:0xb8c0c1,metalness:.72,roughness:.28}),basinMat=new THREE.MeshStandardMaterial({color:0x59605f,metalness:.35,roughness:.32}),basinInnerMat=new THREE.MeshStandardMaterial({color:0x242a2a,metalness:.2,roughness:.22}),hobMat=new THREE.MeshStandardMaterial({color:0x171b1c,metalness:.35,roughness:.18}),burnerMat=new THREE.MeshStandardMaterial({color:0x8b9291,metalness:.8,roughness:.25});
   const stoneMat=new THREE.MeshStandardMaterial({color:0xd1c9bb,roughness:.65,metalness:0,side:THREE.DoubleSide});stoneMat.userData.stonePhysicalUV=true;
-  if(cfg.texture&&cfg.loaded){try{if(s.textureSource!==cfg.texture){if(s.texture)s.texture.dispose();s.texture=new THREE.TextureLoader().load(cfg.texture);s.texture.wrapS=s.texture.wrapT=THREE.MirroredRepeatWrapping;s.texture.encoding=THREE.sRGBEncoding;s.textureSource=cfg.texture;}s.texture.repeat.set(1000/Math.max(1,cfg.oldScale?maxX-minX:cfg.tileW||1200),1000/Math.max(1,cfg.oldScale?maxY-minY:cfg.tileH||1200));stoneMat.map=s.texture;stoneMat.color.set(0xffffff);stoneMat.needsUpdate=true;}catch(e){}}
+  if(cfg.texture&&cfg.loaded){try{if(s.textureSource!==cfg.texture){if(s.texture)s.texture.dispose();s.texture=new THREE.TextureLoader().load(cfg.texture);s.texture.wrapS=s.texture.wrapT=THREE.MirroredRepeatWrapping;s.texture.encoding=THREE.sRGBEncoding;s.textureSource=cfg.texture;}const repeatX=1000/Math.max(1,cfg.oldScale?maxX-minX:cfg.tileW||1200);
+    const repeatY=1000/Math.max(1,cfg.oldScale?maxY-minY:cfg.tileH||1200);
+    s.texture.repeat.set(repeatX,cfg.fitQuartz?-repeatY:repeatY);
+    s.texture.offset.set(cfg.fitQuartz?-cfg.textureOriginX/1000*repeatX:0,cfg.fitQuartz?1:0);stoneMat.map=s.texture;stoneMat.color.set(0xffffff);stoneMat.needsUpdate=true;}catch(e){}}
   const shape=new THREE.Shape();shape.moveTo(points[0][0]/1000,points[0][1]/1000);for(let i=1;i<points.length;i++)shape.lineTo(points[i][0]/1000,points[i][1]/1000);shape.closePath();
   for(const item of cfg.items.filter(v=>v.prefix!=='hob'&&!v.vessel)){const pts=orbitContour(item,item.under?6:0);const hole=new THREE.Path();hole.moveTo(...pts[0]);for(const p of pts.slice(1))hole.lineTo(...p);hole.closePath();shape.holes.push(hole);}
   const topGeo=new THREE.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:false,steps:1,curveSegments:1});topGeo.computeVertexNormals();orbitStoneUV(topGeo,[0,0,topZ]);const top=new THREE.Mesh(topGeo,stoneMat);top.position.z=topZ;top.castShadow=true;top.receiveShadow=true;group.add(top);const topEdges=new THREE.LineSegments(new THREE.EdgesGeometry(topGeo,30),new THREE.LineBasicMaterial({color:0x4b514e,transparent:true,opacity:.65}));top.add(topEdges);
