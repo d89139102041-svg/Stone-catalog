@@ -114,6 +114,17 @@ input.cabinetConflict{border:2px solid #c52222!important;background:#fff0f0!impo
 #orbitCanvas{position:relative;width:100%;height:clamp(220px,32vh,320px);min-height:220px;touch-action:none;overflow:hidden}
 #orbitCanvas canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab}
 #orbitCanvas canvas:active{cursor:grabbing}
+/* Desktop: allocate substantially more vertical space to material sample selection. */
+@media screen and (min-width:761px){
+ .panel.visual #catalog{
+  min-height:420px;
+  max-height:min(68vh,600px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  align-content:start;
+ }
+ .panel.visual #catalog .swatch img{height:68px}
+}
 /* Compact the drawing preview and give the material catalogue more usable height. */
 @media(max-width:900px){
  #orbitCanvas{height:clamp(160px,21vh,205px);min-height:160px}
