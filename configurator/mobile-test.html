@@ -140,6 +140,25 @@ input.cabinetConflict{border:2px solid #c52222!important;background:#fff0f0!impo
 #orbitCanvas{position:relative;width:100%;height:clamp(220px,32vh,320px);min-height:220px;touch-action:none;overflow:hidden}
 #orbitCanvas canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab}
 #orbitCanvas canvas:active{cursor:grabbing}
+/* Keep material type and manufacturer selectors above the preview/export toolbar. */
+#materialTypes,#brandFilters{
+ position:relative!important;
+ z-index:30!important;
+ isolation:isolate;
+ background:#fff;
+}
+#materialTypes{margin-top:8px}
+#brandFilters{margin-top:6px}
+.panel.visual .preview,
+.panel.visual #views,
+.panel.visual .sketchActionsRow{
+ position:relative;
+ z-index:1;
+}
+.panel.visual #catalog{
+ position:relative;
+ z-index:0;
+}
 /* Desktop: allocate substantially more vertical space to material sample selection. */
 @media screen and (min-width:761px){
  .panel.visual #catalog{
