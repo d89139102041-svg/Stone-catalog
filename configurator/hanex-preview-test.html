@@ -646,8 +646,15 @@ function draw(){
   let P=(x,y,z=0)=>{ const v=project(x,y); return [ox+v[0]*s, oy+v[1]*s+z]; };
   const points=(arr,z=0)=>arr.map(v=>P(...v,z).join(',')).join(' ');
 
+  // A single composited tile avoids antialiasing gaps between the mirrored quadrants.
+  const stonePatternImage=mat.sketchTile
+    ? `<image href="${mat.sketchTile}" width="${2*tileW}" height="${2*tileH}" preserveAspectRatio="none"/>`
+    : '<use href="#stoneSheet"/>'+
+      `<use href="#stoneSheet" transform="translate(${2*tileW} 0) scale(-1 1)"/>`+
+      `<use href="#stoneSheet" transform="translate(0 ${2*tileH}) scale(1 -1)"/>`+
+      `<use href="#stoneSheet" transform="translate(${2*tileW} ${2*tileH}) scale(-1 -1)"/>`;
   let out=`<defs>
-    ${tileW?`<image id="stoneSheet" href="${mat.texture}" width="${tileW}" height="${tileH}" preserveAspectRatio="none"/><pattern id="stone" patternUnits="userSpaceOnUse" width="${2*tileW}" height="${2*tileH}" x="0" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})"><use href="#stoneSheet"/><use href="#stoneSheet" transform="translate(${2*tileW} 0) scale(-1 1)"/><use href="#stoneSheet" transform="translate(0 ${2*tileH}) scale(1 -1)"/><use href="#stoneSheet" transform="translate(${2*tileW} ${2*tileH}) scale(-1 -1)"/></pattern>`:`<pattern id="stone" patternUnits="userSpaceOnUse" width="${Math.max(1,maxX-minX)}" height="${H}" x="${minX}" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})"><image href="${mat.texture}" x="0" y="0" width="${maxX-minX}" height="${H}" preserveAspectRatio="xMidYMid slice"/></pattern>`}
+    ${tileW?`${mat.sketchTile?'':`<image id="stoneSheet" href="${mat.texture}" width="${tileW}" height="${tileH}" preserveAspectRatio="none"/>`}<pattern id="stone" patternUnits="userSpaceOnUse" width="${2*tileW}" height="${2*tileH}" x="0" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})">${stonePatternImage}</pattern>`:`<pattern id="stone" patternUnits="userSpaceOnUse" width="${Math.max(1,maxX-minX)}" height="${H}" x="${minX}" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})"><image href="${mat.texture}" x="0" y="0" width="${maxX-minX}" height="${H}" preserveAspectRatio="xMidYMid slice"/></pattern>`}
     <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
     <linearGradient id="side" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
   </defs>
@@ -1121,11 +1128,28 @@ async function loadStone(m){
  if(pendingTextures.has(m))return pendingTextures.get(m);
  const task=loadStoneOriginal(m);pendingTextures.set(m,task);try{await task;}finally{pendingTextures.delete(m);}
 }
+function mirroredSketchTile(image){
+ const scale=Math.min(1,1024/Math.max(image.naturalWidth,image.naturalHeight));
+ const w=Math.max(1,Math.round(image.naturalWidth*scale));
+ const h=Math.max(1,Math.round(image.naturalHeight*scale));
+ const canvas=document.createElement('canvas');
+ canvas.width=2*w;
+ canvas.height=2*h;
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return null;
+ for(const x of [0,1]){
+  for(const y of [0,1]){
+   ctx.setTransform(x?-1:1,0,0,y?-1:1,x*2*w,y*2*h);
+   ctx.drawImage(image,0,0,w,h);
+  }
+ }
+ return canvas.toDataURL('image/webp',.94);
+}
 async function loadStoneOriginal(m){
  const status=document.getElementById('stoneStatus');
  if(m.loaded){if(mat===m){status.textContent='';draw();}return;}
  if(mat===m)status.textContent='Загрузка текстуры '+m.brand+'…';
- try{const response=await fetch(m.textureUrl||m.url);if(!response.ok)throw Error('HTTP '+response.status);const blob=await response.blob();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});const image=new Image();image.src=data;await image.decode();m.texture=data;m.imageRatio=image.naturalWidth/image.naturalHeight;[m.tileW,m.tileH]=textureSize(m,m.imageRatio);m.loaded=true;if(mat===m){status.textContent='';draw();}}
+ try{const response=await fetch(m.textureUrl||m.url);if(!response.ok)throw Error('HTTP '+response.status);const blob=await response.blob();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});const image=new Image();image.src=data;await image.decode();m.texture=data;if(m.brand==='HANEX')m.sketchTile=mirroredSketchTile(image);m.imageRatio=image.naturalWidth/image.naturalHeight;[m.tileW,m.tileH]=textureSize(m,m.imageRatio);m.loaded=true;if(mat===m){status.textContent='';draw();}}
  catch(e){if(mat===m){status.textContent='Не удалось загрузить текстуру. Проверьте интернет и выберите материал ещё раз.';draw();}}
 }
 const catalogRoot=stoneHost;
@@ -1152,7 +1176,7 @@ async function refreshStones(){
   try{return parseStoneCatalog(await getCatalogJSON(catalogRoot+catalogPath(src)+'/catalog.json'),src);}
   catch(e){if(src.brand==='HANEX'){failed.push(src.brand);return materials.filter(m=>m.brand===src.brand);}fallback.push(src.brand);try{const files=await getCatalogJSON('https://api.github.com/repos/d89139102041-svg/Stone-catalog/contents/'+catalogPath(src));if(!Array.isArray(files))throw Error('Invalid list');const result=src.type==='acrylic'?decorateGrandex(files):quartzList(files,src);if(!result.length)throw Error('Empty list');return result;}catch(e){failed.push(src.brand);return materials.filter(m=>m.brand===src.brand);}}
  }));
- const old=mat,previous=new Map(materials.map(m=>[m.url,m]));materials=lists.flat().map(m=>{const prior=previous.get(m.url);return prior?Object.assign(prior,m,prior.loaded&&(prior.textureUrl||prior.url)===(m.textureUrl||m.url)?{texture:prior.texture,loaded:true,imageRatio:prior.imageRatio,tileW:prior.tileW,tileH:prior.tileH}:{}):m;});
+ const old=mat,previous=new Map(materials.map(m=>[m.url,m]));materials=lists.flat().map(m=>{const prior=previous.get(m.url);return prior?Object.assign(prior,m,prior.loaded&&(prior.textureUrl||prior.url)===(m.textureUrl||m.url)?{texture:prior.texture,sketchTile:prior.sketchTile,loaded:true,imageRatio:prior.imageRatio,tileW:prior.tileW,tileH:prior.tileH}:{}):m;});
  mat=materials.find(m=>m.url===old.url)||materials[0];if(mat.type!==old.type)materialMount(true);catalog();draw();loadStone(mat);
  $('catalogStatus').textContent='Каталог · '+materials.length+' материалов'+(fallback.length?' · резервный список: '+fallback.join(', '):' · JSON')+(failed.length?' · сохранённый список: '+failed.join(', '):'');
 }
