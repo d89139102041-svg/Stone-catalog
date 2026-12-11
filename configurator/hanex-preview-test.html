@@ -296,7 +296,7 @@ function centerControl(prefix,both=true){
 
 function applyModel(reset,prefix='sink'){
   const model=$(prefix==='sink'?'model':'model2').value;
-  if(mat.type==='quartz'){for(const suffix of ['W','D']){const e=$(prefix+suffix);e.readOnly=false;e.min=1;e.removeAttribute('max');}return;}
+  if(manualSink(prefix)){for(const suffix of ['W','D']){const e=$(prefix+suffix);e.readOnly=false;e.min=1;e.removeAttribute('max');}return;}
   const m=sinkSpecs[model];
   for(const [id,i,range] of [[prefix+'W',0,m[5]],[prefix+'D',1,m[6]]]){
     const e=$(id);
@@ -568,7 +568,8 @@ function textureSize(m,ratio){
  // Fit the photograph inside the nominal sheet, preserving its aspect ratio.
  const tw=Math.min(w,h*ratio);return [tw,tw/ratio];
 }
-function effectiveSinkModel(prefix){return mat.type==='quartz'?(cat==='b'?'quartzBath':'quartzKitchen'):$(prefix==='sink'?'model':'model2').value;}
+function manualSink(prefix){return mat.type==='quartz'||(cat==='k'&&!!$(prefix+'Under')?.checked);}
+function effectiveSinkModel(prefix){return manualSink(prefix)?(cat==='b'?'quartzBath':'quartzKitchen'):$(prefix==='sink'?'model':'model2').value;}
 let thicknessMaterialType=mat.type;
 function materialMount(force=false){
   const q=mat.type==='quartz', generic=q;
@@ -581,16 +582,16 @@ function materialMount(force=false){
   for(const prefix of ['sink','sink2']){
   const i=$(prefix+'Int'),u=$(prefix+'Under');if(!i||!u)continue;
   const active=i.checked||u.checked||vessel(prefix);
-  const hide=generic||vessel(prefix);
+  const manual=manualSink(prefix),hide=manual||vessel(prefix);
      i.disabled=q;i.closest('label').hidden=q;i.closest('label').style.display=q?'none':'block';
    const model=$(prefix==='sink'?'model':'model2'), photo=$(prefix==='sink'?'sinkLink':'sink2Link');
    if(model&&photo){
     model.closest('label').hidden=hide;model.closest('label').style.display=hide?'none':'';
     photo.parentElement.hidden=hide;photo.parentElement.style.display=hide?'none':'grid';
-    if(generic){for(const suffix of ['W','D']){const e=$(prefix+suffix);e.readOnly=false;e.min=1;e.removeAttribute('max');}model.dataset.quartz='1';}
+    if(manual){for(const suffix of ['W','D']){const e=$(prefix+suffix);e.readOnly=false;e.min=1;e.removeAttribute('max');}model.dataset.quartz='1';}
     else if(model.dataset.quartz==='1'){delete model.dataset.quartz;applyModel(false,prefix);}
    }
-   const details=$(prefix+'Details');const hint=details?.querySelector('p.hint:last-child');if(hint)hint.textContent=vessel(prefix)?'Габариты модели фиксированы. Визуализация приближённая.':generic?'Условная форма подстольной чаши. Укажите размеры выбранной мойки.':'Размеры по чертежу модели. Для изделий на заказ доступны изменяемые размеры. Визуализация приближённая.';
+   const details=$(prefix+'Details');const hint=details?.querySelector('p.hint:last-child');if(hint)hint.textContent=vessel(prefix)?'Габариты модели фиксированы. Визуализация приближённая.':manual?'Условная форма подстольной чаши. Укажите размеры выбранной мойки.':'Размеры по чертежу модели. Для изделий на заказ доступны изменяемые размеры. Визуализация приближённая.';
   if(vessel(prefix)){i.checked=false;u.checked=false;}else if(q&&i.checked){i.checked=false;u.checked=true;}
   if(force&&prefix==='sink'&&!vessel(prefix)){i.checked=!q;u.checked=q;}
   if(!active&&prefix==='sink2'){i.checked=false;u.checked=false;}
@@ -1087,8 +1088,8 @@ function draw(){
 
   out+=`<text x="380" y="397" text-anchor="middle" fill="#263832" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" font-size="16" font-weight="600">${esc(mat.brand)} ${esc(mat.code)}</text>`;
   const parts=[`${w} × ${d} мм`, `Толщина ${thickness} мм`]; if(cat==='w'&&$('windowReveals')?.checked)parts.push('Откосы: левый, правый, верхний · 12 мм'); if(wall)parts.push(`Стеновая панель ${wallHeight} × ${wallThick} мм (${[wallBack?'сзади':'',wallLeft?'слева':'',wallRight?'справа':''].filter(Boolean).join(', ')})`);
-  if($('sink')?.checked && sinkBox && !sinkBox.error) parts.push(`Мойка${vessel('sink')?' Massimo '+vesselModel('sink').name+' ('+vesselFinishText($('sinkVFinish')?.value||'white')+')':mat.type==='quartz'?'':' '+$('model').value}${$('sinkUnder')?.checked?' (подстольная, '+({white:'белая',black:'чёрная',steel:'нержавеющая сталь'}[$('sinkFinish')?.value]||'белая')+')':''}`);
-  if(sink2Box && !sink2Box.error) parts.push(`Вторая мойка${vessel('sink2')?' Massimo '+vesselModel('sink2').name+' ('+vesselFinishText($('sink2VFinish')?.value||'white')+')':mat.type==='quartz'?'':' '+$('model2').value}${$('sink2Under')?.checked?' (подстольная, '+({white:'белая',black:'чёрная',steel:'нержавеющая сталь'}[$('sink2Finish')?.value]||'белая')+')':''}`);
+  if($('sink')?.checked && sinkBox && !sinkBox.error) parts.push(`Мойка${vessel('sink')?' Massimo '+vesselModel('sink').name+' ('+vesselFinishText($('sinkVFinish')?.value||'white')+')':manualSink('sink')?'':' '+$('model').value}${$('sinkUnder')?.checked?' (подстольная, '+({white:'белая',black:'чёрная',steel:'нержавеющая сталь'}[$('sinkFinish')?.value]||'белая')+')':''}`);
+  if(sink2Box && !sink2Box.error) parts.push(`Вторая мойка${vessel('sink2')?' Massimo '+vesselModel('sink2').name+' ('+vesselFinishText($('sink2VFinish')?.value||'white')+')':manualSink('sink2')?'':' '+$('model2').value}${$('sink2Under')?.checked?' (подстольная, '+({white:'белая',black:'чёрная',steel:'нержавеющая сталь'}[$('sink2Finish')?.value]||'белая')+')':''}`);
   if($('hob')?.checked && hobBox && !hobBox.error) parts.push(`Панель ${hobTypes[$('hobType')?.value||'4'].label}`);
   parts.push(iso?'Визуализация':'Вид сверху');
   out+=`<text x="380" y="416" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-size="12">${parts.slice(0,2).join(' · ')}</text><text x="380" y="432" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="2.5" paint-order="stroke" font-size="10">${parts.slice(2).join(' · ')}</text>`;
