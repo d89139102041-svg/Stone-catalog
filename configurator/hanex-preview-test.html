@@ -226,7 +226,7 @@ const sinkSpecs={
 const sinkDrawings={"201": "assets/58a8364df69eb270d439.jpg", "202": "assets/efb52f0cf2f623111ef5.jpg", "203": "assets/277bf8948db508f11568.jpg", "205": "assets/b235f879f4d082eb4fa4.jpg", "205L": "assets/77a31463d25db888a7c1.jpg", "206": "assets/386802694dcbc6b829c5.jpg", "210": "assets/e928c94a25181e78a73a.jpg", "211": "assets/649283c746b0b109e658.jpg", "300": "assets/ab2653e626967c339006.jpg", "380": "assets/264740663b2f059a27d9.jpg", "413": "assets/83b51069643aea87b153.jpg", "450": "assets/3ddc89a89a674ccf36a6.jpg", "500": "assets/41d20a1291e637278ef0.jpg", "K": "assets/61f5608bbef2507ffe63.jpg", "KK": "assets/1f1512e7661d1f5c13fa.jpg"};const sinkPhotos={"201": "assets/966104bf03d958e86dfc.webp", "202": "assets/8b7c9411305d78953f20.webp", "203": "assets/7efe4d67f4840399ddce.webp", "205": "assets/d3f7a2c042a7c22d4b59.webp", "205L": "assets/06fb1c57046958c037f0.webp", "206": "assets/99e4082ff0b05d7b040f.webp", "210": "assets/85bb05453e26ef28928d.webp", "211": "assets/cd72a91b0a205e3281e6.webp", "300": "assets/e58e8db3777a4cfa053f.webp", "380": "assets/3a1e5f84b84efec1c524.webp", "413": "assets/9c1b173a75cd85ea7df6.webp", "450": "assets/b35d933df0f8d8165615.webp", "500": "assets/1f5f86070c714220d1c3.webp", "K": "assets/12445312b07a13629f60.webp", "KK": "assets/6cc9c0e3e3bec8d110f7.webp"};const base='https://d89139102041-svg.github.io/AA-slader/';
 const models={k:['300','413','450','500','380','K'],b:['201','202','203','206','205','205L','210','211','KK']};
 const cabinetSideMm=18;
-const cabinetWidths=[800,600,500,450,400,300];
+const cabinetWidths=[1000,900,800,700,600];
 const hobTypes={
   '4':{label:'4 конфорки', w:560, d:490},
   '3':{label:'3 конфорки', w:450, d:510},
@@ -477,7 +477,7 @@ function setup(){
       </div>
       `:''}
       ${cat==='k'?`
-        <label><input id="hob" type="checkbox" checked> Варочная панель</label>
+        <label><input id="hob" type="checkbox"> Варочная панель</label>
         <div id="hobDetails" hidden>
           <label style="display:block;margin:10px 0">Тип панели<select id="hobType" style="width:100%"><option value="4">4 конфорки</option><option value="3">3 конфорки</option><option value="domino">Домино · 2 конфорки</option></select></label>
           <div class="fields">
@@ -1233,7 +1233,7 @@ function cabinetRuns(cfg){
 }
 function cabinetLayout(cfg){
  const runs=cabinetRuns(cfg),main=runs.find(r=>r.main)||runs[0],result=[];
- for(const run of runs){let left=0,right=0;if(cfg.form==='U'&&run.main){left=Math.min(1000,run.length/2);right=Math.min(1000,run.length-left);if(left>0)result.push({run,start:run.start,width:left,corner:'left'});if(right>0)result.push({run,start:run.start+run.length-right,width:right,corner:'right'});}const fit=orbitFitModules(run.length-left-right,cfg.category==='b');let start=run.start+left+fit.filler/2;fit.widths.forEach((width,i)=>{result.push({run,start,width,drawer:run===main&&i===Math.floor(fit.widths.length/2)});start+=width;});}
+ for(const run of runs){let left=0,right=0;if(cfg.form==='U'&&run.main){left=Math.min(1000,run.length/2);right=Math.min(1000,run.length-left);if(left>=600)result.push({run,start:run.start,width:left,corner:'left'});if(right>=600)result.push({run,start:run.start+run.length-right,width:right,corner:'right'});}const fit=orbitFitModules(run.length-left-right,cfg.category==='b');let start=run.start+left+fit.filler/2;fit.widths.forEach((width,i)=>{result.push({run,start,width,drawer:run===main&&i===Math.floor(fit.widths.length/2)});start+=width;});}
  return result;
 }
 function currentCabinetConfig(){const n=id=>Number($(id)?.value||0);return {form,category:cat,rightWing:rightWing(),w:n('w'),d:n('d'),h:n('h'),a:n('a'),j:n('j'),b:n('b')};}
@@ -1247,7 +1247,7 @@ function cabinetFitsSink(cabinet,along,size){
 function fitRunForHob(run,regularStart,regularLength,sinks,hobPosition){
   // Standard modules are all multiples of 50 mm. Keep any leftover space as side fillers.
   const longest=Math.floor(Math.min(regularLength,20000)/50)*50;
-  for(let total=longest;total>=300&&longest-total<300;total-=50){
+  for(let total=longest;total>=600&&longest-total<600;total-=50){
     const first=regularStart+(regularLength-total)/2;
     const steps=total/50;
     const states=Array.from({length:steps+1},()=>[null,null]);
