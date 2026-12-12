@@ -1651,6 +1651,44 @@ function orbitAddWindow(group,cfg,topZ,stoneMat){
  box([W-.001,D,T],[W/2,mid,z+H-T/2-.0005],stoneMat);
  }
 }
+function orbitCityTexture(s){
+    const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1024;
+    const ctx=canvas.getContext('2d');
+    if(ctx){
+      const cw=canvas.width,ch=canvas.height;
+      let seed=48013;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+      const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h);};
+      const sky=ctx.createLinearGradient(0,0,0,ch);sky.addColorStop(0,'#79a9ce');sky.addColorStop(.46,'#c7dde9');sky.addColorStop(.72,'#f5e7ce');sky.addColorStop(1,'#b0b7a1');rect(0,0,cw,ch,sky);
+      for(let k=0;k<22;k++){const x=rand()*cw,y=40+rand()*310,rx=65+rand()*140,ry=13+rand()*26;ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);const cloud=ctx.createRadialGradient(0,0,0,0,0,1);cloud.addColorStop(0,'rgba(255,255,255,.65)');cloud.addColorStop(1,'rgba(255,255,255,0)');rect(-1,-1,2,2,cloud);ctx.restore();}
+      function skyline(base,minH,maxH,minW,maxW,palette,detail){
+        let x=-20;
+        while(x<cw+40){
+          const w=minW+rand()*(maxW-minW),height=minH+rand()*(maxH-minH),y=base-height;
+          const color=palette[Math.floor(rand()*palette.length)],side=w*.18;
+          rect(x,y,w,height,color);
+          rect(x+w-side,y,side,height,'rgba(50,61,65,.17)');
+          rect(x-2,y-3,w+4,5,'rgba(89,90,87,.35)');
+          if(rand()>.45){rect(x+w*.28,y-10,w*.43,10,color);if(rand()>.8)rect(x+w*.45,y-26,2,16,'#82919a');}
+          const cols=Math.max(2,Math.floor(w/(detail?25:18))),rows=Math.max(2,Math.floor(height/(detail?35:24)));
+          const cellW=(w-side-8)/cols,cellH=(height-10)/rows;
+          for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+            const px=x+4+col*cellW,py=y+6+row*cellH,ww=Math.max(2,cellW*.55),hh=cellH*.58;
+            rect(px,py,ww,hh,rand()>.82?'#e2d6b8':detail?'#647681':'#8eabb9');
+            if(detail){rect(px+ww*.48,py,1,hh,'rgba(226,227,216,.65)');rect(px-1,py+hh,ww+2,1.8,'rgba(250,240,221,.7)');}
+          }
+          if(detail&&rand()>.48){for(let row=1;row<rows;row++)rect(x,y+row*cellH,w-side,2,'rgba(242,232,215,.5)');}
+          x+=w+8+rand()*24;
+        }
+      }
+      skyline(790,120,385,40,118,['#a1b8c2','#a9bec5','#9fb3bc','#b9c6c7'],false);
+      skyline(925,170,400,80,165,['#d2c8b7','#b9c0bd','#c7b6a1','#a6b1b5','#d8d1bf'],true);
+      skyline(1080,165,320,105,195,['#e0d2bd','#c5b29d','#bdc6c3','#d6c2a8','#aebaba'],true);
+      for(let k=0;k<75;k++){const x=rand()*cw,y=900+rand()*150,r=12+rand()*35;ctx.fillStyle=['#73856b','#829576','#94a083','#627c67'][k%4];ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+      const map=new THREE.CanvasTexture(canvas);map.encoding=THREE.sRGBEncoding;map.anisotropy=Math.min(4,s.renderer.capabilities.getMaxAnisotropy());
+      return map;
+    }
+    return null;
+}
 function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0, sillThick=0){
   const signature=[category,width,depth,windowWidth,sillZ,windowX,sillThick].join(':');
   if(s.room?.userData.signature===signature)return;
@@ -1742,8 +1780,10 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     sideBox(D,H-high,midY,(H+high)/2);
     sideBox(winStart-front,high-low,(front+winStart)/2,(high+low)/2);
     sideBox(back-winEnd,high-low,(back+winEnd)/2,(high+low)/2);
-    const frame=finish(0x333333,.46),glass=new THREE.MeshBasicMaterial({color:0xe6edf2});
-    const glassMesh=new THREE.Mesh(new THREE.PlaneGeometry(winLength,high-low),glass);glassMesh.rotation.set(Math.PI/2,0,-Math.PI/2,'ZYX');glassMesh.position.set(right+.055,winMid,(high+low)/2);side.add(glassMesh);
+    const frame=finish(0x333333,.46),cityMap=orbitCityTexture(s);
+    const glass=new THREE.MeshBasicMaterial(cityMap?{map:cityMap,toneMapped:false}:{color:0xe6edf2});
+    const glassMesh=new THREE.Mesh(new THREE.PlaneGeometry(winLength-.002,high-low-.002),glass);
+    glassMesh.rotation.set(Math.PI/2,0,-Math.PI/2,'ZYX');glassMesh.position.set(right+.075,winMid,(high+low)/2);side.add(glassMesh);
     for(let i=0;i<=3;i++)sideBox(.042,high-low,winStart+winLength*i/3,(high+low)/2,frame,.055,right+.015);
     for(const z of [low,high])sideBox(winLength,.044,winMid,z,frame,.055,right+.015);
     sideBox(winLength+.10,.035,winMid,low-.018,edgeMat,.20,right-.04);
@@ -1820,43 +1860,11 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     wallBox(W,H-upper,0,(H+upper)/2);
     wallBox(left+W/2,1.4,(-W/2+left)/2,lower+.7);
     wallBox(W/2-right,1.4,(right+W/2)/2,lower+.7);
-    // Original procedural city panorama, generated once for this opening, no remote image dependency.
-    const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1024;
-    const ctx=canvas.getContext('2d');
-    if(ctx){
-      const cw=canvas.width,ch=canvas.height;
-      let seed=48013;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-      const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h);};
-      const sky=ctx.createLinearGradient(0,0,0,ch);sky.addColorStop(0,'#79a9ce');sky.addColorStop(.46,'#c7dde9');sky.addColorStop(.72,'#f5e7ce');sky.addColorStop(1,'#b0b7a1');rect(0,0,cw,ch,sky);
-      for(let k=0;k<22;k++){const x=rand()*cw,y=40+rand()*310,rx=65+rand()*140,ry=13+rand()*26;ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);const cloud=ctx.createRadialGradient(0,0,0,0,0,1);cloud.addColorStop(0,'rgba(255,255,255,.65)');cloud.addColorStop(1,'rgba(255,255,255,0)');rect(-1,-1,2,2,cloud);ctx.restore();}
-      function skyline(base,minH,maxH,minW,maxW,palette,detail){
-        let x=-20;
-        while(x<cw+40){
-          const w=minW+rand()*(maxW-minW),height=minH+rand()*(maxH-minH),y=base-height;
-          const color=palette[Math.floor(rand()*palette.length)],side=w*.18;
-          rect(x,y,w,height,color);
-          rect(x+w-side,y,side,height,'rgba(50,61,65,.17)');
-          rect(x-2,y-3,w+4,5,'rgba(89,90,87,.35)');
-          if(rand()>.45){rect(x+w*.28,y-10,w*.43,10,color);if(rand()>.8)rect(x+w*.45,y-26,2,16,'#82919a');}
-          const cols=Math.max(2,Math.floor(w/(detail?25:18))),rows=Math.max(2,Math.floor(height/(detail?35:24)));
-          const cellW=(w-side-8)/cols,cellH=(height-10)/rows;
-          for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
-            const px=x+4+col*cellW,py=y+6+row*cellH,ww=Math.max(2,cellW*.55),hh=cellH*.58;
-            rect(px,py,ww,hh,rand()>.82?'#e2d6b8':detail?'#647681':'#8eabb9');
-            if(detail){rect(px+ww*.48,py,1,hh,'rgba(226,227,216,.65)');rect(px-1,py+hh,ww+2,1.8,'rgba(250,240,221,.7)');}
-          }
-          if(detail&&rand()>.48){for(let row=1;row<rows;row++)rect(x,y+row*cellH,w-side,2,'rgba(242,232,215,.5)');}
-          x+=w+8+rand()*24;
-        }
-      }
-      skyline(790,120,385,40,118,['#a1b8c2','#a9bec5','#9fb3bc','#b9c6c7'],false);
-      skyline(925,170,400,80,165,['#d2c8b7','#b9c0bd','#c7b6a1','#a6b1b5','#d8d1bf'],true);
-      skyline(1080,165,320,105,195,['#e0d2bd','#c5b29d','#bdc6c3','#d6c2a8','#aebaba'],true);
-      for(let k=0;k<75;k++){const x=rand()*cw,y=900+rand()*150,r=12+rand()*35;ctx.fillStyle=['#73856b','#829576','#94a083','#627c67'][k%4];ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
-      const map=new THREE.CanvasTexture(canvas);map.encoding=THREE.sRGBEncoding;map.anisotropy=Math.min(4,s.renderer.capabilities.getMaxAnisotropy());
-      const panorama=new THREE.MeshBasicMaterial({map,toneMapped:false});
-      // The exterior image is a bounded insert exactly inside the opening. Never extend outside the walls.
-      plane(backdrop,windowWidth-.002,1.398,panorama,windowX,back+Math.min(.08,depth*.45),lower+.7,true);
+    const cityMap=orbitCityTexture(s);
+    if(cityMap){
+      const panorama=new THREE.MeshBasicMaterial({map:cityMap,toneMapped:false});
+      // Behind the exterior face of the frame, but within the wall thickness.
+      plane(backdrop,Math.max(.001,windowWidth-.002),1.398,panorama,windowX,back+depth+.008,lower+.7,true);
     }
     // Architectural wall trim and a low radiator placed under, not on, the product.
     roomBox(backdrop,W,.018,.075,0,back-.009,.0375,trim);
@@ -1871,7 +1879,7 @@ function orbitBuildModel(points,cfg){
   const bath=cfg.category==='b',bodyH=bath?.50:.72,plinth=bath?.32:.10,topZ=plinth+bodyH,thick=Math.max(.001,Math.min(.3,cfg.thickness/1000));
   const minX=Math.min(...points.map(v=>v[0])),maxX=Math.max(...points.map(v=>v[0])),minY=Math.min(...points.map(v=>v[1])),maxY=Math.max(...points.map(v=>v[1]));
   const centerX=(minX+maxX)/2000,centerY=(minY+maxY)/2000;
-  const windowActive=cfg.category==='w',windowH=windowActive?1.412:0;const maxDim=Math.max((maxX-minX)/1000,(maxY-minY)/1000,windowH,1.5);s.span=maxDim;s.targetZ=windowActive?topZ+thick+windowH*.39:.98;const cameraKey=cfg.category;if(s.cameraKey!==cameraKey){s.fitted=false;s.cameraKey=cameraKey;}
+  const windowActive=cfg.category==='w',windowH=windowActive?1.412:0;const maxDim=Math.max((maxX-minX)/1000,(maxY-minY)/1000,windowH,1.5);s.span=maxDim;s.targetZ=windowActive?topZ+thick+windowH*.39:.98;const cameraKey=cfg.category;if(s.cameraKey!==cameraKey||s.cameraForm!==cfg.form){s.fitted=false;s.cameraKey=cameraKey;s.cameraForm=cfg.form;}
   const caseMat=new THREE.MeshStandardMaterial({color:0xd8d4cb,roughness:.88}),backMat=new THREE.MeshStandardMaterial({color:0xb9b5ac,roughness:1}),shelfMat=new THREE.MeshStandardMaterial({color:0xc9c4b9,roughness:.9}),frontMat=new THREE.MeshStandardMaterial({color:0xc0b5a4,roughness:.8}),kickMat=new THREE.MeshStandardMaterial({color:0x343936,roughness:.85}),handleMat=new THREE.MeshStandardMaterial({color:0x555b58,metalness:.72,roughness:.28}),steelMat=new THREE.MeshStandardMaterial({color:0xb8c0c1,metalness:.72,roughness:.28}),basinMat=new THREE.MeshStandardMaterial({color:0x59605f,metalness:.35,roughness:.32}),basinInnerMat=new THREE.MeshStandardMaterial({color:0x242a2a,metalness:.2,roughness:.22}),hobMat=new THREE.MeshPhysicalMaterial({color:0x171b1c,metalness:.15,roughness:.15,clearcoat:.9,clearcoatRoughness:.1,envMapIntensity:1.05}),burnerMat=new THREE.MeshStandardMaterial({color:0x8b9291,metalness:.8,roughness:.25});
   const stoneMat=new THREE.MeshPhysicalMaterial({color:0xd1c9bb,roughness:.46,metalness:0,clearcoat:.15,clearcoatRoughness:.48,envMapIntensity:.75,side:THREE.DoubleSide});stoneMat.userData.stonePhysicalUV=true;
   if(cfg.texture&&cfg.loaded){try{if(s.textureSource!==cfg.texture){if(s.texture)s.texture.dispose();s.texture=new THREE.TextureLoader().load(cfg.texture);s.texture.wrapS=s.texture.wrapT=THREE.MirroredRepeatWrapping;s.texture.encoding=THREE.sRGBEncoding;s.texture.anisotropy=Math.min(8,s.renderer.capabilities.getMaxAnisotropy());s.textureSource=cfg.texture;}s.texture.repeat.set(1000/Math.max(1,cfg.tileW||1200),1000/Math.max(1,cfg.tileH||1200));stoneMat.map=s.texture;stoneMat.color.set(0xffffff);stoneMat.needsUpdate=true;}catch(e){}}
