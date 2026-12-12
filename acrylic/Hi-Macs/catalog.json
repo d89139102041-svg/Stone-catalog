@@ -9,7 +9,8 @@
       "series": "Волканикс",
       "source_url": "https://hi-macs.ru/colors",
       "image": "VA01.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "VA01.webp"
     },
     {
       "sku": "VE01",
@@ -17,7 +18,8 @@
       "series": "Волканикс",
       "source_url": "https://hi-macs.ru/colors",
       "image": "VE01.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "VE01.webp"
     },
     {
       "sku": "VW01",
@@ -25,7 +27,8 @@
       "series": "Волканикс",
       "source_url": "https://hi-macs.ru/colors",
       "image": "VW01.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "VW01.webp"
     },
     {
       "sku": "G034",
@@ -33,7 +36,8 @@
       "series": "Гранит",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G034.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G034.webp"
     },
     {
       "sku": "G077",
@@ -57,7 +61,8 @@
       "series": "Гранит",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G107.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G107.webp"
     },
     {
       "sku": "G109",
@@ -217,7 +222,8 @@
       "series": "Гранит",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G554.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G554.webp"
     },
     {
       "sku": "G555",
@@ -225,7 +231,8 @@
       "series": "Гранит",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G555.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G555.webp"
     },
     {
       "sku": "G556",
@@ -233,7 +240,8 @@
       "series": "Гранит",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G556.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G556.webp"
     },
     {
       "sku": "G557",
@@ -241,7 +249,8 @@
       "series": "Гранит",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G557.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G557.webp"
     },
     {
       "sku": "G004",
@@ -249,7 +258,8 @@
       "series": "Кварц",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G004.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G004.webp"
     },
     {
       "sku": "G038",
@@ -257,7 +267,8 @@
       "series": "Кварц",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G038.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G038.webp"
     },
     {
       "sku": "G101",
@@ -265,7 +276,8 @@
       "series": "Кварц",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G101.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G101.webp"
     },
     {
       "sku": "S302",
@@ -273,7 +285,8 @@
       "series": "Люсент",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S302.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S302.webp"
     },
     {
       "sku": "S303",
@@ -281,7 +294,8 @@
       "series": "Люсент",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S303.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S303.webp"
     },
     {
       "sku": "W001",
@@ -289,7 +303,8 @@
       "series": "Лючия",
       "source_url": "https://hi-macs.ru/colors",
       "image": "W001.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "W001.webp"
     },
     {
       "sku": "W002",
@@ -305,7 +320,8 @@
       "series": "Лючия",
       "source_url": "https://hi-macs.ru/colors",
       "image": "W003.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "W003.webp"
     },
     {
       "sku": "W021",
@@ -337,7 +353,8 @@
       "series": "Мармо",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M552.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M552.webp"
     },
     {
       "sku": "M553",
@@ -345,7 +362,8 @@
       "series": "Мармо",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M553.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M553.webp"
     },
     {
       "sku": "M904",
@@ -353,7 +371,8 @@
       "series": "Мармо",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M904.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M904.webp"
     },
     {
       "sku": "M601",
@@ -361,7 +380,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M601.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M601.webp"
     },
     {
       "sku": "M603",
@@ -369,7 +389,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M603.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M603.webp"
     },
     {
       "sku": "M605",
@@ -377,7 +398,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M605.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M605.webp"
     },
     {
       "sku": "M607",
@@ -393,7 +415,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M612.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M612.webp"
     },
     {
       "sku": "M613",
@@ -409,7 +432,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M614.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M614.webp"
     },
     {
       "sku": "M615",
@@ -417,7 +441,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M615.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M615.webp"
     },
     {
       "sku": "M617",
@@ -425,7 +450,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M617.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M617.webp"
     },
     {
       "sku": "M623",
@@ -433,7 +459,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M623.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M623.webp"
     },
     {
       "sku": "M625",
@@ -441,7 +468,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M625.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M625.webp"
     },
     {
       "sku": "M626",
@@ -449,7 +477,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M626.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M626.webp"
     },
     {
       "sku": "M627",
@@ -457,7 +486,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M627.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M627.webp"
     },
     {
       "sku": "M633",
@@ -473,7 +503,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M701.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M701.webp"
     },
     {
       "sku": "M702",
@@ -481,7 +512,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M702.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M702.webp"
     },
     {
       "sku": "M703",
@@ -489,7 +521,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M703.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M703.webp"
     },
     {
       "sku": "M704",
@@ -497,7 +530,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M704.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M704.webp"
     },
     {
       "sku": "M705",
@@ -505,7 +539,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M705.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M705.webp"
     },
     {
       "sku": "M706",
@@ -513,7 +548,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M706.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M706.webp"
     },
     {
       "sku": "M707",
@@ -521,7 +557,8 @@
       "series": "Мармо Аврора",
       "source_url": "https://hi-macs.ru/colors",
       "image": "M707.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "M707.webp"
     },
     {
       "sku": "M812",
@@ -569,7 +606,8 @@
       "series": "Песок и жемчуг",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G010.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G010.webp"
     },
     {
       "sku": "G048",
@@ -577,7 +615,8 @@
       "series": "Песок и жемчуг",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G048.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G048.webp"
     },
     {
       "sku": "G108",
@@ -585,7 +624,8 @@
       "series": "Песок и жемчуг",
       "source_url": "https://hi-macs.ru/colors",
       "image": "G108.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "G108.webp"
     },
     {
       "sku": "G194",
@@ -633,7 +673,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S005.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S005.webp"
     },
     {
       "sku": "S006",
@@ -641,7 +682,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S006.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S006.webp"
     },
     {
       "sku": "S009",
@@ -649,7 +691,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S009.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S009.webp"
     },
     {
       "sku": "S022",
@@ -657,7 +700,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S022.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S022.webp"
     },
     {
       "sku": "S025",
@@ -665,7 +709,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S025.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S025.webp"
     },
     {
       "sku": "S026",
@@ -673,7 +718,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S026.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S026.webp"
     },
     {
       "sku": "S027",
@@ -681,7 +727,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S027.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S027.webp"
     },
     {
       "sku": "S028",
@@ -689,7 +736,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S028.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S028.webp"
     },
     {
       "sku": "S034",
@@ -697,7 +745,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S034.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S034.webp"
     },
     {
       "sku": "S100",
@@ -705,7 +754,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S100.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S100.webp"
     },
     {
       "sku": "S103",
@@ -713,7 +763,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S103.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S103.webp"
     },
     {
       "sku": "S111",
@@ -721,7 +772,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S111.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S111.webp"
     },
     {
       "sku": "S201",
@@ -729,7 +781,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S201.jpg",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S201.webp"
     },
     {
       "sku": "S233",
@@ -737,7 +790,8 @@
       "series": "Солид",
       "source_url": "https://hi-macs.ru/colors",
       "image": "S233.png",
-      "texture_missing": true
+      "texture_missing": false,
+      "texture_image": "S233.webp"
     },
     {
       "sku": "S235",
