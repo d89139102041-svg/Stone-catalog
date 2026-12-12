@@ -349,8 +349,12 @@ function catalog(){
   if(!available.some(x=>x.brand===brandFilter))brandFilter=available[0]?.brand||'';
   buttons('brandFilters',Object.fromEntries(available.map(x=>[x.brand,x.brand])),brandFilter,k=>{brandFilter=k;seriesFilter='';$('search').value='';catalog();$('materialToolsSummary').textContent='Поиск и серии · '+k;$('materialTools').open=true;});
   const pool=materials.filter(m=>(materialType==='all'||m.type===materialType)&&(!brandFilter||m.brand===brandFilter));
-  const grandex=brandFilter==='GRANDEX';
-  const groupOf=m=>grandex?(String(m.code).toUpperCase().match(/^[A-Z]+/)?.[0]||String(m.series||'').toUpperCase()):m.series;
+  const grandex=brandFilter==='GRANDEX', hiMacs=brandFilter==='HI-MACS';
+  const groupOf=m=>{
+    if(grandex)return String(m.code).toUpperCase().match(/^[A-Z]+/)?.[0]||String(m.series||'').toUpperCase();
+    if(hiMacs&&/^G/i.test(m.code))return 'G';
+    return m.series;
+  };
   const order=['P','S','D','A','J','E','M','C'];
   const series=[...new Set(pool.map(groupOf).filter(Boolean))].sort((a,b)=>(order.includes(a)?order.indexOf(a):99)-(order.includes(b)?order.indexOf(b):99)||a.localeCompare(b));
   if(seriesFilter&&!series.includes(seriesFilter))seriesFilter='';
@@ -364,7 +368,7 @@ function catalog(){
   $('materialToolsSummary').textContent='Поиск и серии · '+(brandFilter||'материал');
   const list=pool.filter(m=>(!seriesFilter||(mobile&&grandex&&q)||groupOf(m)===seriesFilter)&&(!q||normalize(m.code).includes(q)||normalize(m.name).includes(q)||normalize(m.brand+' '+m.code).includes(q)));
   $('count').textContent=` ${list.length} материалов`;
-  if(grandex||brandFilter==='STARON')list.sort((a,b)=>series.indexOf(groupOf(a))-series.indexOf(groupOf(b))||a.code.localeCompare(b.code,undefined,{numeric:true}));
+  if(grandex||hiMacs||brandFilter==='STARON')list.sort((a,b)=>series.indexOf(groupOf(a))-series.indexOf(groupOf(b))||a.code.localeCompare(b.code,undefined,{numeric:true}));
   const nodes=[];let last='';for(const m of list){const group=m.brand+(groupOf(m)?' · Серия '+groupOf(m):'');if(group!==last){const h=document.createElement('div');h.className='seriesTitle';h.textContent=group;nodes.push(h);last=group;}
     const b=document.createElement('button');b.className='swatch'+(m===mat?' selected':'');b.title=m.brand+' '+m.code+' '+(m.name||'');
     const img=document.createElement('img');previewSrc(img,m.thumb||m.url,stonePreview(m));img.alt=m.code;
