@@ -1195,7 +1195,7 @@ const catalogImage=name=>typeof name==='string'&&name&&!/[\\/]/.test(name)&&/\.(
 const hiMacsVerifiedTextures=new Set(["VA01","VE01","VW01","G034","G107","G554","G555","G556","G557","G004","G038","G101","S302","S303","W001","W003","M552","M553","M904","M601","M603","M605","M612","M614","M615","M617","M623","M625","M626","M627","M701","M702","M703","M704","M705","M706","M707","G010","G048","G108","S005","S006","S009","S022","S025","S026","S027","S028","S034","S100","S103","S111","S201","S233"]);
 function parseStoneCatalog(data,src){
  if(data?.schema_version!==1||data.brand!==src.brand||data.material_type!==src.type||!Array.isArray(data.items)||!data.items.length)throw Error('Invalid catalog');
- const seen=new Set();return data.items.map(item=>{
+ const seen=new Set();return data.items.filter(item=>src.brand!=='HI-MACS'||item.sku!=='S100').map(item=>{
   if(!item||typeof item.sku!=='string'||!item.sku.trim()||!catalogImage(item.image))throw Error('Invalid material');
   const code=item.sku.trim();if(seen.has(code))throw Error('Duplicate SKU');seen.add(code);
   const imageRoot=catalogRoot+catalogPath(src)+'/';
