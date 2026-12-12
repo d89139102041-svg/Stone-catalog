@@ -1743,7 +1743,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     sideBox(winStart-front,high-low,(front+winStart)/2,(high+low)/2);
     sideBox(back-winEnd,high-low,(back+winEnd)/2,(high+low)/2);
     const frame=finish(0x333333,.46),glass=new THREE.MeshBasicMaterial({color:0xe6edf2});
-    const glassMesh=new THREE.Mesh(new THREE.PlaneGeometry(winLength,high-low),glass);glassMesh.rotation.y=-Math.PI/2;glassMesh.position.set(right+.055,winMid,(high+low)/2);side.add(glassMesh);
+    const glassMesh=new THREE.Mesh(new THREE.PlaneGeometry(winLength,high-low),glass);glassMesh.rotation.set(Math.PI/2,0,-Math.PI/2,'ZYX');glassMesh.position.set(right+.055,winMid,(high+low)/2);side.add(glassMesh);
     for(let i=0;i<=3;i++)sideBox(.042,high-low,winStart+winLength*i/3,(high+low)/2,frame,.055,right+.015);
     for(const z of [low,high])sideBox(winLength,.044,winMid,z,frame,.055,right+.015);
     sideBox(winLength+.10,.035,winMid,low-.018,edgeMat,.20,right-.04);
@@ -1855,8 +1855,8 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
       for(let k=0;k<75;k++){const x=rand()*cw,y=900+rand()*150,r=12+rand()*35;ctx.fillStyle=['#73856b','#829576','#94a083','#627c67'][k%4];ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
       const map=new THREE.CanvasTexture(canvas);map.encoding=THREE.sRGBEncoding;map.anisotropy=Math.min(4,s.renderer.capabilities.getMaxAnisotropy());
       const panorama=new THREE.MeshBasicMaterial({map,toneMapped:false});
-      // Overscan avoids a dark slit at the edge of the glass when orbiting.
-      plane(backdrop,Math.max(windowWidth*2.1,3.6),2.2,panorama,windowX,back+wallT+.14,lower+.72,true);
+      // The exterior image is a bounded insert exactly inside the opening. Never extend outside the walls.
+      plane(backdrop,windowWidth-.002,1.398,panorama,windowX,back+Math.min(.08,depth*.45),lower+.7,true);
     }
     // Architectural wall trim and a low radiator placed under, not on, the product.
     roomBox(backdrop,W,.018,.075,0,back-.009,.0375,trim);
