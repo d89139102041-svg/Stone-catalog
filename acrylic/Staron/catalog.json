@@ -72,7 +72,7 @@
       "series": "Metallic",
       "source_url": "https://staron.ru/catalog/metallic/Galaxy-EG595/",
       "image": "EG595.jpg",
-      "texture_image": "EG595.jpg"
+      "texture_image": "EG595.webp"
     },
     {
       "sku": "ES582",
@@ -80,7 +80,7 @@
       "series": "Metallic",
       "source_url": "https://staron.ru/catalog/metallic/Sleeksilver-ES582/",
       "image": "ES582.jpg",
-      "texture_image": "ES582.jpg"
+      "texture_image": "ES582.webp"
     },
     {
       "sku": "EY510",
@@ -200,7 +200,8 @@
       "series": "Premier",
       "source_url": "https://staron.ru/catalog/premiere/premiere-gravita-vg392/",
       "image": "VG392.jpg",
-      "texture_image": "VG392.jpg"
+      "texture_image": "VG392.webp",
+      "slab_image": "VG392-slab.jpg"
     },
     {
       "sku": "VL312",
@@ -208,7 +209,7 @@
       "series": "Premier",
       "source_url": "https://staron.ru/catalog/premiere/premiere-largo-vl312/",
       "image": "VL312.png",
-      "texture_image": "VL312.jpg",
+      "texture_image": "VL312.webp",
       "slab_image": "VL312-slab.jpg"
     },
     {
@@ -217,7 +218,8 @@
       "series": "Premier",
       "source_url": "https://staron.ru/catalog/premiere/premiere-legato-vl322/",
       "image": "VL322.png",
-      "texture_image": "VL322.jpg"
+      "texture_image": "VL322.webp",
+      "slab_image": "VL322-slab.jpg"
     },
     {
       "sku": "BW010",
@@ -241,7 +243,7 @@
       "series": "Quarry",
       "source_url": "https://staron.ru/catalog/Quarry/Starred-QS288/",
       "image": "QS288.jpg",
-      "texture_image": "QS288.jpg"
+      "texture_image": "QS288.webp"
     },
     {
       "sku": "TO310",
@@ -464,7 +466,7 @@
       "name": "Infinity",
       "series": "Super flex",
       "source_url": "https://staron.ru/catalog/super-flex/infinity-if-188/",
-      "image": "IF188.jpg",
+      "image": "IF188.webp",
       "texture_image": "IF188.webp"
     },
     {
@@ -754,7 +756,7 @@
       "series": "АКЦИЯ",
       "source_url": "https://staron.ru/catalog/action/solid-green-tea-SG065/",
       "image": "SG065.webp",
-      "texture_missing": true
+      "texture_image": "SG065.webp"
     },
     {
       "sku": "AG614",
@@ -801,7 +803,7 @@
       "source_url": "https://staron.ru/catalog/out/Adamantine-FA159/",
       "image": "FA159.webp",
       "status": "archive",
-      "texture_missing": true
+      "texture_image": "FA159.webp"
     },
     {
       "sku": "FB147",
@@ -837,7 +839,7 @@
       "source_url": "https://staron.ru/catalog/out/Genesis-FG174/",
       "image": "FG174.webp",
       "status": "archive",
-      "texture_missing": true
+      "texture_image": "FG174.webp"
     },
     {
       "sku": "FG196",
@@ -846,7 +848,7 @@
       "source_url": "https://staron.ru/catalog/out/Gold-Leaf-FG196/",
       "image": "FG196.webp",
       "status": "archive",
-      "texture_missing": true
+      "texture_image": "FG196.webp"
     },
     {
       "sku": "FP142",
@@ -855,7 +857,7 @@
       "source_url": "https://staron.ru/catalog/out/Praire-FP142/",
       "image": "FP142.webp",
       "status": "archive",
-      "texture_missing": true
+      "texture_image": "FP142.webp"
     },
     {
       "sku": "PR850",
