@@ -1,0 +1,14 @@
+Fixtures: original Blender models in configurator/tools/build-showroom-studio.py.
+Regenerate with Blender 4.3+:
+  blender -b --python configurator/tools/build-showroom-studio.py -- /tmp/fixtures.glb
+  gzip -9nc /tmp/fixtures.glb > configurator/assets/showroom-studio/fixtures.glb.gz
+
+City photograph: Canary Wharf, crop of the tonemapped panorama, CC0
+https://polyhaven.com/a/canary_wharf
+
+Surface maps, CC0
+https://polyhaven.com/a/wood_floor
+https://polyhaven.com/a/wood_table_001
+
+Reused showroom glTF models and studio HDRI:
+../showroom-hd/LICENSE.txt and ../showroom-hd/manifest.json
