@@ -544,6 +544,26 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     if (!fixture(unit, 'Fridge', 0, .308, 0)) box(unit, steel, 0, .308, 1.05, .672, .60, 2.10);
   }
 
+  function backPanel(room, from, to, bottom, top, thickness) {
+    const left = Math.max(from, aperture.left), right = Math.min(to, aperture.right);
+    const low = Math.max(bottom, aperture.lo), high = Math.min(top, aperture.hi);
+    function add(x0, x1, z0, z1) {
+      if (x1 <= x0 || z1 <= z0) return;
+      const x = (x0+x1)/2, y = thickness/2, z = (z0+z1)/2;
+      const geo = new T.BoxGeometry(x1-x0, thickness, z1-z0);
+      stoneUV(geo, [x,y,z]);
+      mesh(room, geo, stone, x,y,z);
+    }
+    if (right <= left || high <= low) {
+      add(from,to,bottom,top);
+      return;
+    }
+    add(from,to,bottom,low);
+    add(from,left,low,high);
+    add(right,to,low,high);
+    add(from,to,high,top);
+  }
+
   function worktop(room, points, cfg, top, base) {
     const shape = new T.Shape(points.map(([x,y]) => new T.Vector2(x/1000,y/1000)));
     shape.closePath();
@@ -555,7 +575,18 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     const topGeo = new T.ExtrudeGeometry(shape, { depth: top-base, bevelEnabled: false, steps: 1 });
     stoneUV(topGeo, [0, 0, base]);
     mesh(room, topGeo, stone, 0, 0, base);
-    accessories(room, cfg, top, { hob, burner, steel, basin: steel, basinInner: graphite }, stone);
+    const backPanels = [];
+    const sidePanels = [];
+    for (const run of cfg.wallRuns) {
+      const [a,b] = run;
+      (a[1] === 0 && b[1] === 0 ? backPanels : sidePanels).push(run);
+    }
+    accessories(room, { ...cfg, wallRuns: sidePanels }, top,
+      { hob, burner, steel, basin: steel, basinInner: graphite }, stone);
+    for (const [[start], [end]] of backPanels) {
+      backPanel(room, Math.min(start,end)/1000, Math.max(start,end)/1000,
+        top, top+cfg.wallHeight/1000, cfg.wallThick/1000);
+    }
     for (const item of cfg.items) {
       if (item.prefix === 'hob') continue;
       const x = (item.x+item.bw/2)/1000, y = (item.y+item.bh/2)/1000;
