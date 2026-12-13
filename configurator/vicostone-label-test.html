@@ -1094,7 +1094,7 @@ function draw(){
   }
 
   if(mat.brand==='VICOSTONE'){
-    out+=`<image href="${vicostoneSketchLogo}" xlink:href="${vicostoneSketchLogo}" x="88" y="375" width="100" height="36" preserveAspectRatio="xMidYMid meet"/><text x="440" y="397" text-anchor="middle" fill="#263832" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" font-size="15" font-weight="600">${esc(sketchMaterialLabel(mat))}</text>`;
+    out+=`<image href="${vicostoneSketchLogo}" x="88" y="375" width="100" height="36" preserveAspectRatio="xMidYMid meet"/><text x="440" y="397" text-anchor="middle" fill="#263832" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" font-size="15" font-weight="600">${esc(sketchMaterialLabel(mat))}</text>`;
   }else{
     out+=`<text x="380" y="397" text-anchor="middle" fill="#263832" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" font-size="16" font-weight="600">${esc(mat.brand)} ${esc(mat.code)}</text>`;
   }
