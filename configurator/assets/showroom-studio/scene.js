@@ -31,8 +31,11 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   let walls = [], pending = false;
   let sceneKey, fitKey;
   const color = (c, roughness = .65, metalness = 0) => new T.MeshStandardMaterial({ color: c, roughness, metalness });
-  const stone = new T.MeshPhysicalMaterial({ color: 0xe4daca, roughness: .29, clearcoat: .33,
-    clearcoatRoughness: .27, envMapIntensity: .68, side: T.DoubleSide });
+  const stone = new T.MeshPhysicalMaterial({ color: 0xe4daca, side: T.DoubleSide });
+  const finishes = {
+    acrylic: { roughness: .48, reflectivity: .37, clearcoat: .075, clearcoatRoughness: .48, envMapIntensity: .48 },
+    quartz: { roughness: .40, reflectivity: .44, clearcoat: .12, clearcoatRoughness: .40, envMapIntensity: .56 }
+  };
   stone.userData.stonePhysicalUV = true;
 
   const plaster = color(0xbfb09d, .88);
@@ -332,6 +335,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   }
 
   function setStone(cfg) {
+    Object.assign(stone, finishes[cfg.materialType] || finishes.acrylic);
     if (cfg.texture === stoneURL && cfg.loaded === stoneReady) {
       stone.map?.repeat.set(1000 / cfg.tileW, 1000 / cfg.tileH);
       return;
