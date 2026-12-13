@@ -2290,4 +2290,55 @@ body.mobileUxActive.guide-running .mu-inline-guide{display:flex;align-items:cent
 #showroomCanvas:not(:has(canvas)){height:auto}
 #showroomStatus{padding:7px 10px 10px;margin:0;font-size:11px;color:#e1ded5}
 @media(max-width:760px){#showroomCanvas{height:clamp(290px,45svh,430px)}#views{flex-wrap:wrap}#views button{font-size:12px;padding:7px 5px}}
+
+@media screen and (max-width:760px){
+  body.mobileUxActive .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])){
+    display:grid;
+    height:100vh;
+    height:100dvh;
+    grid-template-rows:minmax(0,calc(50% - 32px)) auto auto minmax(0,1fr);
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) > .mu-sticky{
+    display:contents;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) .mu-preview{
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #views{
+    flex-wrap:nowrap;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #views button{
+    min-width:0;
+    padding:4px 2px;
+    font-size:11px;
+    line-height:1.1;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #showroom3d{
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    min-height:0;
+    margin:0;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #showroomCanvas{
+    flex:1;
+    height:auto;
+    min-height:0;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #showroomCanvas canvas{
+    position:absolute;
+    inset:0;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) .showroomHeader,
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #showroomStatus{
+    padding:3px 7px;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) > .mu-body{
+    grid-row:4;
+    min-height:0;
+    overflow-y:auto;
+  }
+}
 </style>
