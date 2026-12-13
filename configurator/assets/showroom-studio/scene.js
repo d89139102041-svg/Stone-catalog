@@ -372,8 +372,9 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     }).catch(() => request());
   }
 
-  function roomShell(room, w, d, end, leftReturn) {
-    const H = 2.72, L = leftReturn ? -.08 : -.48, R = w + .88, F = end + 2.8;
+  function roomShell(room, w, d, end, leftReturn, enclosedReturns) {
+    const H = 2.72, L = leftReturn ? -.08 : -.48;
+    const R = w + (enclosedReturns ? .08 : .88), F = end + 2.8;
     const width = R - L, length = F + .16, center = (R + L) / 2;
     const wx = w * .30, ww = Math.max(.40, Math.min(w * .52, 2.30));
     const lo = Math.min(1.16, Math.max(.99, d + .3)), hi = 2.38;
@@ -430,6 +431,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     daylight.position.set(wx-.34, -.23, 2.17);
     daylight.target.position.set(wx+.78, 1.86, .83);
     room.add(daylight, daylight.target);
+    return roof;
   }
 
   function cabinetry(room, cfg, top, topBase) {
@@ -516,18 +518,30 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         fixture(room, 'Ceramics', upperStart+.22, .105, ledge+.014, 0, [.78,.78,.78]);
       }
     }
-    const fridgeX = w+.465;
-    box(room, walnut, fridgeX+.363, .295, 1.27, .031, .62, 2.54);
-    box(room, walnut, fridgeX-.363, .295, 1.27, .031, .62, 2.54);
-    box(room, upper, fridgeX, .288, 2.33, .70, .598, .42);
-    fixture(room, 'UpperDoor', fridgeX, .596, 2.33, 0, [.70/.60,1,.42/.72]);
-    if (!fixture(room, 'Fridge', fridgeX, .308, 0)) box(room, steel, fridgeX,.308,1.05,.672,.60,2.10);
-    box(room, backsplash, w/2, .006, 2.58, w+.84, .02, .11);
+    if (cfg.form !== 'U' || w >= 1.44) tallUnit(room, cfg);
+    box(room, backsplash, w/2, .006, 2.58, cfg.form === 'U' ? w : w+.84, .02, .11);
     const free = modules.filter(m => m.run.main && !m.corner && m.width >= 430)
       .map(m => (m.start+m.width/2)/1000)
       .filter(x => cfg.items.every(item => x+.22<item.x/1000 || x-.22>(item.x+item.bw)/1000 || item.y/1000>.29));
     if (free.length && d>.34) fixture(room, 'WorktopDecor', free.at(-1), .215, top, -.08);
     if (free.length > 1 && d>.42) prop(room, 'plant', free[0], .14, top, .29, -.25);
+  }
+
+  function tallUnit(room, cfg) {
+    const width = cfg.w/1000;
+    const unit = new T.Group();
+    if (cfg.form === 'U') {
+      // Beyond the return, with the doors facing the kitchen aisle.
+      unit.position.set(width-.016, cfg.j/1000+.405, 0);
+      unit.rotation.z = Math.PI/2;
+    } else {
+      unit.position.x = width+.465;
+    }
+    room.add(unit);
+    for (const x of [-.363, .363]) box(unit, walnut, x, .295, 1.27, .031, .62, 2.54);
+    box(unit, upper, 0, .288, 2.33, .70, .598, .42);
+    fixture(unit, 'UpperDoor', 0, .596, 2.33, 0, [.70/.60,1,.42/.72]);
+    if (!fixture(unit, 'Fridge', 0, .308, 0)) box(unit, steel, 0, .308, 1.05, .672, .60, 2.10);
   }
 
   function worktop(room, points, cfg, top, base) {
@@ -566,24 +580,31 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     scene.add(root);
     walls = [];
     const width = cfg.w/1000, depth = cfg.d/1000, end = Math.max(...points.map(p => p[1]))/1000;
-    const left = cfg.form === 'U' || cfg.form === 'L' && !cfg.rightWing;
-    const right = cfg.form === 'U' || cfg.form === 'L' && cfg.rightWing;
+    const enclosedReturns = cfg.form === 'U';
+    const left = enclosedReturns || cfg.form === 'L' && !cfg.rightWing;
+    const right = enclosedReturns || cfg.form === 'L' && cfg.rightWing;
     const leftReturn = left ? cfg.h/1000 : 0;
     const topBase = Math.max(.60, .90-cfg.thickness/1000), top = topBase+cfg.thickness/1000;
-    roomShell(root, width, depth, end, leftReturn);
+    const roof = roomShell(root, width, depth, end, leftReturn, enclosedReturns);
     cabinetry(root, cfg, top, topBase);
     worktop(root, points, cfg, top, topBase);
     if (width >= 2.3 && end < 4.1) {
-      const x = width*.29, y = end+1.46;
+      const x = width*(enclosedReturns ? .50 : .29), y = end+(enclosedReturns ? 1.85 : 1.46);
       fixture(root, 'DiningTable', x, y, 0);
       fixture(root, 'DiningChair', x-.64, y+.045, 0, -Math.PI/2);
       fixture(root, 'DiningChair', x+.36, y+.53, 0, Math.PI);
       fixture(root, 'Ceramics', x-.07, y+.058, .745, -.45);
-      fixture(root, 'Pendant', x-.33, y, 1.89);
-      fixture(root, 'Pendant', x+.32, y, 1.89);
+      if (!enclosedReturns) {
+        fixture(roof, 'Pendant', x-.33, y, 1.89);
+        fixture(roof, 'Pendant', x+.32, y, 1.89);
+      }
       plane(root, occlusion, x, y, .002, 2.05, 1.40).renderOrder = 1;
     }
-    frame = { width: width+.84, depth: end+2.8, side: right&&!left ? -1 : 1 };
+    frame = {
+      width: width + (enclosedReturns ? .16 : .84),
+      depth: end+2.8,
+      side: enclosedReturns ? .26 : right&&!left ? -1 : 1
+    };
     const nextFit = [cfg.form,cfg.rightWing,width,end].join(':');
     if (nextFit !== fitKey) { fitKey = nextFit; resize(); fit(); }
     else request();
