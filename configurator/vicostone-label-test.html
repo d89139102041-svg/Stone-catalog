@@ -1169,21 +1169,54 @@ async function loadStone(m){
  const task=loadStoneOriginal(m);pendingTextures.set(m,task);try{await task;}finally{pendingTextures.delete(m);}
 }
 function vicostoneTextureSource(image,m){
- // Product sample photographs have a shaded bevel (about 16 px at 1024 px wide).
- // Trim only the working texture, not the catalog card or original slab.
  if(m.brand!=='VICOSTONE')return image;
  let source=m.textureUrl||m.url||'';
  try{source=decodeURIComponent(source);}catch(e){}
- if(!/текстура\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(source))return image;
+ const trim=/текстура\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(source);
+ const glare=/\bBQ(?:8560|8660)\b/i.test(String(m.code||''));
+ if(!trim&&!glare)return image;
  const sw=image.naturalWidth,sh=image.naturalHeight;
  if(sw<40||sh<40)return image;
- const inset=Math.max(1,Math.ceil(Math.min(sw,sh)*.026));
+ const inset=trim?Math.max(1,Math.ceil(Math.min(sw,sh)*.026)):0;
  const canvas=document.createElement('canvas');
  canvas.width=sw-2*inset;canvas.height=sh-2*inset;
- const ctx=canvas.getContext('2d');
+ const ctx=canvas.getContext('2d',{willReadFrequently:glare});
  if(!ctx)return image;
  ctx.drawImage(image,inset,inset,canvas.width,canvas.height,0,0,canvas.width,canvas.height);
+ if(glare)try{reduceVicostoneGlare(canvas);}catch(e){console.warn('VICOSTONE glare correction:',e);}
  return canvas;
+}
+function reduceVicostoneGlare(canvas){
+ // Estimate broad photographic glare from local blue excess and brightness;
+ // retain high-frequency stone detail. Restricted to BQ8560 and BQ8660.
+ const scale=Math.min(1,640/Math.max(canvas.width,canvas.height));
+ const w=Math.max(1,Math.round(canvas.width*scale)),h=Math.max(1,Math.round(canvas.height*scale));
+ const small=document.createElement('canvas');small.width=w;small.height=h;
+ const sc=small.getContext('2d',{willReadFrequently:true});
+ sc.drawImage(canvas,0,0,w,h);
+ const pixels=sc.getImageData(0,0,w,h).data;
+ const stride=w+1, N=stride*(h+1), lum=new Float64Array(N), cold=new Float64Array(N);
+ for(let y=1;y<=h;y++){let a=0,b=0;for(let x=1;x<=w;x++){
+  const p=((y-1)*w+x-1)*4,r=pixels[p],g=pixels[p+1],bl=pixels[p+2];
+  a+=.2126*r+.7152*g+.0722*bl;b+=bl-(r+g)*.5;
+  const k=y*stride+x;lum[k]=lum[k-stride]+a;cold[k]=cold[k-stride]+b;
+ }}
+ function avg(arr,x,y,r){const x0=Math.max(0,x-r),y0=Math.max(0,y-r),x1=Math.min(w,x+r+1),y1=Math.min(h,y+r+1);return (arr[y1*stride+x1]-arr[y0*stride+x1]-arr[y1*stride+x0]+arr[y0*stride+x0])/((x1-x0)*(y1-y0));}
+ const radius=Math.max(8,Math.round(Math.min(w,h)*.13)),near=Math.max(2,Math.round(radius*.16));
+ const map=sc.createImageData(w,h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const l=avg(lum,x,y,near),base=avg(lum,x,y,radius),b=avg(cold,x,y,near),bg=avg(cold,x,y,radius);
+  const excess=Math.max(0,b-bg-3),peak=Math.max(0,l-base-7);
+  const gate=Math.min(1,excess/12)*Math.min(1,Math.max(0,l-95)/55);
+  const p=(y*w+x)*4;map.data[p]=Math.min(85,peak*gate*.85);map.data[p+1]=Math.min(65,excess*gate*.9);map.data[p+3]=255;
+ }
+ sc.putImageData(map,0,0);
+ const full=document.createElement('canvas');full.width=canvas.width;full.height=canvas.height;
+ const fc=full.getContext('2d',{willReadFrequently:true});fc.drawImage(small,0,0,full.width,full.height);
+ const mask=fc.getImageData(0,0,full.width,full.height).data;
+ const ctx=canvas.getContext('2d'),im=ctx.getImageData(0,0,canvas.width,canvas.height),d=im.data;
+ for(let p=0;p<d.length;p+=4){const a=mask[p],b=mask[p+1];d[p]-=a*.8;d[p+1]-=a;d[p+2]-=a+b;}
+ ctx.putImageData(im,0,0);
 }
 function mirroredSketchTile(image){
  const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height;
