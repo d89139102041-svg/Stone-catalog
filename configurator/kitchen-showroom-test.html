@@ -1967,7 +1967,7 @@ function showroomInit(){
   for(const x of [105,345]){const glow=ctx.createRadialGradient(x,75,0,x,75,86);glow.addColorStop(0,'#fff');glow.addColorStop(1,'#ffffff00');ctx.fillStyle=glow;ctx.fillRect(x-86,0,172,170);}
   const tex=new T.CanvasTexture(ec);tex.encoding=T.sRGBEncoding;tex.mapping=T.EquirectangularReflectionMapping;const pm=new T.PMREMGenerator(renderer);const env=pm.fromEquirectangular(tex);scene.environment=env.texture;tex.dispose();pm.dispose();
  }
- const s={scene,camera,renderer,controls,host,key,root:null,signature:'',pending:false,stoneTexture:null,stoneSource:null,walls:[],aspect:1};
+ const s={scene,camera,renderer,controls,host,key,root:null,signature:'',pending:false,stoneTexture:null,stoneSource:null,walls:[],aspect:1};if(window.matchMedia('(pointer:coarse)').matches)key.shadow.mapSize.set(1024,1024);
  function render(){
   s.pending=false;if($('showroom3d').hidden||!s.root)return;
   for(const wall of s.walls)wall.group.visible=wall.axis==='x'?(wall.sign<0?camera.position.x>wall.limit:camera.position.x<wall.limit):camera.position.y<wall.limit;
@@ -2200,7 +2200,7 @@ refreshStones();
  zoom.onclick=()=>{if(typeof full.showModal!=='function')return;full.append(drawing);full.showModal();};
  const geometryNodes=[controls.querySelector('h2'),document.getElementById('forms'),controls.querySelectorAll('h2')[1],document.getElementById('dims')];
  const optionNodes=[document.getElementById('options'),controls.querySelector('.hint')];
- const previewNodes=[document.getElementById('views'),drawing,document.getElementById('orbit3d'),visual.querySelector('.info'),document.getElementById('error'),document.getElementById('stoneStatus')];
+ const previewNodes=[document.getElementById('views'),drawing,document.getElementById('orbit3d'),document.getElementById('showroom3d'),visual.querySelector('.info'),document.getElementById('error'),document.getElementById('stoneStatus')];
  const stoneNodes=[document.getElementById('catalogStatus'),visual.querySelector('.slabActions'),visual.querySelector('h2'),document.getElementById('materialTypes'),document.getElementById('brandFilters'),document.getElementById('materialTools'),document.getElementById('catalog')];
  const exportNodes=[visual.querySelector('.exportOptions'),visual.querySelector('.actions'),visual.querySelector('p.hint:last-child')];
  function move(n,target){if(!n)return;const marker=document.createComment('mobile-ux');n.before(marker);moves.push([n,marker]);target.append(n);}
