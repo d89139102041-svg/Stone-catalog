@@ -2354,6 +2354,15 @@ body.mobileUxActive.guide-running .mu-inline-guide{display:flex;align-items:cent
   .mobileUx #mu-stone{
     padding:6px;
   }
+  .mobileUx:has(#showroom3d:not([hidden])) #mu-stone #catalog{
+    max-height:none;
+    overflow:visible;
+    grid-auto-rows:max-content;
+    align-content:start;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])) #mu-stone .swatch{
+    min-height:68px;
+  }
   .mobileUx:has(#showroom3d:not([hidden])) #mu-stone:not([hidden]){
     display:grid;
     grid-template-columns:minmax(0,1fr) auto;
