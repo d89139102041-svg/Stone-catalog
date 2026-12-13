@@ -1992,7 +1992,8 @@ refreshStones();
  root.append(sticky,body);sticky.append(previewBox,tabs);layout.prepend(root);
  tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Настройки конструктора');
  const definitions=[['geometry','Размеры'],['stone','Камень'],['options','Опции'],['export','Скачать']];
- const panes={},buttons={},moves=[];let active='geometry',enabled=false;
+ const openStone=new URLSearchParams(location.search).get('mobile')==='stone';
+ const panes={},buttons={},moves=[];let active=openStone?'stone':'geometry',enabled=false;
  const button=(txt,cls)=>{const b=el('button',cls,txt);b.type='button';return b;};
  function select(key,scroll){active=key;for(const [k] of definitions){panes[k].hidden=k!==key;buttons[k].classList.toggle('active',k===key);buttons[k].setAttribute('aria-pressed',String(k===key));}if(scroll){const y=root.getBoundingClientRect().top+window.scrollY;window.scrollTo(0,Math.max(0,y));}if(key==='stone')catalog();}
  for(const [key,label] of definitions){const b=button(label),p=el('section','mu-pane');p.id='mu-'+key;b.setAttribute('aria-controls',p.id);b.onclick=()=>select(key,true);tabs.append(b);body.append(p);panes[key]=p;buttons[key]=b;}
@@ -2019,6 +2020,9 @@ refreshStones();
  if(mq.addEventListener)mq.addEventListener('change',sync);else mq.addListener(sync);
  window.addEventListener('beforeprint',disable);window.addEventListener('afterprint',sync);
  sync();
+ if(enabled&&openStone)document.addEventListener('DOMContentLoaded',()=>{
+  if(mq.matches&&active==='stone')select('stone',true);
+ },{once:true});
 })();
 </script><script id="mobile-picker-script">
 (function(){
@@ -2290,4 +2294,112 @@ body.mobileUxActive.guide-running .mu-inline-guide{display:flex;align-items:cent
 #showroomCanvas:not(:has(canvas)){height:auto}
 #showroomStatus{padding:7px 10px 10px;margin:0;font-size:11px;color:#e1ded5}
 @media(max-width:760px){#showroomCanvas{height:clamp(290px,45svh,430px)}#views{flex-wrap:wrap}#views button{font-size:12px;padding:7px 5px}}
+
+@media screen and (max-width:760px){
+  body.mobileUxActive .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])){
+    display:grid;
+    height:100vh;
+    height:100dvh;
+    grid-template-rows:minmax(0,calc(50% - 32px)) auto auto minmax(0,1fr);
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) > .mu-sticky{
+    display:contents;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) .mu-preview{
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #views{
+    flex-wrap:nowrap;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #views button{
+    min-width:0;
+    padding:4px 2px;
+    font-size:11px;
+    line-height:1.1;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #showroom3d{
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    min-height:0;
+    margin:0;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #showroomCanvas{
+    flex:1;
+    height:auto;
+    min-height:0;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #showroomCanvas canvas{
+    position:absolute;
+    inset:0;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) .showroomHeader,
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) #showroomStatus{
+    padding:3px 7px;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])):has(#mu-stone:not([hidden])) > .mu-body{
+    grid-row:4;
+    min-height:0;
+    overflow-y:auto;
+  }
+}
+
+@media screen and (max-width:760px){
+  .mobileUx #showroomCanvas:has(canvas){
+    height:clamp(124px,27vh,215px);
+    height:clamp(124px,27dvh,215px);
+  }
+  .mobileUx #mu-stone{
+    padding:6px;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])) #mu-stone #catalog{
+    max-height:none;
+    overflow:visible;
+    grid-auto-rows:max-content;
+    align-content:start;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])) #mu-stone .swatch{
+    min-height:68px;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])) #mu-stone:not([hidden]){
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    column-gap:6px;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])) #mu-stone > *{
+    grid-column:1/-1;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])) #mu-stone > h2{
+    display:none;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])) #mu-stone > .slabActions{
+    grid-area:3 / 2;
+    margin:0;
+  }
+  .mobileUx:has(#showroom3d:not([hidden])) #mu-stone > #materialTools{
+    grid-area:3 / 1;
+    min-width:0;
+  }
+  .mobileUx #mu-stone .slabActions button{
+    min-height:34px;
+    padding:4px 6px;
+    font-size:11px;
+  }
+  .mobileUx #mu-stone .brandbar{
+    margin:4px 0;
+  }
+  #mu-stone #brandFilters{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  #mu-stone #brandFilters button.logoBtn{
+    min-height:34px;
+    padding:3px;
+  }
+  #mu-stone #brandFilters button.logoBtn img{
+    max-height:24px;
+  }
+}
 </style>
