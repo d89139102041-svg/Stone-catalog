@@ -1,0 +1,22 @@
+{
+  "table": {
+    "id": "wooden_table_02",
+    "url": "table/model.gltf"
+  },
+  "chair": {
+    "id": "WoodenChair_01",
+    "url": "chair/model.gltf"
+  },
+  "plant": {
+    "id": "potted_plant_02",
+    "url": "plant/model.gltf"
+  },
+  "hdri": {
+    "id": "poly_haven_studio",
+    "url": "studio.hdr"
+  },
+  "floor_nor_gl": {
+    "id": "wooden_floor_01",
+    "url": "floor_nor_gl.jpg"
+  }
+}
