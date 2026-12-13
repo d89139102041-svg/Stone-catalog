@@ -36,6 +36,16 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     acrylic: { roughness: .48, reflectivity: .37, clearcoat: .075, clearcoatRoughness: .48, envMapIntensity: .48 },
     quartz: { roughness: .40, reflectivity: .44, clearcoat: .12, clearcoatRoughness: .40, envMapIntensity: .56 }
   };
+  // The directional daylight casts shadows through the window opening.
+  // Keep that shadow on the diffuse stone without a hard-edged specular patch.
+  const stoneDaylightGlare = { value: .15 };
+  stone.onBeforeCompile = shader => {
+    shader.uniforms.stoneDaylightGlare = stoneDaylightGlare;
+    shader.fragmentShader = 'uniform float stoneDaylightGlare;\n' + shader.fragmentShader.replace(
+      '#include <lights_fragment_end>',
+      '#include <lights_fragment_end>\nreflectedLight.directSpecular *= stoneDaylightGlare;'
+    );
+  };
   stone.userData.stonePhysicalUV = true;
 
   const plaster = color(0xbfb09d, .88);
@@ -336,6 +346,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
 
   function setStone(cfg) {
     Object.assign(stone, finishes[cfg.materialType] || finishes.acrylic);
+    stoneDaylightGlare.value = cfg.materialType === 'quartz' ? .26 : .15;
     if (cfg.texture === stoneURL && cfg.loaded === stoneReady) {
       stone.map?.repeat.set(1000 / cfg.tileW, 1000 / cfg.tileH);
       return;
@@ -375,17 +386,16 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     wall(center, (hi+H)/2, width, H-hi);
     wall((L+aperture.left)/2, (lo+hi)/2, aperture.left-L, hi-lo);
     wall((R+aperture.right)/2, (lo+hi)/2, R-aperture.right, hi-lo);
-    box(pr, plaster, wx, .014, lo-.020, ww+.092, .27, .040);
     const window = new T.Group();
     pr.add(window);
     const windowMat = graphite;
     for (const x of [wx - ww/2, wx + ww/2, wx + ww*.085]) {
       box(window, windowMat, x, -.080, (lo+hi)/2, .045, .098, hi-lo);
-      box(window, windowMat, x+.012, -.017, (lo+hi)/2, .016, .052, hi-lo);
+      box(window, windowMat, x+.012, -.028, (lo+hi)/2, .016, .052, hi-lo);
     }
     for (const z of [lo + .019, hi - .019]) {
       box(window, windowMat, wx, -.080, z, ww, .099, .044);
-      box(window, windowMat, wx, -.017, z + (z < 1.5 ? .018 : -.018), ww, .051, .019);
+      box(window, windowMat, wx, -.028, z + (z < 1.5 ? .018 : -.018), ww, .051, .019);
     }
     box(window, steel, wx+ww*.085-.044, -.010, 1.58, .015, .037, .107);
     const pane = plane(window, glass, wx, -.121, (lo+hi)/2, ww-.035, hi-lo-.04);
