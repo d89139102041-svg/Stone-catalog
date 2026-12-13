@@ -1219,12 +1219,13 @@ function parseStoneCatalog(data,src){
   if(!item||typeof item.sku!=='string'||!item.sku.trim()||!catalogImage(item.image))throw Error('Invalid material');
   const code=item.sku.trim();if(seen.has(code))throw Error('Duplicate SKU');seen.add(code);
   const imageRoot=catalogRoot+catalogPath(src)+'/';
-  const url=imageRoot+encodeURIComponent(item.image);
+  const replacement=src.brand==='VICOSTONE'&&['BQ8560','BQ8660'].includes(code)?'configurator/assets/vicostone-test/'+code+'-Fullslab.jpg':null;
+  const url=replacement?stoneHost+replacement:imageRoot+encodeURIComponent(item.image);
   if(item.texture_image!=null&&!catalogImage(item.texture_image))throw Error('Invalid texture image');
   if(item.slab_image!=null&&!catalogImage(item.slab_image))throw Error('Invalid slab image');
   if(src.brand==='STARON'&&!item.texture_image)throw Error('Missing STARON texture: '+code);
-  const textureUrl=item.texture_image?imageRoot+'textures/'+encodeURIComponent(item.texture_image):url;
-  const slabPath=item.slab_image?src.path+'/'+item.slab_image:null;
+  const textureUrl=replacement?url:item.texture_image?imageRoot+'textures/'+encodeURIComponent(item.texture_image):url;
+  const slabPath=replacement|| (item.slab_image?src.path+'/'+item.slab_image:null);
   const previous=oldMeta.find(x=>x.code===code)||oldMeta.find(x=>x.code===code.replace(/ A$/,''));
   return {code,name:typeof item.name==='string'?item.name:'',brand:src.brand,type:src.type,series:item.series||'',url,thumb:url,textureUrl,slabPath,texture:blankStone,tileW:previous?.tileW||3000,tileH:previous?.tileH||750,loaded:false,texture_dimensions_mm:item.texture_dimensions_mm??null,sheet_dimensions_mm:item.sheet_dimensions_mm??null,price_group:item.price_group??null,status:item.status??null};
  }).sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));
