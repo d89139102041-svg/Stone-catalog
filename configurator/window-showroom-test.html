@@ -1895,7 +1895,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     rb(W,.018,.085,0,face-.009,.0425,trim,false);
     // A conventional panel radiator, with upper grille, end caps and wall clearance.
     const radW=Math.min(Math.max(.22,windowWidth*.73),1.55),radH=Math.min(.48,Math.max(.12,bottom-.24)),rz=.13+radH/2,ry=face-.074;
-    const enamel=finish(0xefeeea,.46),recess=finish(0xc8c7c1,.74);
+    const enamel=finish(0x222222,.88),recess=finish(0x111111,.94);
     rb(radW,.078,radH,windowX,ry,rz,enamel);
     rb(radW-.025,.016,radH-.025,windowX,ry-.045,rz,recess,false);
     const ribs=Math.max(4,Math.round(radW/.045));
