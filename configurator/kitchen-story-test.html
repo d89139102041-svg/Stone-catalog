@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кухонная история — конструктор прямой кухни</title>
+<style>
+:root{color-scheme:light;--ink:#23332c;--line:#d4ded5;--paper:#f5f7f2;--green:#285c45}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px system-ui,sans-serif}
+header,main{max-width:1280px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,38px)}h2{font-size:18px;margin-bottom:14px}
+button,input,select{font:inherit;color:inherit}button{border:1px solid var(--line);border-radius:8px;background:white;padding:8px 12px;cursor:pointer}
+button:disabled{opacity:.38;cursor:default}.primary,[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+input,select{border:1px solid var(--line);border-radius:6px;padding:6px;width:100%;background:white}
+main{display:grid;grid-template-columns:285px minmax(0,1fr);gap:18px;padding-top:0}
+section,aside{border:1px solid var(--line);background:white;border-radius:14px;padding:18px;min-width:0}
+.catalog,.toolbar,.settings{display:flex;flex-wrap:wrap;gap:8px}.catalog button{text-align:left}
+.settings>label{flex:1 1 120px}.toolbar{align-items:center}label{display:block;font-size:14px}
+.workspace{display:grid;gap:14px}#scene{width:100%;height:340px;display:block;background:#edf2ea;border-radius:8px;touch-action:pan-y}
+.row{display:grid;grid-template-columns:minmax(120px,2fr) repeat(4,minmax(70px,1fr)) auto;gap:8px;align-items:end;border-top:1px solid var(--line);padding:10px 0}
+.row-actions{display:flex;gap:3px}.row-actions button{padding:6px 8px}.row b{align-self:center}
+.cut-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.cut-map{width:100%;max-width:760px;display:block;background:#e7efe7;border:1px solid var(--line);margin:10px 0;border-radius:6px}
+.cut-sheet{border-top:1px solid var(--line);padding:12px 0}.cut-sheet figcaption{margin-bottom:6px}
+.cut-sheet figure{margin:0}#cut-summary{margin:12px 0}.cut-actions{margin-top:12px}
+#summary,#status,.muted{font-size:14px;color:#4b6556}#status{min-height:1.3em}.warning{color:#93421c}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--line)}
+.scroll{overflow:auto}details>summary{cursor:pointer;font-weight:600;padding:3px 0 10px}
+@media(max-width:850px){main{grid-template-columns:1fr}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row b{grid-column:1/-1}#scene{height:295px}}
+@media print{header .toolbar,aside,.workspace>.toolbar,#status,section:last-child{display:none}main{display:block}section{border:0}}
+</style>
+<header>
+  <div><h1>Кухонная история</h1><p class="muted">Проектирование прямой кухни</p></div>
+  <div class="toolbar">
+    <button id="example">Пример</button><button id="new">Новый проект</button>
+    <button id="import">Открыть JSON</button><button id="export">Скачать JSON</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main>
+  <aside>
+    <h2>Добавить модуль</h2>
+    <div id="catalog" class="catalog"></div>
+    <h2 style="margin-top:24px">Параметры проекта</h2>
+    <div class="settings">
+      <label>Название<input id="name" maxlength="80"></label>
+      <label>Длина стены, мм<input id="wall" type="number" min="300" max="20000"></label>
+      <label>Цвет фасадов<input id="front" type="color"></label>
+      <label>Столешница, мм<select id="top"><option>12</option><option>24</option><option>40</option></select></label>
+      <label>Столешница, ₽/пог. м<input id="topRate" type="number" min="0" max="1000000"></label>
+      <label>Монтаж, ₽<input id="install" type="number" min="0" max="1000000"></label>
+    </div>
+  </aside>
+  <div class="workspace">
+    <section class="workspace" aria-label="Чертёж кухни">
+      <div class="toolbar">
+        <button id="elevation" aria-pressed="true">Фасад</button>
+        <button id="orbit" aria-pressed="false">3D</button>
+        <button id="turnLeft" aria-label="Повернуть влево" hidden>↶</button>
+        <button id="turnRight" aria-label="Повернуть вправо" hidden>↷</button>
+        <button id="print">Печать чертежа</button>
+      </div>
+      <canvas id="scene" role="img" aria-label="Схема кухни"></canvas>
+      <p id="summary"></p><p id="status" role="status"></p>
+    </section>
+    <section><h2>Модули</h2><div id="modules"></div></section>
+    <section>
+      <details open><summary>Предварительная смета</summary>
+        <p id="quote"></p><p class="muted">Цены вводятся вручную. Режим расчёта подходит для оценки проекта.</p>
+      </details>
+      <details style="margin-top:16px"><summary>Эскизный список деталей корпусов</summary>
+        <p class="warning">Габариты заготовок без кромки, фасадов, присадки и настройки фурнитуры. Список требует расчёта технологом перед передачей в цех.</p>
+        <div class="scroll"><table><thead><tr><th>Модуль</th><th>Деталь</th><th>Размер, мм</th><th>Кол-во</th></tr></thead><tbody id="parts"></tbody></table></div>
+      </details>
+      <details id="cut-section" open style="margin-top:16px">
+        <summary>Раскладка деталей на листах</summary>
+        <p class="muted">Эскизная раскладка корпусов из ЛДСП 16 мм. Направление текстуры заготовок, кромку и способ подачи на станок нужно согласовать отдельно.</p>
+        <div class="cut-inputs">
+          <label>Длина листа, мм<input id="sheetWidth" type="number" min="200" max="6000"></label>
+          <label>Ширина листа, мм<input id="sheetDepth" type="number" min="200" max="6000"></label>
+          <label>Пропил, мм<input id="kerf" type="number" min="0" max="20"></label>
+          <label>Торцовка с каждой стороны, мм<input id="trim" type="number" min="0" max="50"></label>
+          <label>Ориентация заготовок<select id="rotateParts"><option value="no">Фиксированная</option><option value="yes">Разрешить поворот на 90°</option></select></label>
+        </div>
+        <p id="cut-summary" aria-live="polite"></p>
+        <div id="cut-maps"></div>
+        <button id="cut-csv" class="cut-actions">Скачать список и координаты (CSV)</button>
+      </details>
+    </section>
+  </div>
+</main>
+<script>
+'use strict';
+
+const catalog = {
+  door: { label: 'Тумба с дверцей', width: 600, height: 780, depth: 560 },
+  drawers: { label: 'Тумба с ящиками', width: 600, height: 780, depth: 560 },
+  sink: { label: 'Тумба под мойку', width: 600, height: 780, depth: 560 },
+  upper: { label: 'Навесной шкаф', width: 600, height: 720, depth: 320 }
+};
+const maxModules = 30;
+const storageKey = 'kitchen-story-project-v2';
+const previousStorageKey = 'kitchen-story-project-v1';
+const defaultCut = Object.freeze({ sheetWidth: 2750, sheetDepth: 1830, kerf: 4, trim: 10, rotateParts: false });
+const cutBounds = { sheetWidth: [200, 6000], sheetDepth: [200, 6000], kerf: [0, 20], trim: [0, 50] };
+const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 2 });
+const element = id => document.getElementById(id);
+const emptyProject = () => ({
+  version: 1, name: 'Новый проект', wall: 3050, front: '#c5d2be', top: 24,
+  topRate: 0, install: 0, modules: [], cut: { ...defaultCut }
+});
+
+function createModule(type) {
+  const { width, height, depth } = catalog[type];
+  return { type, width, height, depth, price: 0 };
+}
+
+function validNumber(value, min, max) {
+  return Number.isInteger(value) && value >= min && value <= max;
+}
+
+function validateProject(value) {
+  if (!value || value.version !== 1 || typeof value.name !== 'string' || value.name.length > 80 ||
+      !validNumber(value.wall, 300, 20000) || !/^#[0-9a-f]{6}$/i.test(value.front) ||
+      ![12, 24, 40].includes(value.top) || !validNumber(value.topRate, 0, 1000000) ||
+      !validNumber(value.install, 0, 1000000) || !Array.isArray(value.modules) ||
+      value.modules.length > maxModules) {
+    throw new Error('Неверные параметры проекта.');
+  }
+  const modules = value.modules.map(item => {
+    if (!item || !Object.hasOwn(catalog, item.type) || !validNumber(item.width, 150, 1500) ||
+        !validNumber(item.height, 250, 1600) || !validNumber(item.depth, 150, 900) ||
+        !validNumber(item.price, 0, 1000000)) {
+      throw new Error('Неверные параметры модуля.');
+    }
+    const { type, width, height, depth, price } = item;
+    return { type, width, height, depth, price };
+  });
+  const { version, name, wall, front, top, topRate, install } = value;
+  const cut = value.cut === undefined ? { ...defaultCut } : validateCut(value.cut);
+  return { version, name, wall, front, top, topRate, install, modules, cut };
+}
+
+function validateCut(value) {
+  if (!value || typeof value.rotateParts !== 'boolean') throw new Error('Неверные параметры раскладки.');
+  const cut = { rotateParts: value.rotateParts };
+  for (const [key, [min, max]] of Object.entries(cutBounds)) {
+    if (!validNumber(value[key], min, max)) throw new Error('Неверный размер листа, пропил или торцовка.');
+    cut[key] = value[key];
+  }
+  return cut;
+
+}
+
+function layout(project) {
+  let lower = 0;
+  let upper = 0;
+  const baseHeight = Math.max(0, ...project.modules.filter(item => item.type !== 'upper').map(item => item.height));
+  const baseDepth = Math.max(0, ...project.modules.filter(item => item.type !== 'upper').map(item => item.depth));
+  const boxes = project.modules.map((item, index) => {
+    if (item.type === 'upper') {
+      const box = { ...item, index, x: upper, floor: 100 + baseHeight + project.top + 600 };
+      upper += item.width;
+      return box;
+    }
+    const box = { ...item, index, x: lower, floor: 100 };
+    lower += item.width;
+    return box;
+  });
+  const width = Math.max(project.wall, lower, upper);
+  const height = Math.max(100 + baseHeight + project.top, ...boxes.map(box => box.floor + box.height));
+  return { boxes, lower, upper, baseHeight, baseDepth, width, height };
+}
+
+function estimate(project, plan) {
+  const modules = project.modules.reduce((sum, item) => sum + item.price, 0);
+  const countertop = plan.lower * project.topRate / 1000;
+  return { modules, countertop, labor: project.install, total: modules + countertop + project.install };
+}
+
+function cabinetParts(item) {
+  const panel = 16;
+  const inner = item.width - 2 * panel;
+  const parts = [['Боковина', item.height, item.depth, 2], ['Дно', inner, item.depth, 1]];
+  if (item.type === 'sink') {
+    parts.push(['Верхняя царга, условная', inner, 100, 2]);
+  } else {
+    parts.push(['Крышка', inner, item.depth, 1]);
+  }
+  if (item.type === 'door' || item.type === 'upper') parts.push(['Полка', inner, item.depth - 20, 1]);
+  return parts;
+}
+
+let project = emptyProject();
+let recovery = '';
+try {
+  const saved = localStorage.getItem(storageKey) ?? localStorage.getItem(previousStorageKey);
+  if (saved) project = validateProject(JSON.parse(saved));
+} catch {
+  recovery = 'Не удалось восстановить проект из браузера. Можно открыть резервную копию JSON.';
+}
+let view = 'elevation';
+let angle = -0.48;
+
+function button(label, action, title = '') {
+  const node = document.createElement('button');
+  node.type = 'button';
+  node.textContent = label;
+  if (title) node.setAttribute('aria-label', title);
+  node.addEventListener('click', action);
+  return node;
+}
+
+function commit(next = project) {
+  project = next;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(project));
+    recovery = '';
+  } catch {
+    recovery = 'Автосохранение недоступно. Скачайте копию проекта в JSON.';
+  }
+  render();
+}
+
+function swap(index, offset) {
+  const row = project.modules.map((item, i) => ({ item, i }))
+    .filter(entry => (entry.item.type === 'upper') === (project.modules[index].type === 'upper'));
+  const target = row[row.findIndex(entry => entry.i === index) + offset];
+  if (!target) return;
+  [project.modules[index], project.modules[target.i]] = [project.modules[target.i], project.modules[index]];
+  commit();
+}
+
+function numericInput(label, value, min, max, action) {
+  const wrapper = document.createElement('label');
+  wrapper.append(label);
+  const input = document.createElement('input');
+  input.type = 'number';
+  input.min = min;
+  input.max = max;
+  input.value = value;
+  input.addEventListener('change', () => {
+    if (validNumber(input.valueAsNumber, min, max)) action(input.valueAsNumber);
+    else input.value = value;
+  });
+  wrapper.append(input);
+  return wrapper;
+}
+
+function render() {
+  for (const key of ['name', 'wall', 'front', 'top', 'topRate', 'install']) element(key).value = project[key];
+  const plan = layout(project);
+  const overflow = Math.max(plan.lower, plan.upper) - project.wall;
+  const mismatched = new Set(plan.boxes.filter(item => item.type !== 'upper').map(item => item.height)).size > 1;
+  element('summary').textContent = 'Стена ' + project.wall + ' мм · низ ' + plan.lower + ' мм · верх ' + plan.upper + ' мм';
+  const notes = [];
+  if (recovery) notes.push(recovery);
+  if (overflow > 0) notes.push('Ряд выходит за стену на ' + overflow + ' мм.');
+  if (mismatched) notes.push('Нижние тумбы разной высоты. Проверьте опору столешницы.');
+  element('status').textContent = notes.join(' ');
+  element('status').classList.toggle('warning', notes.length > 0);
+  const quote = estimate(project, plan);
+  const incomplete = project.modules.some(item => item.price === 0) || (plan.lower > 0 && project.topRate === 0);
+  element('quote').textContent = [
+    'Модули ' + money.format(quote.modules), 'столешница ' + money.format(quote.countertop),
+    'монтаж ' + money.format(quote.labor), 'итого ' + money.format(quote.total)
+  ].join(' · ') + (incomplete ? '. Есть незаполненные цены.' : '.');
+  const list = element('modules');
+  list.replaceChildren();
+  if (!project.modules.length) list.textContent = 'Выберите модуль, чтобы начать.';
+  const parts = element('parts');
+  parts.replaceChildren();
+  for (const [index, item] of project.modules.entries()) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const name = document.createElement('b');
+    name.textContent = (index + 1) + '. ' + catalog[item.type].label;
+    row.append(name);
+    for (const [key, label, min, max] of [
+      ['width','Ширина, мм',150,1500], ['height','Высота, мм',250,1600],
+      ['depth','Глубина, мм',150,900], ['price','Цена, ₽',0,1000000]
+    ]) {
+      row.append(numericInput(label, item[key], min, max, value => { item[key] = value; commit(); }));
+    }
+    const actions = document.createElement('div');
+    actions.className = 'row-actions';
+    const before = button('←', () => swap(index, -1), 'Сдвинуть модуль влево');
+    const after = button('→', () => swap(index, 1), 'Сдвинуть модуль вправо');
+    const sameTier = other => (other.type === 'upper') === (item.type === 'upper');
+    before.disabled = !project.modules.slice(0, index).some(sameTier);
+    after.disabled = !project.modules.slice(index + 1).some(sameTier);
+    actions.append(before, after, button('×', () => { project.modules.splice(index, 1); commit(); }, 'Удалить модуль'));
+    row.append(actions);
+    list.append(row);
+    for (const [label, width, depth, count] of cabinetParts(item)) {
+      const tr = parts.insertRow();
+      for (const text of [name.textContent, label, width + ' × ' + depth, count]) tr.insertCell().textContent = text;
+    }
+  }
+  for (const control of element('catalog').children) control.disabled = project.modules.length >= maxModules;
+  renderCut();
+  draw();
+}
+
+function flattenParts(modules) {
+  let id = 1;
+  return modules.flatMap((item, index) =>
+    cabinetParts(item).flatMap(([label, width, depth, count]) =>
+      Array.from({ length: count }, () => ({
+        id: id++, module: index + 1, label, width, depth
+      }))
+    )
+  );
+}
+
+// Row packing leaves an explicit saw gap between parts and between rows.
+// A part placed at the end of a row requires no extra clearance beyond trim.
+function packParts(parts, cut) {
+  const { sheetWidth, sheetDepth, trim, kerf, rotateParts } = cut;
+  const width = sheetWidth - trim * 2;
+  const depth = sheetDepth - trim * 2;
+  const sheets = [];
+  const unplaced = [];
+  const ordered = [...parts].sort((a, b) =>
+    Math.max(b.width, b.depth) - Math.max(a.width, a.depth) ||
+    b.width * b.depth - a.width * a.depth || a.id - b.id
+  );
+  for (const part of ordered) {
+    const orientations = [{ width: part.width, depth: part.depth, rotated: false }];
+    if (rotateParts && part.width !== part.depth) {
+      orientations.push({ width: part.depth, depth: part.width, rotated: true });
+    }
+    const fitting = orientations.filter(o => o.width <= width && o.depth <= depth);
+    if (!fitting.length) {
+      unplaced.push(part);
+      continue;
+    }
+    let placement;
+    for (const [sheetIndex, sheet] of sheets.entries()) {
+      for (const row of sheet.rows) {
+        const candidate = fitting.find(o => o.depth <= row.depth && row.nextX + o.width <= width);
+        if (candidate) {
+          placement = { sheetIndex, row, orientation: candidate };
+          break;
+        }
+      }
+      if (!placement) {
+        const candidate = fitting.find(o => sheet.nextY + o.depth <= depth);
+        if (candidate) placement = startRow(sheet, sheetIndex, candidate, kerf);
+      }
+      if (placement) break;
+    }
+    if (!placement) {
+      const sheet = { rows: [], parts: [], nextY: 0 };
+      sheets.push(sheet);
+      placement = startRow(sheet, sheets.length - 1, fitting[0], kerf);
+    }
+    const { row, orientation, sheetIndex } = placement;
+    sheets[sheetIndex].parts.push({
+      ...part, x: row.nextX + trim, y: row.y + trim,
+      placedWidth: orientation.width, placedDepth: orientation.depth, rotated: orientation.rotated
+    });
+    row.nextX += orientation.width + kerf;
+  }
+  return { sheets, unplaced };
+}
+
+function startRow(sheet, sheetIndex, orientation, kerf) {
+  const row = { y: sheet.nextY, depth: orientation.depth, nextX: 0 };
+  sheet.rows.push(row);
+  sheet.nextY += orientation.depth + kerf;
+  return { sheetIndex, row, orientation };
+}
+
+function renderCut() {
+  const { cut } = project;
+  for (const key of Object.keys(cutBounds)) element(key).value = cut[key];
+  element('rotateParts').value = cut.rotateParts ? 'yes' : 'no';
+  const all = flattenParts(project.modules);
+  const { sheets, unplaced } = packParts(all, cut);
+  const summary = element('cut-summary');
+  const placedCount = all.length - unplaced.length;
+  const warning = unplaced.length ?
+    ' Не помещаются: ' + unplaced.map(part => '№' + part.id + ' ' + part.width + ' × ' + part.depth).join(', ') + '.' : '';
+  summary.textContent = all.length ?
+    'Листов: ' + sheets.length + ' · размещено деталей: ' + placedCount + ' из ' + all.length + '.' + warning :
+    'Добавьте модуль, чтобы получить раскладку.';
+  summary.classList.toggle('warning', unplaced.length > 0);
+  const container = element('cut-maps');
+  container.replaceChildren();
+  const colors = ['#cce0bf', '#e9d2aa', '#b8d6da', '#e4d4e8'];
+  for (const [index, sheet] of sheets.entries()) {
+    const block = document.createElement('div');
+    block.className = 'cut-sheet';
+    const figure = document.createElement('figure');
+    const label = document.createElement('figcaption');
+    const area = sheet.parts.reduce((sum, part) => sum + part.width * part.depth, 0);
+    const filling = Math.round(1000 * area / (cut.sheetWidth * cut.sheetDepth)) / 10;
+    label.textContent = 'Лист ' + (index + 1) + ' · ' + cut.sheetWidth + ' × ' + cut.sheetDepth + ' мм · детали занимают ' + filling.toLocaleString('ru-RU') + '%';
+    const map = document.createElement('canvas');
+    map.className = 'cut-map';
+    map.width = 880;
+    map.height = Math.min(560, Math.max(140, 880 * cut.sheetDepth / cut.sheetWidth));
+    map.setAttribute('role', 'img');
+    map.setAttribute('aria-label', label.textContent);
+    const ctx = map.getContext('2d');
+    const scale = Math.min((map.width - 24) / cut.sheetWidth, (map.height - 24) / cut.sheetDepth);
+    const left = (map.width - cut.sheetWidth * scale) / 2;
+    const top = (map.height - cut.sheetDepth * scale) / 2;
+    ctx.fillStyle = '#f4f4eb';
+    ctx.fillRect(left, top, cut.sheetWidth * scale, cut.sheetDepth * scale);
+    ctx.strokeStyle = '#557369';
+    ctx.strokeRect(left, top, cut.sheetWidth * scale, cut.sheetDepth * scale);
+    for (const part of sheet.parts) {
+      const x = left + part.x * scale, y = top + part.y * scale;
+      const w = part.placedWidth * scale, h = part.placedDepth * scale;
+      ctx.fillStyle = colors[(part.module - 1) % colors.length];
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeRect(x, y, w, h);
+      if (w > 33 && h > 17) {
+        ctx.fillStyle = '#23332c';
+        ctx.font = '12px system-ui';
+        ctx.fillText('№' + part.id, x + 4, y + 13);
+        if (w > 88 && h > 34) ctx.fillText(part.placedWidth + ' × ' + part.placedDepth, x + 4, y + 28);
+      }
+    }
+    figure.append(label, map);
+    block.append(figure);
+    container.append(block);
+  }
+  element('cut-csv').disabled = !all.length;
+}
+
+function download(url, filename) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+
+function exportCut() {
+  const { sheets, unplaced } = packParts(flattenParts(project.modules), project.cut);
+  const rows = [['Деталь №','Модуль №','Наименование','Длина, мм','Ширина, мм','Лист №','X, мм','Y, мм','Ориентация','Статус']];
+  for (const [index, sheet] of sheets.entries()) {
+    for (const part of sheet.parts) rows.push([part.id,part.module,part.label,part.width,part.depth,index+1,part.x,part.y,part.rotated ? '90°' : '0°','Размещена']);
+  }
+  for (const part of unplaced) rows.push([part.id,part.module,part.label,part.width,part.depth,'','','','','Не помещается']);
+  const text = rows.map(row => row.map(cell => '"' + String(cell).replaceAll('"','""') + '"').join(';')).join('\r\n');
+  download(URL.createObjectURL(new Blob(['\ufeff',text], {type:'text/csv;charset=utf-8'})), 'kitchen-story-cut-list.csv');
+}
+
+function polygon(ctx, points, color) {
+  ctx.beginPath();
+  points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.strokeStyle = '#385147';
+  ctx.stroke();
+}
+
+function drawElevation(ctx, w, h, plan) {
+  const scale = Math.min((w - 42) / plan.width, (h - 64) / Math.max(950, plan.height));
+  const x0 = (w - plan.width * scale) / 2;
+  const y0 = h - 46;
+  const rect = (x, floor, width, height, color) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x0 + x * scale, y0 - (floor + height) * scale, width * scale, height * scale);
+    ctx.strokeRect(x0 + x * scale, y0 - (floor + height) * scale, width * scale, height * scale);
+  };
+  ctx.strokeStyle = '#385147';
+  rect(0, 0, project.wall, 2, '#385147');
+  if (plan.lower) {
+    rect(0, 0, plan.lower, 100, '#647667');
+    rect(0, 100 + plan.baseHeight, plan.lower, project.top, '#ceaf85');
+  }
+  ctx.font = '12px system-ui';
+  ctx.textAlign = 'center';
+  for (const item of plan.boxes) {
+    const rows = item.type === 'drawers' ? 3 : 1;
+    const faceHeight = item.height / rows;
+    for (let row = 0; row < rows; row++) {
+      rect(item.x, item.floor + row * faceHeight, item.width, faceHeight, project.front);
+    }
+    if (item.width * scale > 30) {
+      ctx.fillStyle = '#23332c';
+      ctx.fillText(item.width, x0 + (item.x + item.width / 2) * scale, y0 - item.floor * scale - 8);
+    }
+  }
+  ctx.fillStyle = '#23332c';
+  ctx.fillText('Стена ' + project.wall + ' мм', x0 + project.wall * scale / 2, h - 15);
+}
+
+function drawOrbit(ctx, w, h, plan) {
+  const objects = [];
+  for (const item of plan.boxes) {
+    const rows = item.type === 'drawers' ? 3 : 1;
+    for (let row = 0; row < rows; row++) {
+      const height = item.height / rows;
+      objects.push({ x: item.x + 2, y: item.floor + row * height + 2, z: 0,
+        width: item.width - 4, height: height - 4, depth: item.depth, color: project.front });
+    }
+  }
+  if (plan.lower) {
+    objects.push({ x: 0, y: 0, z: 0, width: plan.lower, height: 100, depth: Math.max(1, plan.baseDepth - 30), color: '#647667' });
+    objects.push({ x: 0, y: 100 + plan.baseHeight, z: 0, width: plan.lower, height: project.top,
+      depth: Math.max(600, plan.baseDepth + 20), color: '#ceaf85' });
+  }
+  const cosine = Math.cos(angle);
+  const sine = Math.sin(angle);
+  const projectPoint = ([x, y, z]) => [x * cosine + z * sine, (x * sine - z * cosine) * .36 - y];
+  const depthAt = ([x, , z]) => -x * sine + z * cosine;
+  const faces = [];
+  for (const { x, y, z, width, height, depth, color } of objects) {
+    const a = [x,y,z], b = [x+width,y,z], c = [x+width,y+height,z], d = [x,y+height,z];
+    const e = [x,y,z+depth], f = [x+width,y,z+depth], g = [x+width,y+height,z+depth], j = [x,y+height,z+depth];
+    const side = sine > 0 ? [a,e,j,d] : [f,b,c,g];
+    for (const [corners, fill] of [[[e,f,g,j],color], [[d,c,g,j],'#e0e8dc'], [side,'#b6c4b7']]) {
+      faces.push({ vertices: corners.map(projectPoint), depth: corners.reduce((sum, point) => sum + depthAt(point), 0) / 4, fill });
+    }
+  }
+  if (!faces.length) return;
+  const points = faces.flatMap(face => face.vertices);
+  const xs = points.map(point => point[0]);
+  const ys = points.map(point => point[1]);
+  const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
+  const scale = Math.min((w - 42) / Math.max(1,right - left), (h - 50) / Math.max(1,bottom - top), .6);
+  for (const face of faces.sort((a,b) => a.depth - b.depth)) {
+    polygon(ctx, face.vertices.map(([x,y]) => [w/2+(x-(left+right)/2)*scale,h/2+(y-(top+bottom)/2)*scale]), face.fill);
+  }
+}
+
+function draw() {
+  const canvas = element('scene');
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (w < 60 || h < 70) return;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(w * ratio);
+  canvas.height = Math.round(h * ratio);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const plan = layout(project);
+  canvas.setAttribute('aria-label', 'Кухня. Нижний ряд ' + plan.lower + ' мм. Верхний ряд ' + plan.upper + ' мм.');
+  if (view === 'orbit') drawOrbit(ctx, w, h, plan);
+  else drawElevation(ctx, w, h, plan);
+}
+
+function setView(value) {
+  view = value;
+  for (const key of ['elevation','orbit']) element(key).setAttribute('aria-pressed', key === view);
+  for (const key of ['turnLeft','turnRight']) element(key).hidden = view !== 'orbit';
+  draw();
+}
+
+for (const [type, data] of Object.entries(catalog)) {
+  element('catalog').append(button(data.label + ' ' + data.width, () => {
+    if (project.modules.length >= maxModules) return;
+    project.modules.push(createModule(type));
+    commit();
+  }));
+}
+for (const key of ['name','wall','front','top','topRate','install']) {
+  element(key).addEventListener('change', event => {
+    const input = event.target;
+    const value = input.type === 'number' || key === 'top' ? Number(input.value) : input.value;
+    try { commit(validateProject({ ...project, [key]: value })); }
+    catch { input.value = project[key]; }
+  });
+}
+
+element('elevation').onclick = () => setView('elevation');
+element('orbit').onclick = () => setView('orbit');
+element('turnLeft').onclick = () => { angle = Math.max(-1.05, angle - .18); draw(); };
+element('turnRight').onclick = () => { angle = Math.min(1.05, angle + .18); draw(); };
+element('print').onclick = () => { setView('elevation'); window.print(); };
+element('new').onclick = () => {
+  if (!project.modules.length || window.confirm('Открыть новый проект? Текущий можно предварительно скачать в JSON.')) commit(emptyProject());
+};
+element('example').onclick = () => {
+  if (project.modules.length && !window.confirm('Заменить текущий проект примером?')) return;
+  const sample = emptyProject();
+  sample.name = 'Пример прямой кухни';
+  sample.modules = ['door','drawers','sink','upper','upper','upper'].map(createModule);
+  sample.modules[0].width = 800;
+  commit(sample);
+};
+element('import').onclick = () => element('file').click();
+element('file').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 100000) throw new Error('Файл проекта слишком большой.');
+    const loaded = validateProject(JSON.parse(await file.text()));
+    if (!project.modules.length || window.confirm('Заменить текущий проект загруженным?')) commit(loaded);
+  } catch (error) {
+    element('status').textContent = 'Файл не открыт. ' + error.message;
+  }
+};
+element('export').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(project, null, 2)], { type:'application/json' }));
+  download(url, 'kitchen-story-project.json');
+};
+for (const key of Object.keys(cutBounds)) {
+  const input = element(key);
+  const [min,max] = cutBounds[key];
+  input.addEventListener('change', () => {
+    if (!validNumber(input.valueAsNumber,min,max)) {
+      input.value = project.cut[key];
+      return;
+    }
+    project.cut[key] = input.valueAsNumber;
+    commit();
+  });
+}
+element('rotateParts').addEventListener('change', event => {
+  project.cut.rotateParts = event.target.value === 'yes';
+  commit();
+});
+element('cut-csv').onclick = exportCut;
+new ResizeObserver(draw).observe(element('scene'));
+render();
+</script>
+</html>
