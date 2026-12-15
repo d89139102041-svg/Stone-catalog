@@ -567,7 +567,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       const hobAlong = cooker && (main ? cooker.x+cooker.bw/2 : cooker.y+cooker.bh/2);
       const ovenHere = m === showOven || (cooker && !m.corner && m.width >= 590 && b > .45 &&
         cooker.zone === (main ? 'main' : run.side) && hobAlong >= m.start && hobAlong < m.start+m.width);
-      const faceY = b/2+.008;
+      const faceY = b/2-.013;
       const faceZ = .095+cabinetHeight/2;
       if (ovenHere) {
         const ovenW = Math.min(.60, faceW);
@@ -580,14 +580,24 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         for (const side of [-1, 1]) {
           box(guide, lower, faceX+side*(faceW+ovenW)/4, faceY, faceZ, (faceW-ovenW)/2-.002, .025, cabinetHeight-.003);
         }
-      } else if (!fixture(guide, m.drawer ? 'DrawerBank' : 'LowerDoor', faceX, faceY, faceZ, 0,
-        [faceW/.60, 1, cabinetHeight/.72])) {
-        box(guide, lower, faceX, faceY, faceZ, faceW-.005, .023, cabinetHeight-.004);
+      } else {
+        const bottom = .095, rail = .028, frontTop = topBase-rail;
+        box(guide, graphite, faceX, faceY-.012, topBase-rail/2, faceW-.004, .022, rail);
+        if (m.drawer) {
+          const gap = .025, h = (frontTop-bottom-2*gap)/3;
+          for(let i=0;i<3;i++){
+            const z=bottom+h/2+i*(h+gap);
+            box(guide, lower, faceX, faceY, z, faceW-.004, .022, h-.002);
+            if(i<2) box(guide, graphite, faceX, faceY-.012, z+h/2+gap/2, faceW-.004, .022, gap);
+          }
+        } else {
+          box(guide, lower, faceX, faceY, (frontTop+bottom)/2, faceW-.004, .022, frontTop-bottom-.003);
+        }
       }
     }
 
     // Wall cupboards leave the glazing open. Their reveals align to the kitchen wall.
-    const upperStart = .12;
+    const upperStart = 0;
     const upperWidth = w-upperStart;
     const height = .72, topUpper = 2.46, bottom = topUpper-height;
     if (upperWidth > .36) {
@@ -619,13 +629,15 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       unit.position.set(width-.016, cfg.j/1000+.405, 0);
       unit.rotation.z = Math.PI/2;
     } else {
-      unit.position.x = width+.465;
+      unit.position.x = width+.3785;
     }
     room.add(unit);
     for (const x of [-.363, .363]) box(unit, walnut, x, .295, 1.27, .031, .62, 2.54);
-    box(unit, upper, 0, .288, 2.33, .70, .598, .42);
-    fixture(unit, 'UpperDoor', 0, .596, 2.33, 0, [.70/.60,1,.42/.72]);
-    if (!fixture(unit, 'Fridge', 0, .308, 0)) box(unit, steel, 0, .308, 1.05, .672, .60, 2.10);
+    box(unit, walnut, 0, .295, 1.277, .695, .598, 2.35);
+    box(unit, graphite, 0, .29, .045, .695, .53, .09);
+    box(unit, lower, 0, .604, 1.106, .691, .022, 2.018);
+    box(unit, upper, 0, .604, 2.284, .691, .022, .332);
+    box(unit, walnut, 0, .295, 2.50, .695, .62, .08);
   }
 
   function backPanel(room, from, to, bottom, top, thickness) {
