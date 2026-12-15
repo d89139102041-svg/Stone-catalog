@@ -609,11 +609,6 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     }
     if (cfg.form !== 'U' || w >= 1.44) tallUnit(room, cfg);
     box(room, backsplash, w/2, .006, 2.58, cfg.form === 'U' ? w : w+.84, .02, .11);
-    const free = modules.filter(m => m.run.main && !m.corner && m.width >= 430)
-      .map(m => (m.start+m.width/2)/1000)
-      .filter(x => cfg.items.every(item => x+.22<item.x/1000 || x-.22>(item.x+item.bw)/1000 || item.y/1000>.29));
-    if (free.length && d>.34) fixture(room, 'WorktopDecor', free.at(-1), .215, top, -.08);
-    if (free.length > 1 && d>.42) prop(room, 'plant', free[0], .14, top, .29, -.25);
   }
 
   function tallUnit(room, cfg) {
@@ -701,7 +696,6 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       fixture(root, 'DiningTable', x, y, 0);
       fixture(root, 'DiningChair', x-.64, y, 0, -Math.PI/2);
       fixture(root, 'DiningChair', x, y+.53, 0, Math.PI);
-      fixture(root, 'Ceramics', x-.07, y+.058, .745, -.45);
       if (!enclosedReturns) {
         fixture(roof, 'Pendant', x-.33, y, 1.89);
         fixture(roof, 'Pendant', x+.32, y, 1.89);
