@@ -561,6 +561,14 @@ function setup(){
     if(!saved[cat+form]) centerControl('hob', false);
   }
   materialMount(!saved[cat+form]);
+  if(cat==='k' && form==='U' && !saved[cat+form] && $('sinkZone')?.value==='main'){
+    const bowl=Number($('sinkW').value);
+    const cabinet=sinkCabinetCandidates('sink').find(m=>m.corner==='left');
+    if(cabinet){
+      const x=cabinet.start+cabinet.width-cabinetSideMm-20-bowl;
+      if(cabinetFitsSink(cabinet,x,bowl)) $('sinkX').value=x-sinkLocal('sink').rx;
+    }
+  }
   if(cat==='b'&&!saved[cat+form]){centerControl('sink');if($('sink2'))centerControl('sink2');}
   draw();
 }
