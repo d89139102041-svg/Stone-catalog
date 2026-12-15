@@ -514,7 +514,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       }
     }
 
-    // Wall cupboards leave the glazing open. Their reveals and shelf align to the kitchen wall.
+    // Wall cupboards leave the glazing open. Their reveals align to the kitchen wall.
     const upperStart = .12;
     const upperWidth = w-upperStart;
     const height = .72, topUpper = 2.46, bottom = topUpper-height;
@@ -533,12 +533,6 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         light.position.set(x, .23, bottom-.06);
         light.target.position.set(x, .20, top-.02);
         room.add(light, light.target);
-      }
-      const ledge = Math.max(top+.24, 1.38);
-      if (!hasBackPanel && ledge < bottom-.13 && upperWidth>.64) {
-        box(room, walnut, (upperStart+w)/2, .085, ledge, upperWidth-.06, .173, .027);
-        fixture(room, 'Books', w-.22, .10, ledge+.014);
-        fixture(room, 'Ceramics', upperStart+.22, .105, ledge+.014, 0, [.78,.78,.78]);
       }
     }
     if (cfg.form !== 'U' || w >= 1.44) tallUnit(room, cfg);
