@@ -489,7 +489,10 @@ function setup(){
       `:''}
       ${cat==='k'?`
         <label><input id="hob" type="checkbox"> Варочная панель</label>
-        <div id="hobTypeVisible" style="display:block!important"><label style="display:block;margin:10px 0">Тип панели<select id="hobType" style="width:100%"><option value="4">4 конфорки</option><option value="3">3 конфорки</option><option value="domino">Домино · 2 конфорки</option></select></label></div><div id="hobDetails" hidden style="display:none!important">
+        <div id="hobTypeVisible" style="display:block!important"><label style="display:block;margin:10px 0">Тип панели<select id="hobType" style="width:100%"><option value="4">4 конфорки</option><option value="3">3 конфорки</option><option value="domino">Домино · 2 конфорки</option></select></label><label style="display:block;margin:10px 0">Варочная панель и духовой шкаф
+          <select id="hobCabinet" style="width:100%"><option value="">Автоматически</option></select></label>
+          <small id="hobCabinetHint" style="display:block;line-height:1.4;margin-bottom:10px" aria-live="polite"></small>
+        </div><div id="hobDetails" hidden style="display:none!important">
           <div style="display:none!important"><div class="fields">
             <label>Ширина панели, мм<input id="hobW" type="number" min="200" value="560"></label>
             <label>Глубина панели, мм<input id="hobD" type="number" min="200" value="490"></label>
@@ -545,6 +548,9 @@ function setup(){
     if(!saved[cat+form] && (cat==='k'||cat==='b')) centerControl('sink2');
   }
   if($('hob')){
+    $('hobCabinet').value=saved[cat+form]?.hobCabinet||'';
+    $('hobCabinet').dataset.restore=saved[cat+form]?.hobCabinet||'';
+    $('hobCabinet').oninput=()=>{delete $('hobCabinet').dataset.restore;draw();};
     $('hobType').oninput=()=>{ applyHobType(true); const [,,rw,rh]=regionFor($('hobZone').value); const turn=+$('hobRot').value%180!==0; if(+$('hobX').value+(turn?+$('hobD').value:+$('hobW').value)>rw || +$('hobY').value+(turn?+$('hobW').value:+$('hobD').value)>rh) centerControl('hob'); draw(); };
     applyHobType(!saved[cat+form]);
     bindPositionControls('hob');
@@ -1034,7 +1040,7 @@ function draw(){
     if(placement){
       cabinetPlan=placement.plan;
       hobBox=placeItem('hob','hob');
-      if(!hobBox.error)$('hobLimits').textContent='Панель автоматически установлена по центру свободного короба.';
+      if(!hobBox.error)$('hobLimits').textContent='Панель установлена по центру корпуса над духовым шкафом.';
     }else{
       hobBox={error:'Для варочной панели нет свободного короба подходящего размера на всей кухне.'};
       $('hobLimits').textContent='';
@@ -1375,7 +1381,7 @@ function placeHobInCabinets(config,plan,sinks,walls){
   const width=+$('hobW').value,depth=+$('hobD').value;
   const candidates=[];
   for(const m of plan){
-    if(m.corner||m.width<width+2*cabinetSideMm)continue;
+    if(m.corner||m.width<Math.max(600,width+2*cabinetSideMm)||m.run.depth<=.45)continue;
     const straight=m.run.main,zone=straight?'main':m.run.side;
     const [rx,ry,rw,rh]=regionFor(zone);
     const x=straight?m.start+(m.width-width)/2:m.run.centerX*1000-depth/2;
@@ -1384,10 +1390,23 @@ function placeHobInCabinets(config,plan,sinks,walls){
     if(x<rx||y<ry||x+box.bw>rx+rw||y+box.bh>ry+rh)continue;
     if([...sinks,...walls].some(s=>worktopItemsOverlap(box,s)))continue;
     if(sinks.some(s=>s.zone===zone&&(straight?s.x:s.y)<m.start+m.width&&(straight?s.x+s.bw:s.y+s.bh)>m.start))continue;
-    candidates.push({zone,x:x-rx,y:y-ry,score:Number(!straight)*100000+Math.abs(m.start+m.width/2-(straight?rx+rw/2:ry+rh/2))});
+    const number=plan.filter(c=>c.run===m.run&&!c.corner&&c.start<=m.start).length;
+    const label={main:'Основной ряд',left:'Левое крыло',right:'Правое крыло'}[zone];
+    candidates.push({id:zone+'-'+number,label:label+' · №'+number+' · '+m.width+' мм',zone,x:x-rx,y:y-ry,score:Number(!straight)*100000+Math.abs(m.start+m.width/2-(straight?rx+rw/2:ry+rh/2))});
   }
-  candidates.sort((a,b)=>a.score-b.score);
-  const p=candidates[0];if(!p)return null;
+  const picker=$('hobCabinet'), hint=$('hobCabinetHint');
+  const wanted=picker.dataset.restore||picker.value;
+  delete picker.dataset.restore;
+  const manual=candidates.find(c=>c.id===wanted);
+  const auto=candidates.reduce((best,c)=>!best||c.score<best.score?c:best,null);
+  const p=manual||auto;
+  const options=[new Option('Автоматически',''),...candidates.map(c=>new Option(c.label,c.id))];
+  picker.replaceChildren(...options);
+  picker.value=manual?.id||'';
+  picker.disabled=!p;
+  if(!p){hint.textContent='Нет свободного корпуса шириной от 600 мм для духовки и панели.';return null;}
+  hint.textContent=(manual?'':(wanted?'Выбранный корпус недоступен. ':'')+'Автовыбор — '+p.label+'. ')+
+    (p.zone==='main'?'Нумерация слева направо.':'Нумерация от угла к краю крыла.')+' Угловые корпуса не учитываются.';
   $('hobZone').value=p.zone;$('hobX').value=p.x;$('hobY').value=p.y;$('hobRot').value=p.zone==='main'?0:90;
   return {plan};
 }
