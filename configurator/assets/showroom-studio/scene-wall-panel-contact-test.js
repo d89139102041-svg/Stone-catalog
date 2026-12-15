@@ -27,6 +27,47 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   control.zoomSpeed = .86;
   control.screenSpacePanning = true;
   control.minDistance = .78;
+  control.enableDamping = false;
+  // Own desktop right-button panning instead of OrbitControls' mouse state.
+  control.mouseButtons.RIGHT = -1;
+  const canvas = renderer.domElement;
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  let rightPan = null;
+  function stopRightPan(e) {
+    if (!rightPan || (e && e.pointerId != null && e.pointerId !== rightPan.id)) return;
+    const id = rightPan.id;
+    rightPan = null;
+    try { if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id); } catch (_) {}
+  }
+  canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 2) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    stopRightPan();
+    rightPan = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  }, true);
+  window.addEventListener('pointermove', e => {
+    if (!rightPan || e.pointerId !== rightPan.id) return;
+    if (!(e.buttons & 2)) { stopRightPan(e); return; }
+    e.preventDefault();
+    const dx = e.clientX - rightPan.x, dy = e.clientY - rightPan.y;
+    rightPan.x = e.clientX; rightPan.y = e.clientY;
+    camera.updateMatrixWorld();
+    const scale = 2 * camera.position.distanceTo(control.target) *
+      Math.tan(T.MathUtils.degToRad(camera.fov / 2)) / Math.max(1, host.clientHeight);
+    const offset = new T.Vector3();
+    offset.addScaledVector(new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), -dx * scale * .48);
+    offset.addScaledVector(new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), dy * scale * .48);
+    camera.position.add(offset); control.target.add(offset);
+    control.update(); request();
+  }, { capture: true, passive: false });
+  window.addEventListener('pointerup', stopRightPan, true);
+  window.addEventListener('pointercancel', stopRightPan, true);
+  window.addEventListener('mouseup', e => { if (e.button === 2 || !(e.buttons & 2)) stopRightPan(); }, true);
+  canvas.addEventListener('lostpointercapture', stopRightPan);
+  window.addEventListener('blur', () => stopRightPan());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopRightPan(); });
   let root, frame, stoneURL, stoneReady, last;
   let walls = [], pending = false;
   let sceneKey, fitKey;
