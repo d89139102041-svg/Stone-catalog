@@ -27,6 +27,47 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   control.zoomSpeed = .86;
   control.screenSpacePanning = true;
   control.minDistance = .78;
+  control.enableDamping = false;
+  // Own desktop right-button panning instead of OrbitControls' mouse state.
+  control.mouseButtons.RIGHT = -1;
+  const canvas = renderer.domElement;
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  let rightPan = null;
+  function stopRightPan(e) {
+    if (!rightPan || (e && e.pointerId != null && e.pointerId !== rightPan.id)) return;
+    const id = rightPan.id;
+    rightPan = null;
+    try { if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id); } catch (_) {}
+  }
+  canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 2) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    stopRightPan();
+    rightPan = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  }, true);
+  window.addEventListener('pointermove', e => {
+    if (!rightPan || e.pointerId !== rightPan.id) return;
+    if (!(e.buttons & 2)) { stopRightPan(e); return; }
+    e.preventDefault();
+    const dx = e.clientX - rightPan.x, dy = e.clientY - rightPan.y;
+    rightPan.x = e.clientX; rightPan.y = e.clientY;
+    camera.updateMatrixWorld();
+    const scale = 2 * camera.position.distanceTo(control.target) *
+      Math.tan(T.MathUtils.degToRad(camera.fov / 2)) / Math.max(1, host.clientHeight);
+    const offset = new T.Vector3();
+    offset.addScaledVector(new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), -dx * scale * .48);
+    offset.addScaledVector(new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), dy * scale * .48);
+    camera.position.add(offset); control.target.add(offset);
+    control.update(); request();
+  }, { capture: true, passive: false });
+  window.addEventListener('pointerup', stopRightPan, true);
+  window.addEventListener('pointercancel', stopRightPan, true);
+  window.addEventListener('mouseup', e => { if (e.button === 2 || !(e.buttons & 2)) stopRightPan(); }, true);
+  canvas.addEventListener('lostpointercapture', stopRightPan);
+  window.addEventListener('blur', () => stopRightPan());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopRightPan(); });
   let root, frame, stoneURL, stoneReady, last;
   let walls = [], pending = false;
   let sceneKey, fitKey;
@@ -53,20 +94,30 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   const ceiling = color(0xe7e0d4, .95);
   const floor = color(0x9e795c, .66);
   const graphite = color(0x292c2a, .44, .28);
+  const blackTrim = color(0x080808, .95, 0);
   const lower = color(0x8f6446, .52);
   const upper = color(0xada18c, .61);
   const walnut = color(0x645039, .53);
   const dining = color(0xb18455, .52);
   const backsplash = color(0xc1b39e, .77);
   const diffuser = new T.MeshBasicMaterial({ color: 0xffdeb0, toneMapped: false });
+  const ledDiffuser = new T.MeshBasicMaterial({ color: 0xfff1e4, toneMapped: false });
   const glass = new T.MeshPhysicalMaterial({ color: 0xb4d8e8, metalness: .18, roughness: .10,
     transparent: true, opacity: .075, depthWrite: false, clearcoat: 1, side: T.DoubleSide });
-  const hob = new T.MeshPhysicalMaterial({ color: 0x17191b, metalness: .25, roughness: .16,
-    clearcoat: .75, clearcoatRoughness: .13 });
-  const burner = color(0x667078, .55, .35);
+  const hob = color(0x080808, 1, 0);
+  const burner = color(0x484848, 1, 0);
+  for (const material of [hob, burner]) {
+    material.envMapIntensity = 0;
+    material.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <lights_fragment_end>',
+        '#include <lights_fragment_end>\nreflectedLight.directSpecular = vec3(0.0); reflectedLight.indirectSpecular = vec3(0.0);'
+      );
+    };
+  }
   const steel = color(0xc6cac9, .27, .84);
-  const sharedMaterials = new Set([floor, plaster, ceiling, graphite, lower, upper, walnut,
-    backsplash, diffuser, glass, hob, burner, steel, stone, dining]);
+  const sharedMaterials = new Set([floor, plaster, ceiling, graphite, blackTrim, lower, upper, walnut,
+    backsplash, diffuser, ledDiffuser, glass, hob, burner, steel, stone, dining]);
 
   scene.add(new T.HemisphereLight(0xf0f3ff, 0x827760, .44));
   const bounce = new T.DirectionalLight(0xffe7cc, .27);
@@ -180,6 +231,29 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
           uv.setXY(i, pos.getX(i) + .5, across + .5);
         }
       } else if (obj.material.name === 'Paint') obj.material = upper;
+    });
+    // Replace only the tabletop; preserve the original wooden legs and chair finishes.
+    const table = fixtures.get('DiningTable');
+    table.updateMatrixWorld(true);
+    const tableBounds = new T.Box3().setFromObject(table);
+    const tableHeight = tableBounds.max.y - tableBounds.min.y;
+    table.traverse(obj => {
+      if (!obj.isMesh) return;
+      const bounds = new T.Box3().setFromObject(obj);
+      const size = bounds.getSize(new T.Vector3());
+      if (bounds.max.y < tableBounds.max.y - .025 || size.y > tableHeight * .22 ||
+          size.x < .35 || size.z < .35) return;
+      const geo = obj.geometry.clone();
+      const pos = geo.attributes.position;
+      const uv = new T.BufferAttribute(new Float32Array(pos.count * 2), 2);
+      const p = new T.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        p.fromBufferAttribute(pos, i).applyMatrix4(obj.matrixWorld);
+        uv.setXY(i, p.x - tableBounds.min.x, p.z - tableBounds.min.z);
+      }
+      geo.setAttribute('uv', uv);
+      obj.geometry = geo;
+      obj.material = stone;
     });
   });
 
@@ -295,6 +369,19 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   function box(parent, mat, x, y, z, w, d, h, cast = true) {
     if (w > .0002 && d > .0002 && h > .0002) return mesh(parent, new T.BoxGeometry(w, d, h), mat, x, y, z, cast);
   }
+  // Continuous neutral-white 4000K-style LED strip with overlapping, broad point-light wash.
+  function underCabinetLed(parent, from, to, bottom) {
+    const span = to - from;
+    if (span <= .08) return;
+    box(parent, ledDiffuser, (from + to) / 2, .231, bottom - .040, span, .012, .003, false);
+    const count = Math.max(3, Math.ceil(span / .42));
+    for (let i = 0; i < count; i++) {
+      const x = from + (i + .5) * span / count;
+      const light = new T.PointLight(0xfff1e4, .72, 1.7, 2);
+      light.position.set(x, .23, bottom - .065);
+      parent.add(light);
+    }
+  }
   function plane(parent, mat, x, y, z, w, h) {
     return mesh(parent, new T.PlaneGeometry(w, h), mat, x, y, z, false);
   }
@@ -375,28 +462,30 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     }).catch(() => request());
   }
 
-  function roomShell(room, w, d, end, leftReturn, enclosedReturns) {
-    const H = 2.72, L = leftReturn ? -.08 : -.48;
-    const R = w + (enclosedReturns ? .08 : .88), F = end + 2.8;
-    const width = R - L, length = F + .16, center = (R + L) / 2;
+  function roomShell(room, w, d, end, leftReturn, enclosedReturns, cfg) {
+    const leftPanel = cfg.wallRuns.find(([a,b]) => a[0] === 0 && b[0] === 0);
+    const rightPanel = cfg.wallRuns.find(([a,b]) => a[0] === cfg.w && b[0] === cfg.w);
+    const H = Math.max(2.72, .90 + (cfg.wallRuns.length ? cfg.wallHeight/1000 : 0) + .12), L = leftReturn || leftPanel ? -.08 : -.48;
+    const R = w + (enclosedReturns || (cfg.form === 'L' && cfg.rightWing) || rightPanel ? .08 : .88), F = end + 2.8;
+    const width = R - L, length = F + .16, center = (R + L) / 2, roomMidY = (F-.16)/2;
     // Solid rear wall; the window is on the left side of the kitchen.
     const lo = Math.min(1.20, Math.max(.99, d + .3)), hi = 2.38;
     const pr = new T.Group();
     room.add(pr);
-    walls.push({ group: pr, axis: 'y', value: .16, sign: 1 });
-    box(pr, plaster, center, -.105, H/2, width, .21, H);
-    const windowStart = Math.max(.48, leftReturn + .22);
+    walls.push({ group: pr, axis: 'y', value: 0, sign: 1 });
+    box(pr, plaster, center, -.1045, H/2, width, .21, H);
+    const windowStart = Math.max(.48, leftReturn + .22, leftPanel ? Math.max(...leftPanel.map(p=>p[1]))/1000+.22 : 0);
     const windowEnd = Math.min(F-.38, windowStart+2.05);
     const ww = windowEnd-windowStart, wy = (windowStart+windowEnd)/2;
     const side = new T.Group();
     room.add(side);
     walls.push({ group: side, axis: 'x', value: L-.07, sign: -1 });
     const sideWall = (y,z,len,h) => box(side,plaster,L,y,z,.16,len,h);
-    sideWall(F/2-.04,lo/2,length,lo);
-    sideWall(F/2-.04,(hi+H)/2,length,H-hi);
-    sideWall((windowStart-.16)/2,(lo+hi)/2,windowStart+.16,hi-lo);
-    sideWall((windowEnd+F)/2,(lo+hi)/2,F-windowEnd,hi-lo);
-    box(side,upper,L+.085,F/2-.04,.045,.016,length,.09);
+    sideWall(roomMidY,lo/2,length,lo);
+    sideWall(roomMidY,(hi+H)/2,length,H-hi);
+    sideWall((windowStart-.16)/2,(lo+hi)/2,windowStart+.16+.002,hi-lo+.002);
+    sideWall((windowEnd+F)/2,(lo+hi)/2,F-windowEnd+.002,hi-lo+.002);
+    box(side,upper,L+.085,roomMidY,.045,.016,length,.09);
     const window = new T.Group();
     window.position.set(L,wy,0);
     window.rotation.z = -Math.PI/2;
@@ -429,17 +518,17 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     const rightWall = new T.Group();
     room.add(rightWall);
     walls.push({ group:rightWall,axis:'x',value:R+.07,sign:1 });
-    box(rightWall,plaster,R,F/2-.04,H/2,.16,length,H,false);
-    box(rightWall,upper,R-.085,F/2-.04,.045,.016,length,.09);
+    box(rightWall,plaster,R,roomMidY,H/2,.16,length,H,false);
+    box(rightWall,upper,R-.085,roomMidY,.045,.016,length,.09);
     const roof = new T.Group();
     room.add(roof);
     walls.push({ group: roof, axis: 'z', value: H+.01, sign: 1 });
-    box(roof, ceiling, center, F/2-.04, H, width, length, .11, false);
+    box(roof, ceiling, center, roomMidY, H, width, length, .11, false);
     for (const x of [w*.24, w*.64, w+.41]) {
       box(roof, graphite, x, .92, H-.057, .116, .114, .012, false);
       box(roof, diffuser, x, .92, H-.064, .071, .069, .003, false);
     }
-    const ground = plane(room, floor, center, F/2-.04, 0, width, length);
+    const ground = plane(room, floor, center, roomMidY, 0, width, length);
     ground.receiveShadow = true;
     const uvFloor = ground.geometry.attributes.uv;
     for (let i=0; i<uvFloor.count; i++) uvFloor.setXY(i, uvFloor.getX(i) * width / 2.05, uvFloor.getY(i) * length / 2.05);
@@ -471,7 +560,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       const horizontal = run.main, sign = run.side === 'right' ? -1 : 1;
       const x = horizontal ? center : run.centerX + sign*(run.depth/2-.065);
       const y = horizontal ? run.centerY+run.depth/2-.065 : center;
-      box(room, graphite, x, y, .045, horizontal ? length : .031, horizontal ? .031 : length, .090);
+      box(room, blackTrim, x, y, .045, horizontal ? length : .031, horizontal ? .031 : length, .090);
       const contact = plane(room, occlusion, x, y, .001, horizontal ? length+.22 : .58, horizontal ? .58 : length+.22);
       contact.renderOrder = 1;
     }
@@ -484,16 +573,16 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       guide.rotation.z = main ? 0 : left ? -Math.PI/2 : Math.PI/2;
       room.add(guide);
       for (const side of [-1, 1]) {
-        box(guide, walnut, side*(a/2-.009), 0, .095+cabinetHeight/2, .018, b, cabinetHeight);
+        box(guide, walnut, side*(a/2-.009), 0, .095+cabinetHeight/2, .018, Math.max(.04,b-.050), cabinetHeight);
       }
       box(guide, walnut, 0, -b/2+.009, .095+cabinetHeight/2, a-.035, .018, cabinetHeight);
-      box(guide, walnut, 0, 0, .105, a-.035, b, .018);
+      box(guide, walnut, 0, 0, .105, a-.035, Math.max(.04,b-.050), .018);
       const blind = m.corner ? Math.min(a-.09, (m.corner === 'left' ? cfg.a : cfg.b)/1000) : 0;
       const faceW = a - blind, faceX = m.corner === 'left' ? blind/2 : m.corner === 'right' ? -blind/2 : 0;
       const hobAlong = cooker && (main ? cooker.x+cooker.bw/2 : cooker.y+cooker.bh/2);
       const ovenHere = m === showOven || (cooker && !m.corner && m.width >= 590 && b > .45 &&
         cooker.zone === (main ? 'main' : run.side) && hobAlong >= m.start && hobAlong < m.start+m.width);
-      const faceY = b/2+.008;
+      const faceY = b/2-.011;
       const faceZ = .095+cabinetHeight/2;
       if (ovenHere) {
         const ovenW = Math.min(.60, faceW);
@@ -501,68 +590,112 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         const shelf = topBase-.018-ovenHeight;
         fixture(guide, 'Oven', faceX, faceY+.002, shelf+ovenHeight/2, 0, [ovenW/.60, 1, ovenHeight/.595]);
         const panelHeight = shelf-.095;
-        box(guide, lower, faceX, faceY, .095+panelHeight/2, faceW-.004, .025, panelHeight-.003);
-        box(guide, lower, faceX, faceY, topBase-.008, faceW-.004, .025, .014);
+        box(guide, lower, faceX, faceY, .095+panelHeight/2, faceW-.003, .025, panelHeight-.003);
+        box(guide, lower, faceX, faceY, topBase-.008, faceW-.003, .025, .014);
         for (const side of [-1, 1]) {
           box(guide, lower, faceX+side*(faceW+ovenW)/4, faceY, faceZ, (faceW-ovenW)/2-.002, .025, cabinetHeight-.003);
         }
-      } else if (!fixture(guide, m.drawer ? 'DrawerBank' : 'LowerDoor', faceX, faceY, faceZ, 0,
-        [faceW/.60, 1, cabinetHeight/.72])) {
-        box(guide, lower, faceX, faceY, faceZ, faceW-.005, .023, cabinetHeight-.004);
+      } else {
+        const bottom = .095, rail = .028, frontTop = topBase-rail;
+        box(guide, blackTrim, faceX, faceY-.012, topBase-rail/2, faceW-.003, .022, rail);
+        if (m.drawer) {
+          const gap = .025, h = (frontTop-bottom-2*gap)/3;
+          for(let i=0;i<3;i++){
+            const z=bottom+h/2+i*(h+gap);
+            box(guide, lower, faceX, faceY, z, faceW-.003, .022, h-.002);
+            if(i<2) box(guide, blackTrim, faceX, faceY-.012, z+h/2+gap/2, faceW-.003, .022, gap);
+          }
+        } else {
+          box(guide, lower, faceX, faceY, (frontTop+bottom)/2, faceW-.004, .022, frontTop-bottom-.003);
+        }
+        // The blind part of a U-kitchen corner module is closed with a matching lower-front insert.
+        if (m.corner && blind > .02) {
+          const fillerX = m.corner === 'left' ? -faceW/2 : faceW/2;
+          box(guide, lower, fillerX, faceY, faceZ, blind-.004, .025, cabinetHeight-.003);
+        }
       }
     }
 
-    // Wall cupboards leave the glazing open. Their reveals and shelf align to the kitchen wall.
-    const upperStart = .12;
+    // Close residual module-fit gaps with full-height inserts in the lower-front colour.
+    for (const run of runs(cfg)) {
+      const occupied = modules.filter(m => m.run === run).sort((a,b) => a.start-b.start);
+      const gaps = [];
+      let cursor = run.start;
+      for (const m of occupied) {
+        if (m.start - cursor > 18) gaps.push([cursor, m.start]);
+        cursor = Math.max(cursor, m.start + m.width);
+      }
+      if (run.start + run.length - cursor > 18) gaps.push([cursor, run.start + run.length]);
+      for (const [from, to] of gaps) {
+        const horizontal = !!run.main;
+        const along = (from + to) / 2000;
+        const filler = new T.Group();
+        filler.position.set(horizontal ? along : run.centerX, horizontal ? run.centerY : along, 0);
+        filler.rotation.z = horizontal ? 0 : run.side === 'left' ? -Math.PI/2 : Math.PI/2;
+        room.add(filler);
+        box(filler, lower, 0, run.depth/2-.011, .095+cabinetHeight/2,
+          (to-from)/1000-.004, .025, cabinetHeight-.003);
+      }
+    }
+
+    // Wall cupboards leave the glazing open. Their reveals align to the kitchen wall.
+    const upperStart = 0;
     const upperWidth = w-upperStart;
-    const height = .72, topUpper = 2.46, bottom = topUpper-height;
+    const height = .72;
+    const bottom = cfg.wallRuns.length ? top + cfg.wallHeight/1000 : 1.74;
+    const topUpper = bottom + height;
     if (upperWidth > .36) {
       const count = Math.max(1, Math.round(upperWidth/.55));
       const panelW = upperWidth/count;
       box(room, upper, (upperStart+w)/2, .158, bottom+height/2, upperWidth, .316, height);
-      for (let i = 0; i < count; i++) fixture(room, 'UpperDoor', upperStart+(i+.5)*panelW,.323,bottom+height/2,
-        0,[panelW/.60,1,1]);
+      for (let i = 0; i < count; i++) box(room, upper, upperStart+(i+.5)*panelW,.327,bottom+height/2,panelW-.003,.022,height);
       box(room, walnut, (upperStart+w)/2, .152, bottom-.019, upperWidth, .31, .038);
-      box(room, diffuser, (upperStart+w)/2, .231, bottom-.040, upperWidth-.075, .012, .003, false);
-      const countLights = Math.min(5, Math.ceil(upperWidth/.42));
-      for (let i=0; i<countLights; i++) {
-        const x = upperStart+(i+.5)*upperWidth/countLights;
-        const light = new T.SpotLight(0xffc786, 1.42, 1.55, 1.08, .97, 2);
-        light.position.set(x, .23, bottom-.06);
-        light.target.position.set(x, .20, top-.02);
-        room.add(light, light.target);
-      }
-      const ledge = Math.max(top+.24, 1.38);
-      if (ledge < bottom-.13 && upperWidth>.64) {
-        box(room, walnut, (upperStart+w)/2, .085, ledge, upperWidth-.06, .173, .027);
-        fixture(room, 'Books', w-.22, .10, ledge+.014);
-        fixture(room, 'Ceramics', upperStart+.22, .105, ledge+.014, 0, [.78,.78,.78]);
+      underCabinetLed(room, upperStart + .038, upperStart + upperWidth - .038, bottom);
+    }
+    // Continue the upper cabinets along the right return, up to the tall unit.
+    const rightRun = runs(cfg).find(run => run.side === 'right');
+    if (rightRun) {
+      const start = Math.max(.33, rightRun.start/1000);
+      const finish = (rightRun.start+rightRun.length)/1000;
+      const span = finish-start;
+      if (span > .10) {
+        const g = new T.Group();
+        g.position.set(w,0,0);
+        g.rotation.z = Math.PI/2;
+        room.add(g);
+        const count = Math.max(1,Math.round(span/.55)), pw = span/count;
+        box(g,upper,(start+finish)/2,.158,bottom+height/2,span,.316,height);
+        for(let i=0;i<count;i++) box(g,upper,start+(i+.5)*pw,.327,bottom+height/2,pw-.003,.022,height);
+        box(g,walnut,(start+finish)/2,.152,bottom-.019,span,.31,.038);
+        underCabinetLed(g, start + .038, finish - .038, bottom);
       }
     }
-    if (cfg.form !== 'U' || w >= 1.44) tallUnit(room, cfg);
-    box(room, backsplash, w/2, .006, 2.58, cfg.form === 'U' ? w : w+.84, .02, .11);
-    const free = modules.filter(m => m.run.main && !m.corner && m.width >= 430)
-      .map(m => (m.start+m.width/2)/1000)
-      .filter(x => cfg.items.every(item => x+.22<item.x/1000 || x-.22>(item.x+item.bw)/1000 || item.y/1000>.29));
-    if (free.length && d>.34) fixture(room, 'WorktopDecor', free.at(-1), .215, top, -.08);
-    if (free.length > 1 && d>.42) prop(room, 'plant', free[0], .14, top, .29, -.25);
+    if (cfg.form !== 'U' || w >= 1.44) tallUnit(room, cfg, topUpper);
+    box(room, backsplash, w/2, .006, 2.58, w, .02, .11);
   }
 
-  function tallUnit(room, cfg) {
+  function tallUnit(room, cfg, topUpper = 2.46) {
     const width = cfg.w/1000;
     const unit = new T.Group();
-    if (cfg.form === 'U') {
-      // Beyond the return, with the doors facing the kitchen aisle.
-      unit.position.set(width-.016, cfg.j/1000+.405, 0);
+    const rightPanel = cfg.wallRuns.find(([a,b]) => a[0] === cfg.w && b[0] === cfg.w);
+    const rightRun = runs(cfg).find(run => run.side === 'right');
+    // A right wall panel replaces the tall unit on straight and left-return kitchens.
+    if (rightPanel && !rightRun) return;
+    if (rightRun || rightPanel) {
+      // Keep the tall cabinet inside the right wall, beyond the worktop/panel.
+      const end = Math.max(rightRun ? (rightRun.start+rightRun.length)/1000 : cfg.d/1000,
+        rightPanel ? Math.max(...rightPanel.map(p=>p[1]))/1000 : 0);
+      unit.position.set(width+.0225, end+.36, 0);
       unit.rotation.z = Math.PI/2;
     } else {
-      unit.position.x = width+.465;
+      unit.position.x = width+.36;
     }
     room.add(unit);
-    for (const x of [-.363, .363]) box(unit, walnut, x, .295, 1.27, .031, .62, 2.54);
-    box(unit, upper, 0, .288, 2.33, .70, .598, .42);
-    fixture(unit, 'UpperDoor', 0, .596, 2.33, 0, [.70/.60,1,.42/.72]);
-    if (!fixture(unit, 'Fridge', 0, .308, 0)) box(unit, steel, 0, .308, 1.05, .672, .60, 2.10);
+    const h=topUpper, base=.095, split=h-.365, depth=cfg.d/1000, face=depth-.011;
+    box(unit, walnut, 0, (depth-.045)/2, (h+base)/2, .714, depth-.045, h-base);
+    box(unit, blackTrim, 0, (depth-.065)/2, .045, .714, depth-.065, .09);
+    box(unit, lower, 0, face, (base+split)/2, .717, .022, split-base-.003);
+    box(unit, upper, 0, face, (split+h)/2, .717, .022, h-split-.003);
   }
 
   function backPanel(room, from, to, bottom, top, thickness) {
@@ -625,15 +758,14 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     const right = enclosedReturns || cfg.form === 'L' && cfg.rightWing;
     const leftReturn = left ? cfg.h/1000 : 0;
     const topBase = Math.max(.60, .90-cfg.thickness/1000), top = topBase+cfg.thickness/1000;
-    const roof = roomShell(root, width, depth, end, leftReturn, enclosedReturns);
+    const roof = roomShell(root, width, depth, end, leftReturn, enclosedReturns, cfg);
     cabinetry(root, cfg, top, topBase);
     worktop(root, points, cfg, top, topBase);
     if (width >= 2.3 && end < 4.1) {
       const x = width*(enclosedReturns ? .50 : .29), y = end+(enclosedReturns ? 1.85 : 1.46);
       fixture(root, 'DiningTable', x, y, 0);
-      fixture(root, 'DiningChair', x-.64, y+.045, 0, -Math.PI/2);
-      fixture(root, 'DiningChair', x+.36, y+.53, 0, Math.PI);
-      fixture(root, 'Ceramics', x-.07, y+.058, .745, -.45);
+      fixture(root, 'DiningChair', x-.64, y, 0, -Math.PI/2);
+      fixture(root, 'DiningChair', x, y+.53, 0, Math.PI);
       if (!enclosedReturns) {
         fixture(roof, 'Pendant', x-.33, y, 1.89);
         fixture(roof, 'Pendant', x+.32, y, 1.89);
