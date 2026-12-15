@@ -644,6 +644,8 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     const unit = new T.Group();
     const rightPanel = cfg.wallRuns.find(([a,b]) => a[0] === cfg.w && b[0] === cfg.w);
     const rightRun = runs(cfg).find(run => run.side === 'right');
+    // A right wall panel replaces the tall unit on straight and left-return kitchens.
+    if (rightPanel && !rightRun) return;
     if (rightRun || rightPanel) {
       // Keep the tall cabinet inside the right wall, beyond the worktop/panel.
       const end = Math.max(rightRun ? (rightRun.start+rightRun.length)/1000 : cfg.d/1000,
