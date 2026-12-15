@@ -659,18 +659,22 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       const finish = (run.start+run.length)/1000;
       const span = finish-start;
       if (span <= .10) return;
+      const leftSide = side === 'left';
+      const localStart = leftSide ? 0 : start;
+      const localFinish = leftSide ? span : finish;
       const g = new T.Group();
-      g.position.set(side === 'left' ? 0 : w, 0, 0);
-      g.rotation.z = side === 'left' ? -Math.PI/2 : Math.PI/2;
+      // Reverse the local length axis on the left so the cabinets extend into the room.
+      g.position.set(leftSide ? 0 : w, leftSide ? finish : 0, 0);
+      g.rotation.z = leftSide ? -Math.PI/2 : Math.PI/2;
       room.add(g);
       const count = Math.max(1, Math.round(span/.55)), pw = span/count;
       // Continuous carcass with individually separated matching door fronts.
-      box(g, upper, (start+finish)/2, .158, bottom+height/2, span, .316, height);
+      box(g, upper, (localStart+localFinish)/2, .158, bottom+height/2, span, .316, height);
       for (let i=0; i<count; i++) {
-        box(g, upper, start+(i+.5)*pw, .327, bottom+height/2, pw-.003, .022, height);
+        box(g, upper, localStart+(i+.5)*pw, .327, bottom+height/2, pw-.003, .022, height);
       }
-      box(g, walnut, (start+finish)/2, .152, bottom-.019, span, .31, .038);
-      underCabinetLed(g, start+.038, finish-.038, bottom);
+      box(g, walnut, (localStart+localFinish)/2, .152, bottom-.019, span, .31, .038);
+      underCabinetLed(g, localStart+.038, localFinish-.038, bottom);
     }
     for (const side of ['left', 'right']) {
       const run = runs(cfg).find(item => item.side === side);
