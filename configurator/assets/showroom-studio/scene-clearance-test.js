@@ -559,13 +559,33 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     const clearance = .600, trim = .038;
     const hasBackPanel = cfg.wallRuns.some(([a, b]) => a[1] === 0 && b[1] === 0);
     if (!hasBackPanel) box(room, backsplash, w/2, .007, top+clearance/2, w, .013, clearance);
-    for (const run of runs(cfg)) {
-      const length = run.length/1000;
-      const center = (run.start+run.length/2)/1000;
-      const horizontal = run.main, sign = run.side === 'right' ? -1 : 1;
-      const x = horizontal ? center : run.centerX + sign*(run.depth/2-.065);
-      const y = horizontal ? run.centerY+run.depth/2-.065 : center;
-      box(room, blackTrim, x, y, .045, horizontal ? length : .031, horizontal ? .031 : length, .090);
+    const baseRuns = runs(cfg);
+    const rail = .031, plinthH = .095;
+    const front = r => (r.main ? r.centerY : r.centerX) +
+      (r.side === 'right' ? -1 : 1)*(r.depth/2-.065);
+    const mainRun = baseRuns.find(r => r.main);
+    const wing = baseRuns.find(r => !r.main);
+    for (const run of baseRuns) {
+      const horizontal = run.main, right = run.side === 'right';
+      let start = run.start/1000, end = (run.start+run.length)/1000;
+      // Butt the shorter rail against the visible face of the continuous one.
+      if (horizontal && cfg.form === 'L' && wing) {
+        if (wing.side === 'left') start = front(wing)+rail/2;
+        else end = front(wing)-rail/2;
+      }
+      if (!horizontal && cfg.form === 'U') start = front(mainRun)+rail/2;
+      const length = end-start, center = (start+end)/2;
+      if (length <= 0) continue;
+      const x = horizontal ? center : front(run);
+      const y = horizontal ? front(run) : center;
+      box(room, blackTrim, x, y, plinthH/2, horizontal ? length : rail, horizontal ? rail : length, plinthH);
+      if (!horizontal) {
+        // Return under the exposed end panel, recessed from its edge.
+        const back = run.centerX + (right ? 1 : -1)*run.depth/2;
+        const inside = x + (right ? 1 : -1)*rail/2;
+        box(room, blackTrim, (back+inside)/2, end-.045, plinthH/2,
+          Math.abs(inside-back), rail, plinthH);
+      }
       const contact = plane(room, occlusion, x, y, .001, horizontal ? length+.22 : .58, horizontal ? .58 : length+.22);
       contact.renderOrder = 1;
     }
