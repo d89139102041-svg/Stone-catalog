@@ -376,7 +376,7 @@ function catalog(){
     const code=document.createElement('strong');code.textContent=m.code;const name=document.createElement('span');name.textContent=m.name||'Название не указано';b.append(img,code,name);
     const hover=$('stoneHover');const show=()=>{previewSrc(hover.querySelector('img'),m.thumb,stonePreview(m));hover.querySelector('div').textContent=b.title;const r=b.getBoundingClientRect();hover.style.left=Math.max(4,Math.min(innerWidth-Math.min(340,innerWidth*.85)-8,r.right+8))+'px';hover.style.top=Math.max(4,Math.min(innerHeight-260,r.top))+'px';hover.hidden=false;};
     b.onmouseenter=show;b.onfocus=show;b.onmouseleave=b.onblur=()=>hover.hidden=true;
-    b.onclick=(event)=>{event.preventDefault();hover.hidden=true;const changed=mat.type!==m.type;mat=m;if(changed)materialMount(true);for(const card of $('catalog').querySelectorAll('.swatch')){const selected=card===b;card.classList.toggle('selected',selected);card.setAttribute('aria-pressed',String(selected));}loadStone(m);if(!m.loaded)draw();};nodes.push(b);
+    b.onclick=(event)=>{event.preventDefault();hover.hidden=true;const changed=mat.type!==m.type;mat=m;if(changed)materialMount(true);for(const card of $('catalog').querySelectorAll('.swatch')){const selected=card===b;card.classList.toggle('selected',selected);card.setAttribute('aria-pressed',String(selected));}loadStone(m);if(!m.loaded)draw();if(matchMedia('(min-width:761px)').matches)catalog.chosenSearch=$('search').value.trim();};nodes.push(b);
   }if(!nodes.length){const empty=document.createElement('p');empty.className='seriesTitle';empty.textContent='Материалы не найдены. Измените поиск или серию.';nodes.push(empty);}$('catalog').replaceChildren(...nodes);
 }
 $('seriesFilter').onchange=()=>{seriesFilter=$('seriesFilter').value;$('search').value='';catalog();};
@@ -1109,13 +1109,25 @@ function draw(){
   $('drawing').innerHTML=out; if(!mat.loaded){$('pdf').disabled=true;$('save').disabled=true; $('print').disabled=true;} syncOrbitView(p,{w,d,h,a,j,b,thickness,form,category:cat,rightWing:rightWing(),maxX,maxY:H,texture:mat.texture,loaded:mat.loaded,tileW,tileH,wallRuns,wallHeight,wallThick,cabinetPlan,items:placed.map(v=>({...v,model:v.prefix==='hob'?null:effectiveSinkModel(v.prefix),vessel:v.prefix!=='hob'&&vessel(v.prefix),vesselHeight:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).height_mm:0,vesselId:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).id:null,finish:$(v.prefix+'Finish')?.value,under:!!$(v.prefix+'Under')?.checked,vFinish:$(v.prefix+'VFinish')?.value,hobType:$('hobType')?.value}))});
 }
 
-$('search').oninput=catalog;
+$('search').oninput=()=>{catalog.chosenSearch='';catalog();};
 $('search').addEventListener('search',catalog);
 $('search').addEventListener('compositionend',catalog);
 const materialTools=$('materialTools');
 function closeMaterialTools(){if(materialTools?.open)materialTools.open=false;}
 /* Keep the compact search menu from floating over the drawing while browsing materials. */
 function closeMaterialToolsOnBrowse(e){if($('search').value.trim()||materialTools?.contains(e.target)||materialTools?.contains(document.activeElement)||$('catalog').contains(e.target)||document.querySelector('#mu-stone')?.contains(e.target)||e.target===document.querySelector('.mu-body'))return;closeMaterialTools();}
+function resetChosenDesktopSearch(e){
+  if(!matchMedia('(min-width:761px)').matches||document.body.classList.contains('mobileUxActive'))return;
+  const input=$('search'),query=input.value.trim();
+  if(!query||catalog.chosenSearch!==query)return;
+  if(e.type==='click'&&(materialTools?.contains(e.target)||e.target.closest?.('#catalog .swatch')))return;
+  if(e.type==='wheel'&&materialTools?.contains(e.target))return;
+  catalog.chosenSearch='';input.value='';if(document.activeElement===input)input.blur();
+  $('stoneHover').hidden=true;catalog();closeMaterialTools();
+}
+document.addEventListener('click',resetChosenDesktopSearch);
+document.addEventListener('scroll',resetChosenDesktopSearch,true);
+window.addEventListener('wheel',resetChosenDesktopSearch,{passive:true});
 document.addEventListener('scroll',closeMaterialToolsOnBrowse,true);
 window.addEventListener('wheel',closeMaterialToolsOnBrowse,{passive:true});
 window.addEventListener('touchmove',closeMaterialToolsOnBrowse,{passive:true});
