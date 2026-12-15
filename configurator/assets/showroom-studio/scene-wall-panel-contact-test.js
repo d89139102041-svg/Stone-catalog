@@ -100,7 +100,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   const walnut = color(0x645039, .53);
   const dining = color(0xb18455, .52);
   const backsplash = color(0xc1b39e, .77);
-  const diffuser = new T.MeshBasicMaterial({ color: 0xffdeb0, toneMapped: false });
+  const diffuser = new T.MeshBasicMaterial({ color: 0xfff1e4, toneMapped: false });
   const glass = new T.MeshPhysicalMaterial({ color: 0xb4d8e8, metalness: .18, roughness: .10,
     transparent: true, opacity: .075, depthWrite: false, clearcoat: 1, side: T.DoubleSide });
   const hob = color(0x080808, 1, 0);
@@ -368,6 +368,19 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   function box(parent, mat, x, y, z, w, d, h, cast = true) {
     if (w > .0002 && d > .0002 && h > .0002) return mesh(parent, new T.BoxGeometry(w, d, h), mat, x, y, z, cast);
   }
+  // Continuous neutral-white 4000K-style LED strip with overlapping, broad point-light wash.
+  function underCabinetLed(parent, from, to, bottom) {
+    const span = to - from;
+    if (span <= .08) return;
+    box(parent, diffuser, (from + to) / 2, .231, bottom - .040, span, .012, .003, false);
+    const count = Math.max(3, Math.ceil(span / .42));
+    for (let i = 0; i < count; i++) {
+      const x = from + (i + .5) * span / count;
+      const light = new T.PointLight(0xfff1e4, .72, 1.7, 2);
+      light.position.set(x, .23, bottom - .065);
+      parent.add(light);
+    }
+  }
   function plane(parent, mat, x, y, z, w, h) {
     return mesh(parent, new T.PlaneGeometry(w, h), mat, x, y, z, false);
   }
@@ -609,15 +622,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       box(room, upper, (upperStart+w)/2, .158, bottom+height/2, upperWidth, .316, height);
       for (let i = 0; i < count; i++) box(room, upper, upperStart+(i+.5)*panelW,.327,bottom+height/2,panelW-.003,.022,height);
       box(room, walnut, (upperStart+w)/2, .152, bottom-.019, upperWidth, .31, .038);
-      box(room, diffuser, (upperStart+w)/2, .231, bottom-.040, upperWidth-.075, .012, .003, false);
-      const countLights = Math.min(5, Math.ceil(upperWidth/.42));
-      for (let i=0; i<countLights; i++) {
-        const x = upperStart+(i+.5)*upperWidth/countLights;
-        const light = new T.SpotLight(0xffc786, 1.42, 1.55, 1.08, .97, 2);
-        light.position.set(x, .23, bottom-.06);
-        light.target.position.set(x, .20, top-.02);
-        room.add(light, light.target);
-      }
+      underCabinetLed(room, upperStart + .038, upperStart + upperWidth - .038, bottom);
     }
     // Continue the upper cabinets along the right return, up to the tall unit.
     const rightRun = runs(cfg).find(run => run.side === 'right');
@@ -634,7 +639,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         box(g,upper,(start+finish)/2,.158,bottom+height/2,span,.316,height);
         for(let i=0;i<count;i++) box(g,upper,start+(i+.5)*pw,.327,bottom+height/2,pw-.003,.022,height);
         box(g,walnut,(start+finish)/2,.152,bottom-.019,span,.31,.038);
-        box(g,diffuser,(start+finish)/2,.231,bottom-.040,Math.max(.01,span-.075),.012,.003,false);
+        underCabinetLed(g, start + .038, finish - .038, bottom);
       }
     }
     if (cfg.form !== 'U' || w >= 1.44) tallUnit(room, cfg, topUpper);
