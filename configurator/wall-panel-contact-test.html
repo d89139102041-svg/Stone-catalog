@@ -582,7 +582,16 @@ function materialMount(force=false){
   if(thicknessMaterialType!==mat.type){
     thicknessMaterialType=mat.type;
     if($('thickness')) $('thickness').value=q?20:24;
+    if($('wallThick')) $('wallThick').value=q?20:12;
     for(const state of Object.values(saved)) delete state.thickness;
+  }
+  const wallThicknessInput=$('wallThick');
+  if(wallThicknessInput){
+    wallThicknessInput.readOnly=q;
+    wallThicknessInput.min=q?'20':'1';
+    wallThicknessInput.max=q?'20':'100';
+    if(q) wallThicknessInput.value=20;
+    wallThicknessInput.title=q?'Для кварцевой стеновой панели используется слэб толщиной 20 мм.':'';
   }
   if($('exportSinks')){$('exportSinks').closest('label').style.display=generic&&!vessel('sink')&&!vessel('sink2')?'none':'';}
   for(const prefix of ['sink','sink2']){
