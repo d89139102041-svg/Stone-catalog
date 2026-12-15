@@ -94,6 +94,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   const ceiling = color(0xe7e0d4, .95);
   const floor = color(0x9e795c, .66);
   const graphite = color(0x292c2a, .44, .28);
+  const blackTrim = color(0x080808, .95, 0);
   const lower = color(0x8f6446, .52);
   const upper = color(0xada18c, .61);
   const walnut = color(0x645039, .53);
@@ -114,7 +115,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     };
   }
   const steel = color(0xc6cac9, .27, .84);
-  const sharedMaterials = new Set([floor, plaster, ceiling, graphite, lower, upper, walnut,
+  const sharedMaterials = new Set([floor, plaster, ceiling, graphite, blackTrim, lower, upper, walnut,
     backsplash, diffuser, glass, hob, burner, steel, stone, dining]);
 
   scene.add(new T.HemisphereLight(0xf0f3ff, 0x827760, .44));
@@ -545,7 +546,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       const horizontal = run.main, sign = run.side === 'right' ? -1 : 1;
       const x = horizontal ? center : run.centerX + sign*(run.depth/2-.065);
       const y = horizontal ? run.centerY+run.depth/2-.065 : center;
-      box(room, graphite, x, y, .045, horizontal ? length : .031, horizontal ? .031 : length, .090);
+      box(room, blackTrim, x, y, .045, horizontal ? length : .031, horizontal ? .031 : length, .090);
       const contact = plane(room, occlusion, x, y, .001, horizontal ? length+.22 : .58, horizontal ? .58 : length+.22);
       contact.renderOrder = 1;
     }
@@ -558,16 +559,16 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       guide.rotation.z = main ? 0 : left ? -Math.PI/2 : Math.PI/2;
       room.add(guide);
       for (const side of [-1, 1]) {
-        box(guide, walnut, side*(a/2-.009), 0, .095+cabinetHeight/2, .018, b, cabinetHeight);
+        box(guide, walnut, side*(a/2-.009), 0, .095+cabinetHeight/2, .018, Math.max(.04,b-.050), cabinetHeight);
       }
       box(guide, walnut, 0, -b/2+.009, .095+cabinetHeight/2, a-.035, .018, cabinetHeight);
-      box(guide, walnut, 0, 0, .105, a-.035, b, .018);
+      box(guide, walnut, 0, 0, .105, a-.035, Math.max(.04,b-.050), .018);
       const blind = m.corner ? Math.min(a-.09, (m.corner === 'left' ? cfg.a : cfg.b)/1000) : 0;
       const faceW = a - blind, faceX = m.corner === 'left' ? blind/2 : m.corner === 'right' ? -blind/2 : 0;
       const hobAlong = cooker && (main ? cooker.x+cooker.bw/2 : cooker.y+cooker.bh/2);
       const ovenHere = m === showOven || (cooker && !m.corner && m.width >= 590 && b > .45 &&
         cooker.zone === (main ? 'main' : run.side) && hobAlong >= m.start && hobAlong < m.start+m.width);
-      const faceY = b/2-.013;
+      const faceY = b/2-.011;
       const faceZ = .095+cabinetHeight/2;
       if (ovenHere) {
         const ovenW = Math.min(.60, faceW);
@@ -575,20 +576,20 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         const shelf = topBase-.018-ovenHeight;
         fixture(guide, 'Oven', faceX, faceY+.002, shelf+ovenHeight/2, 0, [ovenW/.60, 1, ovenHeight/.595]);
         const panelHeight = shelf-.095;
-        box(guide, lower, faceX, faceY, .095+panelHeight/2, faceW-.004, .025, panelHeight-.003);
-        box(guide, lower, faceX, faceY, topBase-.008, faceW-.004, .025, .014);
+        box(guide, lower, faceX, faceY, .095+panelHeight/2, faceW-.003, .025, panelHeight-.003);
+        box(guide, lower, faceX, faceY, topBase-.008, faceW-.003, .025, .014);
         for (const side of [-1, 1]) {
           box(guide, lower, faceX+side*(faceW+ovenW)/4, faceY, faceZ, (faceW-ovenW)/2-.002, .025, cabinetHeight-.003);
         }
       } else {
         const bottom = .095, rail = .028, frontTop = topBase-rail;
-        box(guide, graphite, faceX, faceY-.012, topBase-rail/2, faceW-.004, .022, rail);
+        box(guide, blackTrim, faceX, faceY-.012, topBase-rail/2, faceW-.003, .022, rail);
         if (m.drawer) {
           const gap = .025, h = (frontTop-bottom-2*gap)/3;
           for(let i=0;i<3;i++){
             const z=bottom+h/2+i*(h+gap);
-            box(guide, lower, faceX, faceY, z, faceW-.004, .022, h-.002);
-            if(i<2) box(guide, graphite, faceX, faceY-.012, z+h/2+gap/2, faceW-.004, .022, gap);
+            box(guide, lower, faceX, faceY, z, faceW-.003, .022, h-.002);
+            if(i<2) box(guide, blackTrim, faceX, faceY-.012, z+h/2+gap/2, faceW-.003, .022, gap);
           }
         } else {
           box(guide, lower, faceX, faceY, (frontTop+bottom)/2, faceW-.004, .022, frontTop-bottom-.003);
@@ -604,8 +605,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       const count = Math.max(1, Math.round(upperWidth/.55));
       const panelW = upperWidth/count;
       box(room, upper, (upperStart+w)/2, .158, bottom+height/2, upperWidth, .316, height);
-      for (let i = 0; i < count; i++) fixture(room, 'UpperDoor', upperStart+(i+.5)*panelW,.323,bottom+height/2,
-        0,[panelW/.60,1,1]);
+      for (let i = 0; i < count; i++) box(room, upper, upperStart+(i+.5)*panelW,.327,bottom+height/2,panelW-.003,.022,height);
       box(room, walnut, (upperStart+w)/2, .152, bottom-.019, upperWidth, .31, .038);
       box(room, diffuser, (upperStart+w)/2, .231, bottom-.040, upperWidth-.075, .012, .003, false);
       const countLights = Math.min(5, Math.ceil(upperWidth/.42));
@@ -629,15 +629,14 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       unit.position.set(width-.016, cfg.j/1000+.405, 0);
       unit.rotation.z = Math.PI/2;
     } else {
-      unit.position.x = width+.3785;
+      unit.position.x = width+.36;
     }
     room.add(unit);
-    for (const x of [-.363, .363]) box(unit, walnut, x, .295, 1.27, .031, .62, 2.54);
-    box(unit, walnut, 0, .295, 1.277, .695, .598, 2.35);
-    box(unit, graphite, 0, .29, .045, .695, .53, .09);
-    box(unit, lower, 0, .604, 1.106, .691, .022, 2.018);
-    box(unit, upper, 0, .604, 2.284, .691, .022, .332);
-    box(unit, walnut, 0, .295, 2.50, .695, .62, .08);
+    const h=2.46, base=.095, split=2.095, depth=cfg.d/1000, face=depth-.011;
+    box(unit, walnut, 0, (depth-.045)/2, (h+base)/2, .714, depth-.045, h-base);
+    box(unit, blackTrim, 0, (depth-.065)/2, .045, .714, depth-.065, .09);
+    box(unit, lower, 0, face, (base+split)/2, .717, .022, split-base-.003);
+    box(unit, upper, 0, face, (split+h)/2, .717, .022, h-split-.003);
   }
 
   function backPanel(room, from, to, bottom, top, thickness) {
