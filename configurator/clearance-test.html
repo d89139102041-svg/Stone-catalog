@@ -645,7 +645,7 @@ function draw(){
 
   if(cat!=='k'&&view==='showroom')view='orbit';
   if(cat==='k'&&view==='orbit')view='showroom';
-  buttons('views',cat==='k'?{'showroom':'3D · Интерьер','3d':'Объёмный вид','2d':'Эскиз с размерами'}:{'3d':'Объёмный вид','2d':'Эскиз с размерами','orbit':'3D · Реалистичный вид'},view,v=>{view=v; draw();});
+  buttons('views',cat==='k'?{'3d':'Объёмный вид','2d':'Эскиз с размерами','showroom':'3D · Интерьер'}:{'3d':'Объёмный вид','2d':'Эскиз с размерами','orbit':'3D · Реалистичный вид'},view,v=>{view=v; draw();});
 
   const n=id=>Number($(id)?.value||0);
   const w=n('w'),d=n('d'),h=n('h'),a=n('a'),j=n('j'),b=n('b'),l=n('l'),r=n('r'),f=n('f');
