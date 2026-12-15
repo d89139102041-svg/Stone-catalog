@@ -655,7 +655,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     // Continue complete upper cabinets with doors along every side return.
     // The side runs meet the rear run at the same 330 mm corner reveal.
     function upperReturn(run, side) {
-      const start = Math.max(.33, run.start/1000);
+      const start = .33;
       const finish = (run.start+run.length)/1000;
       const span = finish-start;
       if (span <= .10) return;
