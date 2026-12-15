@@ -452,8 +452,8 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     const leftPanel = cfg.wallRuns.find(([a,b]) => a[0] === 0 && b[0] === 0);
     const rightPanel = cfg.wallRuns.find(([a,b]) => a[0] === cfg.w && b[0] === cfg.w);
     const H = Math.max(2.72, .90 + (cfg.wallRuns.length ? cfg.wallHeight/1000 : 0) + .12), L = leftReturn || leftPanel ? -.08 : -.48;
-    const R = w + (enclosedReturns || rightPanel ? .08 : .88), F = end + 2.8;
-    const width = R - L, length = F + .16, center = (R + L) / 2;
+    const R = w + (enclosedReturns || (cfg.form === 'L' && cfg.rightWing) || rightPanel ? .08 : .88), F = end + 2.8;
+    const width = R - L, length = F + .16, center = (R + L) / 2, roomMidY = (F-.16)/2;
     // Solid rear wall; the window is on the left side of the kitchen.
     const lo = Math.min(1.20, Math.max(.99, d + .3)), hi = 2.38;
     const pr = new T.Group();
@@ -467,11 +467,11 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     room.add(side);
     walls.push({ group: side, axis: 'x', value: L-.07, sign: -1 });
     const sideWall = (y,z,len,h) => box(side,plaster,L,y,z,.16,len,h);
-    sideWall(F/2-.04,lo/2,length,lo);
-    sideWall(F/2-.04,(hi+H)/2,length,H-hi);
-    sideWall((windowStart-.16)/2,(lo+hi)/2,windowStart+.16,hi-lo);
-    sideWall((windowEnd+F)/2,(lo+hi)/2,F-windowEnd,hi-lo);
-    box(side,upper,L+.085,F/2-.04,.045,.016,length,.09);
+    sideWall(roomMidY,lo/2,length,lo);
+    sideWall(roomMidY,(hi+H)/2,length,H-hi);
+    sideWall((windowStart-.16)/2,(lo+hi)/2,windowStart+.16+.002,hi-lo+.002);
+    sideWall((windowEnd+F)/2,(lo+hi)/2,F-windowEnd+.002,hi-lo+.002);
+    box(side,upper,L+.085,roomMidY,.045,.016,length,.09);
     const window = new T.Group();
     window.position.set(L,wy,0);
     window.rotation.z = -Math.PI/2;
@@ -504,17 +504,17 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     const rightWall = new T.Group();
     room.add(rightWall);
     walls.push({ group:rightWall,axis:'x',value:R+.07,sign:1 });
-    box(rightWall,plaster,R,F/2-.04,H/2,.16,length,H,false);
-    box(rightWall,upper,R-.085,F/2-.04,.045,.016,length,.09);
+    box(rightWall,plaster,R,roomMidY,H/2,.16,length,H,false);
+    box(rightWall,upper,R-.085,roomMidY,.045,.016,length,.09);
     const roof = new T.Group();
     room.add(roof);
     walls.push({ group: roof, axis: 'z', value: H+.01, sign: 1 });
-    box(roof, ceiling, center, F/2-.04, H, width, length, .11, false);
+    box(roof, ceiling, center, roomMidY, H, width, length, .11, false);
     for (const x of [w*.24, w*.64, w+.41]) {
       box(roof, graphite, x, .92, H-.057, .116, .114, .012, false);
       box(roof, diffuser, x, .92, H-.064, .071, .069, .003, false);
     }
-    const ground = plane(room, floor, center, F/2-.04, 0, width, length);
+    const ground = plane(room, floor, center, roomMidY, 0, width, length);
     ground.receiveShadow = true;
     const uvFloor = ground.geometry.attributes.uv;
     for (let i=0; i<uvFloor.count; i++) uvFloor.setXY(i, uvFloor.getX(i) * width / 2.05, uvFloor.getY(i) * length / 2.05);
@@ -617,16 +617,38 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         room.add(light, light.target);
       }
     }
+    // Continue the upper cabinets along the right return, up to the tall unit.
+    const rightRun = runs(cfg).find(run => run.side === 'right');
+    if (rightRun) {
+      const start = Math.max(.33, rightRun.start/1000);
+      const finish = (rightRun.start+rightRun.length)/1000;
+      const span = finish-start;
+      if (span > .10) {
+        const g = new T.Group();
+        g.position.set(w,0,0);
+        g.rotation.z = Math.PI/2;
+        room.add(g);
+        const count = Math.max(1,Math.round(span/.55)), pw = span/count;
+        box(g,upper,(start+finish)/2,.158,bottom+height/2,span,.316,height);
+        for(let i=0;i<count;i++) box(g,upper,start+(i+.5)*pw,.327,bottom+height/2,pw-.003,.022,height);
+        box(g,walnut,(start+finish)/2,.152,bottom-.019,span,.31,.038);
+        box(g,diffuser,(start+finish)/2,.231,bottom-.040,Math.max(.01,span-.075),.012,.003,false);
+      }
+    }
     if (cfg.form !== 'U' || w >= 1.44) tallUnit(room, cfg);
-    box(room, backsplash, w/2, .006, 2.58, cfg.form === 'U' ? w : w+.84, .02, .11);
+    box(room, backsplash, w/2, .006, 2.58, w, .02, .11);
   }
 
   function tallUnit(room, cfg) {
     const width = cfg.w/1000;
     const unit = new T.Group();
-    if (cfg.form === 'U') {
-      // Beyond the return, with the doors facing the kitchen aisle.
-      unit.position.set(width-.016, cfg.j/1000+.405, 0);
+    const rightPanel = cfg.wallRuns.find(([a,b]) => a[0] === cfg.w && b[0] === cfg.w);
+    const rightRun = runs(cfg).find(run => run.side === 'right');
+    if (rightRun || rightPanel) {
+      // Keep the tall cabinet inside the right wall, beyond the worktop/panel.
+      const end = Math.max(rightRun ? (rightRun.start+rightRun.length)/1000 : cfg.d/1000,
+        rightPanel ? Math.max(...rightPanel.map(p=>p[1]))/1000 : 0);
+      unit.position.set(width+.0225, end+.36, 0);
       unit.rotation.z = Math.PI/2;
     } else {
       unit.position.x = width+.36;
