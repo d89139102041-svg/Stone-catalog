@@ -608,6 +608,33 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         } else {
           box(guide, lower, faceX, faceY, (frontTop+bottom)/2, faceW-.004, .022, frontTop-bottom-.003);
         }
+        // The blind part of a U-kitchen corner module is closed with a matching lower-front insert.
+        if (m.corner && blind > .02) {
+          const fillerX = m.corner === 'left' ? -faceW/2 : faceW/2;
+          box(guide, lower, fillerX, faceY, faceZ, blind-.004, .025, cabinetHeight-.003);
+        }
+      }
+    }
+
+    // Close residual module-fit gaps with full-height inserts in the lower-front colour.
+    for (const run of runs(cfg)) {
+      const occupied = modules.filter(m => m.run === run).sort((a,b) => a.start-b.start);
+      const gaps = [];
+      let cursor = run.start;
+      for (const m of occupied) {
+        if (m.start - cursor > 18) gaps.push([cursor, m.start]);
+        cursor = Math.max(cursor, m.start + m.width);
+      }
+      if (run.start + run.length - cursor > 18) gaps.push([cursor, run.start + run.length]);
+      for (const [from, to] of gaps) {
+        const horizontal = !!run.main;
+        const along = (from + to) / 2000;
+        const filler = new T.Group();
+        filler.position.set(horizontal ? along : run.centerX, horizontal ? run.centerY : along, 0);
+        filler.rotation.z = horizontal ? 0 : run.side === 'left' ? -Math.PI/2 : Math.PI/2;
+        room.add(filler);
+        box(filler, lower, 0, run.depth/2-.011, .095+cabinetHeight/2,
+          (to-from)/1000-.004, .025, cabinetHeight-.003);
       }
     }
 
