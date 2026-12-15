@@ -680,7 +680,9 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     // Continue the upper cabinets along the right return, up to the tall unit.
     const rightRun = runs(cfg).find(run => run.side === 'right');
     if (rightRun) {
-      const start = Math.max(.33, rightRun.start/1000);
+      // Meet the main upper face independently of the deeper base cabinets.
+      const start = .316 + .022;
+      const trimStart = .152 + .31/2;
       const finish = (rightRun.start+rightRun.length)/1000;
       const span = finish-start;
       if (span > .10) {
@@ -691,7 +693,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         const count = Math.max(1,Math.round(span/.55)), pw = span/count;
         box(g,upper,(start+finish)/2,.158,bottom+height/2,span,.316,height);
         for(let i=0;i<count;i++) box(g,upper,start+(i+.5)*pw,.327,bottom+height/2,pw-.003,.022,height);
-        box(g,walnut,(start+finish)/2,.152,bottom-trim/2,span,.31,.038);
+        box(g,walnut,(trimStart+finish)/2,.152,bottom-trim/2,finish-trimStart,.31,trim);
         underCabinetLed(g, start + .038, finish - .038, bottom);
       }
     }
