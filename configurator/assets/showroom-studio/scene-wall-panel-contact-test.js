@@ -61,9 +61,17 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   const diffuser = new T.MeshBasicMaterial({ color: 0xffdeb0, toneMapped: false });
   const glass = new T.MeshPhysicalMaterial({ color: 0xb4d8e8, metalness: .18, roughness: .10,
     transparent: true, opacity: .075, depthWrite: false, clearcoat: 1, side: T.DoubleSide });
-  const hob = new T.MeshPhysicalMaterial({ color: 0x17191b, metalness: .25, roughness: .16,
-    clearcoat: .75, clearcoatRoughness: .13 });
-  const burner = color(0x667078, .55, .35);
+  const hob = color(0x080808, 1, 0);
+  const burner = color(0x484848, 1, 0);
+  for (const material of [hob, burner]) {
+    material.envMapIntensity = 0;
+    material.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <lights_fragment_end>',
+        '#include <lights_fragment_end>\nreflectedLight.directSpecular = vec3(0.0); reflectedLight.indirectSpecular = vec3(0.0);'
+      );
+    };
+  }
   const steel = color(0xc6cac9, .27, .84);
   const sharedMaterials = new Set([floor, plaster, ceiling, graphite, lower, upper, walnut,
     backsplash, diffuser, glass, hob, burner, steel, stone, dining]);
@@ -180,6 +188,29 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
           uv.setXY(i, pos.getX(i) + .5, across + .5);
         }
       } else if (obj.material.name === 'Paint') obj.material = upper;
+    });
+    // Replace only the tabletop; preserve the original wooden legs and chair finishes.
+    const table = fixtures.get('DiningTable');
+    table.updateMatrixWorld(true);
+    const tableBounds = new T.Box3().setFromObject(table);
+    const tableHeight = tableBounds.max.y - tableBounds.min.y;
+    table.traverse(obj => {
+      if (!obj.isMesh) return;
+      const bounds = new T.Box3().setFromObject(obj);
+      const size = bounds.getSize(new T.Vector3());
+      if (bounds.max.y < tableBounds.max.y - .025 || size.y > tableHeight * .22 ||
+          size.x < .35 || size.z < .35) return;
+      const geo = obj.geometry.clone();
+      const pos = geo.attributes.position;
+      const uv = new T.BufferAttribute(new Float32Array(pos.count * 2), 2);
+      const p = new T.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        p.fromBufferAttribute(pos, i).applyMatrix4(obj.matrixWorld);
+        uv.setXY(i, p.x - tableBounds.min.x, p.z - tableBounds.min.z);
+      }
+      geo.setAttribute('uv', uv);
+      obj.geometry = geo;
+      obj.material = stone;
     });
   });
 
@@ -627,8 +658,8 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     if (width >= 2.3 && end < 4.1) {
       const x = width*(enclosedReturns ? .50 : .29), y = end+(enclosedReturns ? 1.85 : 1.46);
       fixture(root, 'DiningTable', x, y, 0);
-      fixture(root, 'DiningChair', x-.64, y+.045, 0, -Math.PI/2);
-      fixture(root, 'DiningChair', x+.36, y+.53, 0, Math.PI);
+      fixture(root, 'DiningChair', x-.64, y, 0, -Math.PI/2);
+      fixture(root, 'DiningChair', x, y+.53, 0, Math.PI);
       fixture(root, 'Ceramics', x-.07, y+.058, .745, -.45);
       if (!enclosedReturns) {
         fixture(roof, 'Pendant', x-.33, y, 1.89);
