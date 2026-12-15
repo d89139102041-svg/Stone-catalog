@@ -652,23 +652,29 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       box(room, walnut, (upperStart+w)/2, .152, bottom-.019, upperWidth, .31, .038);
       underCabinetLed(room, upperStart + .038, upperStart + upperWidth - .038, bottom);
     }
-    // Continue the upper cabinets along the right return, up to the tall unit.
-    const rightRun = runs(cfg).find(run => run.side === 'right');
-    if (rightRun) {
-      const start = Math.max(.33, rightRun.start/1000);
-      const finish = (rightRun.start+rightRun.length)/1000;
+    // Continue complete upper cabinets with doors along every side return.
+    // The side runs meet the rear run at the same 330 mm corner reveal.
+    function upperReturn(run, side) {
+      const start = Math.max(.33, run.start/1000);
+      const finish = (run.start+run.length)/1000;
       const span = finish-start;
-      if (span > .10) {
-        const g = new T.Group();
-        g.position.set(w,0,0);
-        g.rotation.z = Math.PI/2;
-        room.add(g);
-        const count = Math.max(1,Math.round(span/.55)), pw = span/count;
-        box(g,upper,(start+finish)/2,.158,bottom+height/2,span,.316,height);
-        for(let i=0;i<count;i++) box(g,upper,start+(i+.5)*pw,.327,bottom+height/2,pw-.003,.022,height);
-        box(g,walnut,(start+finish)/2,.152,bottom-.019,span,.31,.038);
-        underCabinetLed(g, start + .038, finish - .038, bottom);
+      if (span <= .10) return;
+      const g = new T.Group();
+      g.position.set(side === 'left' ? 0 : w, 0, 0);
+      g.rotation.z = side === 'left' ? -Math.PI/2 : Math.PI/2;
+      room.add(g);
+      const count = Math.max(1, Math.round(span/.55)), pw = span/count;
+      // Continuous carcass with individually separated matching door fronts.
+      box(g, upper, (start+finish)/2, .158, bottom+height/2, span, .316, height);
+      for (let i=0; i<count; i++) {
+        box(g, upper, start+(i+.5)*pw, .327, bottom+height/2, pw-.003, .022, height);
       }
+      box(g, walnut, (start+finish)/2, .152, bottom-.019, span, .31, .038);
+      underCabinetLed(g, start+.038, finish-.038, bottom);
+    }
+    for (const side of ['left', 'right']) {
+      const run = runs(cfg).find(item => item.side === side);
+      if (run) upperReturn(run, side);
     }
     if (cfg.form !== 'U' || w >= 1.44) tallUnit(room, cfg, topUpper);
     box(room, backsplash, w/2, .006, 2.58, w, .02, .11);
