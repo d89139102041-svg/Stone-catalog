@@ -100,7 +100,8 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   const walnut = color(0x645039, .53);
   const dining = color(0xb18455, .52);
   const backsplash = color(0xc1b39e, .77);
-  const diffuser = new T.MeshBasicMaterial({ color: 0xfff1e4, toneMapped: false });
+  const diffuser = new T.MeshBasicMaterial({ color: 0xffdeb0, toneMapped: false });
+  const ledDiffuser = new T.MeshBasicMaterial({ color: 0xfff1e4, toneMapped: false });
   const glass = new T.MeshPhysicalMaterial({ color: 0xb4d8e8, metalness: .18, roughness: .10,
     transparent: true, opacity: .075, depthWrite: false, clearcoat: 1, side: T.DoubleSide });
   const hob = color(0x080808, 1, 0);
@@ -116,7 +117,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   }
   const steel = color(0xc6cac9, .27, .84);
   const sharedMaterials = new Set([floor, plaster, ceiling, graphite, blackTrim, lower, upper, walnut,
-    backsplash, diffuser, glass, hob, burner, steel, stone, dining]);
+    backsplash, diffuser, ledDiffuser, glass, hob, burner, steel, stone, dining]);
 
   scene.add(new T.HemisphereLight(0xf0f3ff, 0x827760, .44));
   const bounce = new T.DirectionalLight(0xffe7cc, .27);
@@ -372,7 +373,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   function underCabinetLed(parent, from, to, bottom) {
     const span = to - from;
     if (span <= .08) return;
-    box(parent, diffuser, (from + to) / 2, .231, bottom - .040, span, .012, .003, false);
+    box(parent, ledDiffuser, (from + to) / 2, .231, bottom - .040, span, .012, .003, false);
     const count = Math.max(3, Math.ceil(span / .42));
     for (let i = 0; i < count; i++) {
       const x = from + (i + .5) * span / count;
