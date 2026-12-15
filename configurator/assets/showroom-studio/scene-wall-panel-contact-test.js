@@ -600,7 +600,9 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     // Wall cupboards leave the glazing open. Their reveals align to the kitchen wall.
     const upperStart = 0;
     const upperWidth = w-upperStart;
-    const height = .72, topUpper = 2.46, bottom = topUpper-height;
+    const height = .72;
+    const bottom = cfg.wallRuns.length ? top + cfg.wallHeight/1000 : 1.74;
+    const topUpper = bottom + height;
     if (upperWidth > .36) {
       const count = Math.max(1, Math.round(upperWidth/.55));
       const panelW = upperWidth/count;
@@ -635,11 +637,11 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         box(g,diffuser,(start+finish)/2,.231,bottom-.040,Math.max(.01,span-.075),.012,.003,false);
       }
     }
-    if (cfg.form !== 'U' || w >= 1.44) tallUnit(room, cfg);
+    if (cfg.form !== 'U' || w >= 1.44) tallUnit(room, cfg, topUpper);
     box(room, backsplash, w/2, .006, 2.58, w, .02, .11);
   }
 
-  function tallUnit(room, cfg) {
+  function tallUnit(room, cfg, topUpper = 2.46) {
     const width = cfg.w/1000;
     const unit = new T.Group();
     const rightPanel = cfg.wallRuns.find(([a,b]) => a[0] === cfg.w && b[0] === cfg.w);
@@ -656,7 +658,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       unit.position.x = width+.36;
     }
     room.add(unit);
-    const h=2.46, base=.095, split=2.095, depth=cfg.d/1000, face=depth-.011;
+    const h=topUpper, base=.095, split=h-.365, depth=cfg.d/1000, face=depth-.011;
     box(unit, walnut, 0, (depth-.045)/2, (h+base)/2, .714, depth-.045, h-base);
     box(unit, blackTrim, 0, (depth-.065)/2, .045, .714, depth-.065, .09);
     box(unit, lower, 0, face, (base+split)/2, .717, .022, split-base-.003);
