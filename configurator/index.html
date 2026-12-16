@@ -185,9 +185,9 @@ function previewSrc(img,original,preview){
  img.onerror=()=>{img.onerror=null;if(url!==original)img.src=original;};img.src=url;
 }
 function uniformStoneSample(m){
- const frame=document.createElement('span');frame.style.cssText='display:block;position:relative;width:100%;aspect-ratio:1.25;background:#f1f0ed;overflow:hidden;border-radius:4px;';
- const tile=document.createElement('span');tile.style.cssText='position:absolute;left:16%;top:12%;width:68%;height:68%;transform:matrix(1,.18,-.38,.72,0,0);box-shadow:0 5px 0 #777,2px 8px 6px #0003;overflow:hidden;background:#ddd;';
- const img=document.createElement('img');img.alt=m.code;img.style.cssText='display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0;';previewSrc(img,m.textureUrl||m.url,externalHanexSheet(m));tile.append(img);frame.append(tile);return frame;
+ const frame=document.createElement('div');frame.style.cssText='display:block;position:relative;width:100%;aspect-ratio:1.25;background:#f1f0ed;overflow:hidden;border-radius:4px;';
+ const tile=document.createElement('div');tile.style.cssText='position:absolute;left:16%;top:12%;width:68%;height:68%;transform:matrix(1,.18,-.38,.72,0,0);box-shadow:0 5px 0 #777,2px 8px 6px #0003;overflow:hidden;background:#ddd;';
+ const img=document.createElement('img');img.alt=m.code;img.style.cssText='display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0;';const source=hanex3DTexture(m)||m.textureUrl||m.url;previewSrc(img,source);img.style.setProperty('height','100%','important');tile.append(img);frame.append(tile);return frame;
 }
 function stonePreview(m){const src=sources.find(x=>x.brand===m.brand);if(src&&(m.brand==='HI-MACS'||m.brand==='STARON'))return stoneHost+src.path+'/previews/'+encodeURIComponent(m.code)+'.webp';return src&&stonePreviews[src.path+'/'+decodeURIComponent(m.url.split('/').pop())];}
 const stoneBase=stoneHost+'acrylic/Grandex/';
@@ -373,8 +373,8 @@ function catalog(){
   if(grandex||hiMacs||brandFilter==='STARON')list.sort((a,b)=>series.indexOf(groupOf(a))-series.indexOf(groupOf(b))||a.code.localeCompare(b.code,undefined,{numeric:true}));
   const nodes=[];let last='';for(const m of list){const group=m.brand+(groupOf(m)?' · Серия '+groupOf(m):'');if(group!==last){const h=document.createElement('div');h.className='seriesTitle';h.textContent=group;nodes.push(h);last=group;}
     const b=document.createElement('button');b.type='button';b.className='swatch'+(m===mat?' selected':'');b.setAttribute('aria-pressed',String(m===mat));b.title=m.brand+' '+m.code+' '+(m.name||'');
-    const img=document.createElement('img');const hanexSheet=externalHanexSheet(m);previewSrc(img,m.thumb||m.url,hanexSheet||stonePreview(m));img.alt=m.code;if(hanexSheet){img.style.objectFit='cover';img.style.objectPosition='center';}
-    const code=document.createElement('strong');code.textContent=m.code;const name=document.createElement('span');name.textContent=m.name||'Название не указано';b.append(img,code,name);
+    const img=document.createElement('img');const hanexSheet=hanex3DPreview(m)||externalHanexSheet(m);previewSrc(img,m.thumb||m.url,hanexSheet||stonePreview(m));img.alt=m.code;if(hanexSheet){img.style.objectFit='cover';img.style.objectPosition='center';}
+    const code=document.createElement('strong');code.textContent=m.code;const name=document.createElement('span');name.textContent=m.name||'Название не указано';b.append(m.brand==='GRANDEX'?img:uniformStoneSample(m),code,name);
     const hover=$('stoneHover'),label=b.title;
     b.setAttribute('aria-label',label);b.removeAttribute('title');
     const show=()=>{
@@ -384,7 +384,7 @@ function catalog(){
       const width=Math.min(340,Math.floor(edge-20));
       if(width<110)return;
       const photo=new Image(),caption=hover.querySelector('div'),sheet=slabRelative(m);
-      const sample=externalHanexSheet(m)||stonePreview(m)||m.thumb||m.url;
+      const sample=hanex3DPreview(m)||externalHanexSheet(m)||stonePreview(m)||m.thumb||m.url;
       const urls=[...new Set([sheet&&slabPreview(m),...(sheet?slabCandidates(m):[]),sample,m.thumb].filter(Boolean))];
       let index=0;
       const place=()=>{
@@ -611,7 +611,7 @@ function setup(){
 const sheetDefaults={GRANDEX:[3680,760],HANEX:[3680,760],STARON:[3680,760],'HI-MACS':[3680,760],AVANT:[3050,1440],AVARUS:[3050,1440],CAESARSTONE:[3050,1440],NOBLLE:[3200,1600],VICOSTONE:[3050,1440]};
 const validSize=a=>Array.isArray(a)&&a.length===2&&a.every(v=>Number.isFinite(+v)&&+v>0);
 function sheetSize(m){return validSize(m.sheet_dimensions_mm)?m.sheet_dimensions_mm.map(Number):sheetDefaults[m.brand]||(m.type==='quartz'?[3050,1440]:[3680,760])}
-function scaleKey(m){return 'aa-scale-1-'+m.brand+'-'+m.code+(m.isSheet?'-sheet':'-sample')}
+function scaleKey(m){return 'aa-scale-1-'+m.brand+'-'+m.code+(m.hanex3D?'-supplier-3d':m.isSheet?'-sheet':'-sample')}
 function overrideSize(m){
  if(m.override!==undefined)return m.override;
  try{const a=JSON.parse(localStorage.getItem(scaleKey(m)));if(validSize(a))return m.override=a.map(Number)}catch{}
@@ -621,7 +621,7 @@ function physicalSize(m,ratio){
  const manual=overrideSize(m);if(manual)return manual;
  const [w,h]=sheetSize(m);
  if(m.isSheet)return [w,h];
- if(validSize(m.texture_dimensions_mm))return m.texture_dimensions_mm.map(Number);
+ if(!m.hanex3D&&validSize(m.texture_dimensions_mm))return m.texture_dimensions_mm.map(Number);
  if(!ratio||!Number.isFinite(ratio))return [w,h];
  const width=Math.min(w,h*ratio);return [width,width/ratio]
 }
@@ -636,7 +636,7 @@ sizeDialog.style.cssText='width:min(340px,85vw);padding:18px;border:1px solid #c
 sizeDialog.innerHTML='<form><strong></strong><p></p><div style="display:flex;gap:10px"><label>Длина, мм<input required type="number" min="1" max="10000" step="any" style="width:100%"></label><label>Ширина, мм<input required type="number" min="1" max="10000" step="any" style="width:100%"></label></div><br><button>Применить</button> <button type="reset">Сбросить</button> <button type="button">Закрыть</button></form>';
 document.body.append(sizeDialog);
 function showScale(m){
- const manual=overrideSize(m),known=manual||validSize(m.isSheet?m.sheet_dimensions_mm:m.texture_dimensions_mm);
+ const manual=overrideSize(m),known=manual||(!m.hanex3D&&validSize(m.isSheet?m.sheet_dimensions_mm:m.texture_dimensions_mm));
  scaleButton.disabled=!m.loaded;
  scaleButton.textContent=!m.loaded?'Масштаб…':(m.isSheet?'Лист ':'Образец ')+(known?'':'≈ ')+physicalSize(m,m.imageRatio).map(Math.round).join(' × ')+' мм';
 }
@@ -1243,6 +1243,8 @@ function additionalSheet(m){
  const ids={'HANEX':['CC-001','CC-005'],'HI-MACS':['M601','M603','M605','M612','M614','M615','M617']};
  return ids[m.brand]?.includes(m.code)?'configurator/assets/sheet-catalog/'+m.code+'.jpg':null;
 }
+function hanex3DTexture(m){return m?.brand==='HANEX'?({"BL-302":"assets/hanex-3d-02/BL-302.webp","CC-007":"assets/hanex-3d-02/CC-007.webp","CS-405":"assets/hanex-3d-02/CS-405.webp","CS-406":"assets/hanex-3d-02/CS-406.webp","CS-501":"assets/hanex-3d-02/CS-501.webp","CS-506":"assets/hanex-3d-02/CS-506.webp","CS-508":"assets/hanex-3d-02/CS-508.webp","ST-105":"assets/hanex-3d-02/ST-105.webp","ST-204":"assets/hanex-3d-02/ST-204.webp","VM-003":"assets/hanex-3d-02/VM-003.webp","BL-201":"assets/hanex-remaining/BL-201.webp","BL-219":"assets/hanex-remaining/BL-219.webp","BL-256":"assets/hanex-remaining/BL-256.webp","C-007":"assets/hanex-remaining/C-007.webp","CC-008":"assets/hanex-remaining/CC-008.webp","CC-010":"assets/hanex-remaining/CC-010.webp","CT-002":"assets/hanex-remaining/CT-002.webp","CT-003":"assets/hanex-remaining/CT-003.webp","D-001":"assets/hanex-remaining/D-001.webp","D-003":"assets/hanex-remaining/D-003.webp","D-007":"assets/hanex-remaining/D-007.webp","D-012":"assets/hanex-remaining/D-012.webp","D-013":"assets/hanex-remaining/D-013.webp","D-024":"assets/hanex-remaining/D-024.webp","D-025":"assets/hanex-remaining/D-025.webp","D-028":"assets/hanex-remaining/D-028.webp","D-039":"assets/hanex-remaining/D-039.webp","D-047":"assets/hanex-remaining/D-047.webp","D-104":"assets/hanex-remaining/D-104.webp","D-211":"assets/hanex-remaining/D-211.webp","D-212":"assets/hanex-remaining/D-212.webp","D-213":"assets/hanex-remaining/D-213.webp","D-214":"assets/hanex-remaining/D-214.webp","D-215":"assets/hanex-remaining/D-215.webp","D-217":"assets/hanex-remaining/D-217.webp","D-218":"assets/hanex-remaining/D-218.webp","GAD-003":"assets/hanex-remaining/GAD-003.webp","GAD-007":"assets/hanex-remaining/GAD-007.webp","GAD-020":"assets/hanex-remaining/GAD-020.webp","GAM-001":"assets/hanex-remaining/GAM-001.webp","GAM-004":"assets/hanex-remaining/GAM-004.webp","M-007":"assets/hanex-remaining/M-007.webp","M-009":"assets/hanex-remaining/M-009.webp","P-002":"assets/hanex-remaining/P-002.webp","P-004":"assets/hanex-remaining/P-004.webp","P-005":"assets/hanex-remaining/P-005.webp","S-004":"assets/hanex-remaining/S-004.webp","S-006":"assets/hanex-remaining/S-006.webp","S-008":"assets/hanex-remaining/S-008.webp","ST-205":"assets/hanex-remaining/ST-205.webp","ST-303":"assets/hanex-remaining/ST-303.webp","T-021":"assets/hanex-remaining/T-021.webp","T-050":"assets/hanex-remaining/T-050.webp","T-089":"assets/hanex-remaining/T-089.webp","T-105":"assets/hanex-remaining/T-105.webp","T-206":"assets/hanex-remaining/T-206.webp","T-210":"assets/hanex-remaining/T-210.webp","T-212":"assets/hanex-remaining/T-212.webp","T-218":"assets/hanex-remaining/T-218.webp","T-219":"assets/hanex-remaining/T-219.webp","T-222":"assets/hanex-remaining/T-222.webp","T-223":"assets/hanex-remaining/T-223.webp","T-234":"assets/hanex-remaining/T-234.webp","T-235":"assets/hanex-remaining/T-235.webp","T-237":"assets/hanex-remaining/T-237.webp","T-239":"assets/hanex-remaining/T-239.webp","T-411":"assets/hanex-remaining/T-411.webp","T-412":"assets/hanex-remaining/T-412.webp","T-507":"assets/hanex-remaining/T-507.webp","T-509":"assets/hanex-remaining/T-509.webp","T-510":"assets/hanex-remaining/T-510.webp","T-511":"assets/hanex-remaining/T-511.webp"})[m.code]||null:null;}
+function hanex3DPreview(m){const src=hanex3DTexture(m);return src?src.replace(/\.webp$/,"-preview.webp"):null;}
 function externalHanexSheet(m){return m?.brand==='HANEX'?({"CS-502":"assets/hanex-approved/CS-502.jpg","ST-106":"assets/hanex-approved/ST-106.jpg","BL-206":"assets/hanex-approved/BL-206.jpg","CC-001":"assets/hanex-approved/CC-001.jpg","CC-002":"assets/hanex-approved/CC-002.jpg","CC-004":"assets/hanex-approved/CC-004.jpg","CC-006":"assets/hanex-approved/CC-006.jpg","CC-009":"assets/hanex-approved/CC-009.jpg","D-101":"assets/hanex-approved/D-101.jpg","D-102":"assets/hanex-approved/D-102.jpg","ST-101":"assets/hanex-approved/ST-101.jpg","ST-102":"assets/hanex-approved/ST-102.jpg","ST-103":"assets/hanex-approved/ST-103.jpg","ST-201":"assets/hanex-approved/ST-201.jpg","ST-302":"assets/hanex-approved/ST-302.jpg","T-102":"assets/hanex-approved/T-102.jpg","VM-001":"assets/hanex-approved/VM-001.jpg","VM-002":"assets/hanex-approved/VM-002.jpg"})[m.code]||null:null;}
 function slabRelative(m){if(additionalSheet(m))return additionalSheet(m);if(m.brand==='GRANDEX'&&/^A-411(?: |$)/.test(m.code))return null;if(m.slabPath)return m.slabPath;const source=sources.find(x=>x.brand===m.brand);if(!source)return null;const file=decodeURIComponent(m.url.split('/').pop());return slabFiles[source.path+'/'+file]||null;}
 function slabFilename(m,original){return (original&&slabRelative(m)?.split('/').pop())||decodeURIComponent(m.url.split('/').pop());}
@@ -1363,7 +1365,9 @@ async function readStoneImage(url){
  try{await img.decode();return img}finally{URL.revokeObjectURL(img.src)}
 }
 async function scaledImage(m){
- m.coverageY=1;m.isSheet=false;m.override=undefined;
+ m.coverageY=1;m.isSheet=false;m.hanex3D=false;m.override=undefined;
+ const source3D=hanex3DTexture(m);
+ if(source3D){try{const im=await readStoneImage(source3D);const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw Error('Invalid texture');const f=Math.min(1,4096/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*f);c.height=Math.round(h*f);c.getContext('2d').drawImage(im,0,0,c.width,c.height);m.hanex3D=true;return c;}catch(e){console.warn('HANEX 3D map unavailable; using original material',m.code,e);}}
  const hanexSheet=externalHanexSheet(m);
  if(hanexSheet){
    try{
