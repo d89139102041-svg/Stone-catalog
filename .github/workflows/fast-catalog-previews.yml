@@ -1,0 +1,30 @@
+name: Generate lightweight catalog previews (test)
+on:
+  push:
+    paths:
+      - '.github/workflows/fast-catalog-previews.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Generate WebP previews
+        run: python configurator/build-fast-previews.py
+      - name: Save generated test assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add configurator/fast-previews
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Generate lightweight catalog and sheet previews for test'
+          git push
