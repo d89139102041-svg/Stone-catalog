@@ -1,4 +1,4 @@
-name: Import verified Hanex PNG maps into test
+name: Optimize Hanex textures for browser
 on:
   push:
     paths:
@@ -6,57 +6,47 @@ on:
 permissions:
   contents: write
 jobs:
-  import:
+  optimize:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Validate and extract the ten exact PNG members
+      - name: Create browser textures and thumbnail derivatives
         run: |
           python -m pip install Pillow
           python - <<'PY'
-          import pathlib, urllib.request, zipfile, io, json, concurrent.futures, hashlib
+          import pathlib,json,re
           from PIL import Image
-          rows=json.loads("[{\"sku\":\"BL-302\",\"url\":\"https://ssd.su/upload/iblock/a6e/9810xisezp0zafusorp89sgqcupwuly6.zip\",\"member\":\"BL-302 LINEN WHITE.png\"},{\"sku\":\"CC-007\",\"url\":\"https://ssd.su/upload/iblock/2ef/1lasg0b6947r3k05nah4191rn5uyg7tz.zip\",\"member\":\"CC-007 CASCADE CLOUD.png\"},{\"sku\":\"CS-405\",\"url\":\"https://ssd.su/upload/iblock/663/ks003j11zxzgy902o27icekq2xpqlbmn/Hanex%20Vanilla%20Cream.zip\",\"member\":\"Vanilla Cream.png\"},{\"sku\":\"CS-406\",\"url\":\"https://ssd.su/upload/iblock/83e/c0cb1i2jlfrrz5pm4tsub2pnrjydkohp/Hanex%20Still%20White.zip\",\"member\":\"Still White.png\"},{\"sku\":\"CS-501\",\"url\":\"https://ssd.su/upload/iblock/a44/qaqa0dlq6dycljm90emz4lga2ziwimk1.zip\",\"member\":\"CS-501 CALACATTA GLORY.png\"},{\"sku\":\"CS-506\",\"url\":\"https://ssd.su/upload/iblock/d7e/ol2uqt1orec4iuossldmjnvzg9epaa3c/Calacatta%20Prime.zip\",\"member\":\"Calacatta Prime.png\"},{\"sku\":\"CS-508\",\"url\":\"https://ssd.su/upload/iblock/93d/kxbmj4xx1qv3a97xkinnvetdiplvw7pw/Calacatta%20Urban%20Grey.zip\",\"member\":\"Calacatta Urban Grey.png\"},{\"sku\":\"ST-105\",\"url\":\"https://ssd.su/upload/iblock/84a/8k58la2nm27za6vuvpfcn3bjc1jdllmg.zip\",\"member\":\"ST-105 MORENO.png\"},{\"sku\":\"ST-204\",\"url\":\"https://ssd.su/upload/iblock/6aa/02ba3pkpr73fhoej511sz6b0iyos6jin.zip\",\"member\":\"ST-204 MARRON.png\"},{\"sku\":\"VM-003\",\"url\":\"https://ssd.su/upload/iblock/edd/iqop0f2h11zmv4kcb2uw5zygraf16phn.zip\",\"member\":\"VM-003 VENATO BLANC.png\"}]")
-          edits=json.loads("[[\"function externalHanexSheet(m){\",\"function hanex3DTexture(m){return m?.brand==='HANEX'?({\\\"BL-302\\\":\\\"assets/hanex-3d-02/BL-302.png\\\",\\\"CC-007\\\":\\\"assets/hanex-3d-02/CC-007.png\\\",\\\"CS-405\\\":\\\"assets/hanex-3d-02/CS-405.png\\\",\\\"CS-406\\\":\\\"assets/hanex-3d-02/CS-406.png\\\",\\\"CS-501\\\":\\\"assets/hanex-3d-02/CS-501.png\\\",\\\"CS-506\\\":\\\"assets/hanex-3d-02/CS-506.png\\\",\\\"CS-508\\\":\\\"assets/hanex-3d-02/CS-508.png\\\",\\\"ST-105\\\":\\\"assets/hanex-3d-02/ST-105.png\\\",\\\"ST-204\\\":\\\"assets/hanex-3d-02/ST-204.png\\\",\\\"VM-003\\\":\\\"assets/hanex-3d-02/VM-003.png\\\"})[m.code]||null:null;}\\nfunction externalHanexSheet(m){\"],[\"previewSrc(img,m.textureUrl||m.url,externalHanexSheet(m));\",\"previewSrc(img,m.textureUrl||m.url,hanex3DTexture(m)||externalHanexSheet(m));\"],[\"const hanexSheet=externalHanexSheet(m);previewSrc(img,m.thumb||m.url,hanexSheet||stonePreview(m));\",\"const hanexSheet=hanex3DTexture(m)||externalHanexSheet(m);previewSrc(img,m.thumb||m.url,hanexSheet||stonePreview(m));\"],[\"const sample=externalHanexSheet(m)||stonePreview(m)||m.thumb||m.url;\",\"const sample=hanex3DTexture(m)||externalHanexSheet(m)||stonePreview(m)||m.thumb||m.url;\"],[\"(m.isSheet?'-sheet':'-sample')\",\"(m.hanex3D?'-supplier-3d':m.isSheet?'-sheet':'-sample')\"],[\"if(validSize(m.texture_dimensions_mm))return m.texture_dimensions_mm.map(Number);\",\"if(!m.hanex3D&&validSize(m.texture_dimensions_mm))return m.texture_dimensions_mm.map(Number);\"],[\"known=manual||validSize(m.isSheet?m.sheet_dimensions_mm:m.texture_dimensions_mm);\",\"known=manual||(!m.hanex3D&&validSize(m.isSheet?m.sheet_dimensions_mm:m.texture_dimensions_mm));\"],[\"m.coverageY=1;m.isSheet=false;m.override=undefined;\\n const hanexSheet=externalHanexSheet(m);\",\"m.coverageY=1;m.isSheet=false;m.hanex3D=false;m.override=undefined;\\n const source3D=hanex3DTexture(m);\\n if(source3D){try{const im=await readStoneImage(source3D);const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw Error('Invalid texture');const f=Math.min(1,4096/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*f);c.height=Math.round(h*f);c.getContext('2d').drawImage(im,0,0,c.width,c.height);m.hanex3D=true;return c;}catch(e){console.warn('HANEX 3D map unavailable; using original material',m.code,e);}}\\n const hanexSheet=externalHanexSheet(m);\"]]")
           root=pathlib.Path('configurator/assets/hanex-3d-02')
-          root.mkdir(parents=True,exist_ok=True)
-          catalog=json.loads(pathlib.Path('acrylic/Hanex/catalog.json').read_text(encoding='utf-8'))
-          known={x['sku'] for x in catalog['items']}
-          assert len(rows)==10 and all(x['sku'] in known for x in rows)
-          def extract(r):
-              req=urllib.request.Request(r['url'],headers={'User-Agent':'Mozilla/5.0'})
-              with urllib.request.urlopen(req,timeout=90) as f: data=f.read(150000001)
-              assert len(data)<=150000000
-              with zipfile.ZipFile(io.BytesIO(data)) as z:
-                  pngs=[x for x in z.infolist() if x.filename.lower().endswith('.png')]
-                  assert len(pngs)==1 and pngs[0].filename==r['member'] and pngs[0].file_size<=45000000
-                  png=z.read(pngs[0])
-                  with Image.open(io.BytesIO(png)) as im:
-                      assert im.format=='PNG' and min(im.size)>=512 and max(im.size)<=16000
-                      size=im.size
-                      im.verify()
-                  with Image.open(io.BytesIO(png)) as im: im.load()
-                  target=root/(r['sku']+'.png')
-                  target.write_bytes(png)
-                  return dict(r,status='extracted',file=target.name,pixels=size,bytes=len(png),sha256=hashlib.sha256(png).hexdigest(),physical_size_mm=None)
-          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: report=list(pool.map(extract,rows))
-          (root/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          manifest=json.loads((root/'manifest.json').read_text())
+          assert len(manifest)==10
+          for x in manifest:
+              sku=x['sku']
+              with Image.open(root/x['file']) as src:
+                  for limit,suffix,quality in [(3072,'.webp',94),(384,'-preview.webp',88)]:
+                      im=src.convert('RGB')
+                      im.thumbnail((limit,limit),Image.Resampling.LANCZOS)
+                      dest=root/(sku+suffix)
+                      im.save(dest,quality=quality,method=4)
+                      print(sku,suffix,im.size,dest.stat().st_size)
           page=pathlib.Path('configurator/right-samples-test.html')
-          original=page.read_text(encoding='utf-8')
-          changed=original
-          for a,b in edits:
-              assert changed.count(a)==1, 'Unexpected test page: '+a[:80]
-              changed=changed.replace(a,b,1)
-          page.write_text(changed,encoding='utf-8')
-          for x in report: print(x['sku'],x['pixels'],x['bytes'],flush=True)
+          content=page.read_text(encoding='utf-8')
+          old=re.search(r'function hanex3DTexture\(m\)\{[^\n]+\}',content)
+          assert old
+          new=old.group().replace('.png"','.webp"')
+          assert new.count('.webp"')==10
+          new+='\nfunction hanex3DPreview(m){const src=hanex3DTexture(m);return src?src.replace(/\\.webp$/,"-preview.webp"):null;}'
+          content=content.replace(old.group(),new,1)
+          for a in ['hanex3DTexture(m)||externalHanexSheet(m)']:
+              assert content.count(a)==3
+              content=content.replace(a,'hanex3DPreview(m)||externalHanexSheet(m)')
+          page.write_text(content,encoding='utf-8')
           PY
-      - name: Commit only test page and original PNG maps
+      - name: Save derivatives and test page only
         run: |
-          git add configurator/assets/hanex-3d-02/ configurator/right-samples-test.html
-          git diff --cached --name-only
+          git add configurator/assets/hanex-3d-02/*.webp configurator/right-samples-test.html
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Test ten verified Hanex supplier seamless PNG maps in cards and 2D/3D"
+          git commit -m "Optimize ten Hanex texture maps and card previews for browser while preserving originals"
           git push origin HEAD:main
