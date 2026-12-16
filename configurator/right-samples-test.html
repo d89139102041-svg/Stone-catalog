@@ -735,7 +735,7 @@ function draw(){
     else{out+=face([[0,0,0],[w,0,0],[w,wd,0],[0,wd,0]],'#f5f5f1');for(let i=0;i<cnt;i++){const left=i*w/cnt+fw/2,right=(i+1)*w/cnt-fw/2;out+=face([[left,wd*.4,0],[right,wd*.4,0],[right,wd*.65,0],[left,wd*.65,0]],'#b7d3e0');}if(rev){for(const x of [0,w-wt])out+=face([[x,wd,0],[x+wt,wd,0],[x+wt,d,0],[x,d,0]],'url(#stone)');out+=`<polygon points="${points([[0,wd],[w,wd],[w,d],[0,d]])}" fill="none" stroke="#52675d" stroke-dasharray="4 3"/>`;}}
   }
   if(wall&&!iso){for(const [aa,bb] of wallRuns){const dy=bb[1]-aa[1];const off=dy?[aa[0]===0?wallThick:-wallThick,0]:[0,wallThick];out+=`<polygon points="${points([aa,bb,[bb[0]+off[0],bb[1]+off[1]],[aa[0]+off[0],aa[1]+off[1]]])}" fill="url(#stone)" stroke="#888" stroke-width=".4"/>`;}}
-  function drawSink(cw,ch,model){
+  function drawSink(cw,ch,model,underFinish="",mountMm=0){
     const m=sinkSpecs[model];
     const type=m[3];
     const isKitchen=cat==='k';
@@ -841,7 +841,9 @@ function draw(){
       return pts.map(v=>v.join(',')).join(' ');
     }
 
-    const depth=iso?m[2]*s*0.82:0;
+    // Keep the strainer inside the opening in the static kitchen illustration.
+    const underView=iso && isKitchen && !!underFinish;
+    const depth=iso?s*(underView?Math.min(m[2]*.82,Math.max(0,Math.min(cw,ch)*.19-mountMm)):m[2]*.82):0;
     const maxInset=Math.min(cw,ch)*(type==='oval'?0.39:type==='scoop'?0.34:type==='ramp'||type==='slot'?0.06:0.095);
     const clipId='bowlClip_'+Math.random().toString(36).slice(2,8);
 
@@ -861,6 +863,9 @@ function draw(){
       out+=`<polygon points="${contour(inset,z)}" fill="url(#stone)"/><polygon points="${contour(inset,z)}" fill="#000" opacity="${0.24*(1-t)+0.045}"/>`;
     }
 
+    if(underView && underFinish==='black'){
+      out+=`<polygon points="${contour(maxInset,depth)}" fill="#101112" stroke="#696b6c" stroke-width=".85" stroke-opacity=".8"/>`;
+    }
     if(type==='slot'){
       const tray=[P(cw*0.13,ch*0.15,depth*0.67),P(cw*0.87,ch*0.15,depth*0.67),P(cw*0.87,ch*0.23,depth*0.67),P(cw*0.13,ch*0.23,depth*0.67)].map(v=>v.join(',')).join(' ');
       out+=`<polygon points="${tray}" fill="#d8ddd8" opacity=".96" stroke="#8a908a" stroke-width="1"/>`;
@@ -1008,7 +1013,7 @@ function draw(){
         const colors=palette[finish]||palette.white;
         out+=`<defs><linearGradient id="${finishId}" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${colors[0]}"/><stop offset=".48" stop-color="${colors[1]}"/><stop offset=".72" stop-color="${colors[2]}"/><stop offset="1" stop-color="${colors[0]}"/></linearGradient></defs>`;
         out+=`<defs><clipPath id="${id}_floor"><polygon points="${floor.join(' ')}"/></clipPath></defs><g clip-path="url(#${id}_floor)">`;
-        const mountP=P;P=(u,v,z=0)=>mountP(u,v,z+(iso?(mat.type==='quartz'?20:12)*s:0));const start=out.length;drawSink(cw,ch,model);P=mountP;
+        const mountP=P;P=(u,v,z=0)=>mountP(u,v,z+(iso?(mat.type==='quartz'?20:12)*s:0));const start=out.length;drawSink(cw,ch,model,finish,mat.type==='quartz'?20:12);P=mountP;
         out=out.slice(0,start)+out.slice(start).replaceAll('fill="url(#stone)"',`fill="url(#${finishId})"`);
         out+='</g>'; 
         if(iso){for(let i=0;i<top.length;i++){const k=(i+1)%top.length;if(top[k][0]>top[i][0])out+=`<polygon points="${[top[i],top[k],floor[k],floor[i]].join(' ')}" fill="url(#stone)"/><polygon points="${[top[i],top[k],floor[k],floor[i]].join(' ')}" fill="#000" opacity=".045"/>`;}}
