@@ -445,7 +445,7 @@ function setup(){
       <input id="sink" type="checkbox" hidden>
       <div style="margin:10px 0 6px;font-weight:600">Мойка / раковина</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><label class="mountOption"><input id="sinkInt" type="checkbox"> ${cat==='b'?'Интегрированная раковина':'Интегрированная мойка'}</label><label class="mountOption"><input id="sinkUnder" type="checkbox"> ${cat==='b'?'Подстольная раковина':'Мойка подстольного монтажа'}</label></div>
-      <div id="sinkDetails"><label id="sinkFinishRow" hidden style="margin:8px 0">Цвет чаши<select id="sinkFinish" style="width:100%"><option value="white">Белый</option><option value="black">Чёрный</option><option value="steel">Нержавеющая сталь</option></select></label>
+      <div id="sinkDetails"><label id="sinkFinishRow" hidden style="margin:8px 0">Цвет чаши<select id="sinkFinish" style="width:100%"><option value="black">Чёрная</option><option value="bronze">Бронза</option><option value="graphite">Графит</option><option value="steel">Нержавеющая сталь</option></select></label>
         <label>Модель мойки<select id="model" style="width:100%">${models[cat].map(m=>`<option ${m==='413'?'selected':''} value="${m}">${m}</option>`).join('')}</select></label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
           <a id="sinkLink" target="_blank" rel="noopener"><img id="sinkPhoto" style="width:100%;height:95px;object-fit:contain" alt="Фото модели"></a>
@@ -467,7 +467,7 @@ function setup(){
       ${(cat==='k'||cat==='b')?`<input id="sink2" type="checkbox" hidden>
       <div style="margin:12px 0 6px;font-weight:600">Вторая мойка / раковина</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><label class="mountOption"><input id="sink2Int" type="checkbox"> Вторая интегрированная</label><label class="mountOption"><input id="sink2Under" type="checkbox"> Вторая подстольная</label></div>
-      <div id="sink2Details" hidden><label id="sink2FinishRow" hidden style="margin:8px 0">Цвет чаши<select id="sink2Finish" style="width:100%"><option value="white">Белый</option><option value="black">Чёрный</option><option value="steel">Нержавеющая сталь</option></select></label>
+      <div id="sink2Details" hidden><label id="sink2FinishRow" hidden style="margin:8px 0">Цвет чаши<select id="sink2Finish" style="width:100%"><option value="black">Чёрная</option><option value="bronze">Бронза</option><option value="graphite">Графит</option><option value="steel">Нержавеющая сталь</option></select></label>
         <label>Модель второй чаши<select id="model2" style="width:100%">${models[cat].map(m=>`<option ${m===(cat==='k'?'300':'201')?'selected':''} value="${m}">${m}</option>`).join('')}</select></label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0">
           <a id="sink2Link" target="_blank" rel="noopener"><img id="sink2Photo" style="width:100%;height:95px;object-fit:contain" alt="Фото модели"></a>
@@ -1004,7 +1004,7 @@ function draw(){
         const rim=Math.min(6,cw*.03,ch*.03), top=aperture(rim,0), floor=aperture(rim,iso?12*s:0), id='under_'+prefix;
         out+=`<defs><clipPath id="${id}"><polygon points="${top.join(' ')}"/></clipPath></defs><g clip-path="url(#${id})"><polygon points="${top.join(' ')}" fill="url(#stone)"/>`;
         const finish=$(prefix+'Finish')?.value||'white', finishId='finish_'+prefix;
-        const palette={white:['#fafafa','#dedfe0','#ffffff'],black:['#26282a','#101113','#44474a'],steel:['#aeb4b8','#e9edef','#777e83']};
+        const palette={white:['#fafafa','#dedfe0','#ffffff'],black:['#26282a','#101113','#44474a'],bronze:['#98704d','#d1ad83','#63482f'],graphite:['#565d63','#92999e','#33383d'],steel:['#aeb4b8','#e9edef','#777e83']};
         const colors=palette[finish]||palette.white;
         out+=`<defs><linearGradient id="${finishId}" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${colors[0]}"/><stop offset=".48" stop-color="${colors[1]}"/><stop offset=".72" stop-color="${colors[2]}"/><stop offset="1" stop-color="${colors[0]}"/></linearGradient></defs>`;
         out+=`<defs><clipPath id="${id}_floor"><polygon points="${floor.join(' ')}"/></clipPath></defs><g clip-path="url(#${id}_floor)">`;
@@ -1124,8 +1124,8 @@ function draw(){
     out+=`<text x="380" y="397" text-anchor="middle" fill="#263832" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" font-size="16" font-weight="600">${esc(mat.brand)} ${esc(mat.code)}</text>`;
   }
   const parts=[`${w} × ${d} мм`, `Толщина ${thickness} мм`]; if(cat==='w'&&$('windowReveals')?.checked)parts.push('Откосы: левый, правый, верхний · 12 мм'); if(wall)parts.push(`Стеновая панель ${wallHeight} × ${wallThick} мм (${[wallBack?'сзади':'',wallLeft?'слева':'',wallRight?'справа':''].filter(Boolean).join(', ')})`);
-  if($('sink')?.checked && sinkBox && !sinkBox.error) parts.push(`Мойка${vessel('sink')?' Massimo '+vesselModel('sink').name+' ('+vesselFinishText($('sinkVFinish')?.value||'white')+')':manualSink('sink')?'':' '+$('model').value}${$('sinkUnder')?.checked?' (подстольная, '+({white:'белая',black:'чёрная',steel:'нержавеющая сталь'}[$('sinkFinish')?.value]||'белая')+')':''}`);
-  if(sink2Box && !sink2Box.error) parts.push(`Вторая мойка${vessel('sink2')?' Massimo '+vesselModel('sink2').name+' ('+vesselFinishText($('sink2VFinish')?.value||'white')+')':manualSink('sink2')?'':' '+$('model2').value}${$('sink2Under')?.checked?' (подстольная, '+({white:'белая',black:'чёрная',steel:'нержавеющая сталь'}[$('sink2Finish')?.value]||'белая')+')':''}`);
+  if($('sink')?.checked && sinkBox && !sinkBox.error) parts.push(`Мойка${vessel('sink')?' Massimo '+vesselModel('sink').name+' ('+vesselFinishText($('sinkVFinish')?.value||'white')+')':manualSink('sink')?'':' '+$('model').value}${$('sinkUnder')?.checked?' (подстольная, '+({white:'белая',black:'чёрная',bronze:'бронза',graphite:'графит',steel:'нержавеющая сталь'}[$('sinkFinish')?.value]||'белая')+')':''}`);
+  if(sink2Box && !sink2Box.error) parts.push(`Вторая мойка${vessel('sink2')?' Massimo '+vesselModel('sink2').name+' ('+vesselFinishText($('sink2VFinish')?.value||'white')+')':manualSink('sink2')?'':' '+$('model2').value}${$('sink2Under')?.checked?' (подстольная, '+({white:'белая',black:'чёрная',bronze:'бронза',graphite:'графит',steel:'нержавеющая сталь'}[$('sink2Finish')?.value]||'белая')+')':''}`);
   if($('hob')?.checked && hobBox && !hobBox.error) parts.push(`Панель ${hobTypes[$('hobType')?.value||'4'].label}`);
   parts.push(iso?'Визуализация':'Вид сверху');
   out+=`<text x="380" y="416" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-size="12">${parts.slice(0,2).join(' · ')}</text><text x="380" y="432" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="2.5" paint-order="stroke" font-size="10">${parts.slice(2).join(' · ')}</text>`;
@@ -1682,7 +1682,7 @@ function orbitAddAccessories(group,cfg,topZ,materials,stoneMat){
  continue;
  }
  const spec=sinkSpecs[item.model]||[0,0,180,'box',15],depth=spec[2]/1000;
- const mat=item.under?new THREE.MeshStandardMaterial({color:({white:0xf4f4f4,black:0x242628,steel:0xb8c0c1})[item.finish]||0xf4f4f4,metalness:item.finish==='steel'?.65:0,roughness:.45,side:THREE.DoubleSide}):stoneMat;
+ const mat=item.under?new THREE.MeshStandardMaterial({color:({white:0xf4f4f4,black:0x242628,bronze:0x98704d,graphite:0x565d63,steel:0xb8c0c1})[item.finish]||0xf4f4f4,metalness:['steel','bronze','graphite','black'].includes(item.finish)?.65:0,roughness:.38,side:THREE.DoubleSide}):stoneMat;
  const contour=orbitContour(item,item.under?6:0);if(item.cabinetConflict){const g=new THREE.BufferGeometry().setFromPoints(contour.map(([x,y])=>new THREE.Vector3(x,y,topZ+.003)));group.add(new THREE.LineLoop(g,new THREE.LineBasicMaterial({color:0xe12525,depthTest:false})));}const ring=(scale,z)=>contour.map(([x,y])=>[cx+(x-cx)*scale,cy+(y-cy)*scale,z]);
  if(cfg.category==='b'){orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat);continue;}
  if(item.vessel){const z=topZ+item.vesselHeight/1000;const vm=item.vFinish==='stone'?stoneMat:new THREE.MeshStandardMaterial({color:0xf6f6f6,roughness:.35,side:THREE.DoubleSide});ringMesh([ring(.65,topZ),ring(1,z),ring(.94,z),ring(.58,topZ+.015),ring(0,topZ+.015)],vm);}
