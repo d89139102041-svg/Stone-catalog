@@ -1,0 +1,132 @@
+name: Hanex remaining supplier texture batch
+on:
+  push:
+    paths:
+      - '.github/workflows/hanex-remaining-batch.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Match supplier products and extract verified maps
+        run: |
+          python -m pip install Pillow beautifulsoup4 requests
+          python - <<'PY'
+          import requests, re, json, pathlib, io, zipfile, hashlib, concurrent.futures, time
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          from urllib.parse import urljoin,urlparse,unquote
+          root=pathlib.Path('configurator/assets/hanex-remaining')
+          root.mkdir(parents=True,exist_ok=True)
+          page=pathlib.Path('configurator/right-samples-test.html')
+          source=page.read_text(encoding='utf-8')
+          catalog=json.loads(pathlib.Path('acrylic/Hanex/catalog.json').read_text(encoding='utf-8'))
+          maps={}
+          for fn in ('externalHanexSheet','hanex3DTexture'):
+              match=re.search(r'function '+fn+r'\(m\)\{[^\n]+?\?\((\{.*?\})\)\[m.code\]',source)
+              if match: maps.update(json.loads(match.group(1)))
+          assert len(maps)==28, len(maps)
+          remaining={x['sku']:x for x in catalog['items'] if x['sku'] not in maps}
+          assert len(remaining)==79
+          base='https://ssd.su'
+          headers={'User-Agent':'Mozilla/5.0 (compatible; catalog texture verification)'}
+          def get(url,limit=4000000):
+              assert urlparse(url).hostname in ('ssd.su','www.ssd.su')
+              with requests.get(url,headers=headers,timeout=(15,60),stream=True) as r:
+                  r.raise_for_status()
+                  assert urlparse(r.url).hostname in ('ssd.su','www.ssd.su')
+                  b=bytearray()
+                  for chunk in r.iter_content(65536):
+                      b.extend(chunk)
+                      if len(b)>limit: raise ValueError('response exceeds limit')
+                  return bytes(b)
+          def soup(url): return BeautifulSoup(get(url),'html.parser')
+          product_links={}
+          seed=[base+'/brands/hanex/',base+'/actions/arkhivnye-dekory-hanex-spetsialnye-usloviya/',base+'/catalog/abakan/hanex-11/']
+          seeds=seed+[base+'/brands/hanex/?PAGEN_1='+str(i) for i in range(2,9)]+[base+'/catalog/abakan/hanex-11/?PAGEN_1='+str(i) for i in range(2,9)]
+          def add_links(doc,url):
+              for a in doc.select('a[href]'):
+                  link=urljoin(url,a['href'])
+                  path=urlparse(link).path
+                  if not path.startswith('/catalog/akrilovyy-kamen/hanex/'): continue
+                  slug=path.rstrip('/').split('/')[-1]
+                  for sku in remaining:
+                      if re.match(re.escape(sku.lower())+r'(?:-|$)',slug.lower()):
+                          product_links.setdefault(sku,link.split('?')[0])
+          for url in seeds:
+              try: add_links(soup(url),url)
+              except Exception as e: print('listing',url,str(e),flush=True)
+              time.sleep(.2)
+          for sku,slug in {'B-039':'b-039-brionne-wild-fire','BL-201':'bl-201-kashmere','CC-008':'cc-008-cascade-wave','P-002':'p-002-metal-grey','T-510':'t-510-haramis','GAD-003':'gad-003-omega','D-024':'d-024-silver-white','T-206':'t-206-charles-rose'}.items():
+              if sku in remaining: product_links.setdefault(sku,base+'/catalog/akrilovyy-kamen/hanex/'+slug+'/')
+          print('Matched product URLs:',len(product_links),flush=True)
+          def inspect(item):
+              sku,url=item
+              result={'sku':sku,'product':url}
+              try:
+                  doc=soup(url)
+                  h=doc.find('h1')
+                  if not h or not re.search(r'(?<![A-Z0-9])'+re.escape(sku)+r'(?![0-9])',h.get_text(' ',strip=True),re.I): raise ValueError('SKU not confirmed in product title')
+                  result['title']=h.get_text(' ',strip=True)
+                  candidates=set()
+                  for a in doc.select('a[href]'):
+                      href=urljoin(url,a['href'])
+                      if not urlparse(href).path.lower().endswith('.zip'): continue
+                      node=a
+                      for i in range(4):
+                          if node is None: break
+                          txt=node.get_text(' ',strip=True)
+                          if len(txt)<1000 and re.search(r'бесшовн.{0,30}текстур|V-Ray\s*/\s*Corona|3D-модел',txt,re.I):
+                              candidates.add(href); break
+                          node=node.parent
+                  if len(candidates)!=1:
+                      result.update(status='archive_not_unique',archives=sorted(candidates));return result
+                  archive=candidates.pop()
+                  result['archive']=archive
+                  with zipfile.ZipFile(io.BytesIO(get(archive,150000000))) as z:
+                      files=[i for i in z.infolist() if re.search(r'\.(png|jpe?g|tif{1,2}|webp)$',i.filename,re.I) and i.file_size<=60000000 and not re.search(r'normal|bump|roughness|gloss|reflect|preview|thumb|displace|mask|height|opacity',i.filename,re.I)]
+                      result['members']=[i.filename for i in files]
+                      if len(files)!=1: result['status']='ambiguous_image';return result
+                      data=z.read(files[0])
+                      with Image.open(io.BytesIO(data)) as im:
+                          if min(im.size)<512 or max(im.size)>16000: raise ValueError('invalid resolution')
+                          size=im.size
+                          im.verify()
+                      with Image.open(io.BytesIO(data)) as im:
+                          im.load()
+                          im=im.convert('RGB')
+                          im.thumbnail((2048,2048),Image.Resampling.LANCZOS)
+                          out=root/(sku+'.webp')
+                          im.save(out,quality=96,method=4)
+                      result.update(status='extracted',source_member=files[0].filename,source_pixels=size,source_sha256=hashlib.sha256(data).hexdigest(),file=out.name,physical_size_mm=None)
+              except Exception as e: result.update(status='error',error=str(e))
+              print(sku,result['status'],flush=True)
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              report=list(pool.map(inspect,sorted(product_links.items())))
+          report.extend({'sku':sku,'status':'product_not_found'} for sku in sorted(remaining.keys()-product_links.keys()))
+          report.sort(key=lambda x:x['sku'])
+          (root/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          selected={x['sku']:'assets/hanex-remaining/'+x['file'] for x in report if x['status']=='extracted'}
+          print('Selected',len(selected),'of',len(remaining),flush=True)
+          if selected:
+              pat=r'(function hanex3DTexture\(m\)\{[^\n]+?\?\()(\{.*?\})(\)\[m.code\])'
+              match=re.search(pat,source)
+              assert match
+              current=json.loads(match.group(2))
+              assert not set(current)&set(selected)
+              current.update(selected)
+              changed=source[:match.start(2)]+json.dumps(current,separators=(',',':'))+source[match.end(2):]
+              page.write_text(changed,encoding='utf-8')
+          PY
+      - name: Save batch and report
+        run: |
+          git add configurator/assets/hanex-remaining/ configurator/right-samples-test.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Import remaining matched Hanex supplier texture maps into test only"
+          git push origin HEAD:main
