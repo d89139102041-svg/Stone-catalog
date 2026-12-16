@@ -538,6 +538,7 @@ function setup(){
     `;
   }
 
+  if(cat==='b')$('options').insertAdjacentHTML('beforeend','<div style="margin:12px 0 6px"><label class="mountOption"><input id="bathWasher" type="checkbox"> Стиральная машина</label><div id="bathWasherDetails" hidden><label style="margin-top:8px">Расположение<select id="bathWasherSide" style="width:100%"><option value="left">Слева</option><option value="right" selected>Справа</option></select></label><p id="bathWasherHint" class="hint" aria-live="polite"></p></div></div>');
   if(cat==='b')for(const p of ['sink','sink2']){const u=$(p+'Under');u.closest('label').insertAdjacentHTML('afterend',`<label class="mountOption"><input id="${p}Vessel" type="checkbox"> Настольная Massimo</label>`);$(p+'Details').insertAdjacentHTML('afterbegin',vesselUI(p));}
   for(const [k,v] of Object.entries(saved[cat+form]||{})){
     if($(k)){
@@ -1125,10 +1126,20 @@ function draw(){
     }
   }
   const placed=[sinkBox,sink2Box,hobBox].filter(v=>v&&!v.error);
+  if(cat==='b'&&$('bathWasher')){
+    const enabled=$('bathWasher').checked, details=$('bathWasherDetails'),hint=$('bathWasherHint');
+    details.hidden=!enabled;
+    if(enabled){
+      const choice=planBathroomWasher(cabinetConfig,cabinetPlan,placed,$('bathWasherSide').value,wallBoxes);
+      cabinetPlan=choice.plan;
+      hint.textContent=choice.message;hint.style.color=choice.ok?'#355f46':'#b42318';
+      if(!choice.ok&&!$('error').textContent)$('error').textContent=choice.message;
+    }else hint.textContent='';
+  }
   for(const prefix of ['sink','sink2'])for(const suffix of ['X','Y','W','D']){$(prefix+suffix)?.classList.remove('cabinetConflict');$(prefix+suffix)?.removeAttribute('aria-invalid');}
   if(cat==='k'||cat==='b')for(const box of placed.filter(v=>v.prefix!=='hob'&&!(cat==='b'&&vessel(v.prefix)))){
     const q=sinkLocal(box.prefix),along=q.zone==='main'?box.x:box.y,size=q.zone==='main'?box.bw:box.bh;
-    const fits=cabinetPlan.some(m=>(q.zone==='main'?m.run.main:m.run.side===q.zone)&&cabinetFitsSink(m,along,size));
+    const fits=cabinetPlan.some(m=>!m.washer&&(q.zone==='main'?m.run.main:m.run.side===q.zone)&&cabinetFitsSink(m,along,size));
     if(!fits){box.cabinetConflict=true;for(const suffix of ['X','W']){$(box.prefix+suffix)?.classList.add('cabinetConflict');$(box.prefix+suffix)?.setAttribute('aria-invalid','true');}
       $('error').textContent='Невозможно: мойка пересекает боковину тумбы или не помещается в ней. Измените отступ.';
       $('pdf').disabled=$('save').disabled=$('print').disabled=true;
@@ -1453,6 +1464,36 @@ function cabinetLayout(cfg){
  for(const run of runs){let left=0,right=0;if(cfg.form==='U'&&run.main){left=Math.min(1000,run.length/2);right=Math.min(1000,run.length-left);if(left>=600)result.push({run,start:run.start,width:left,corner:'left'});if(right>=600)result.push({run,start:run.start+run.length-right,width:right,corner:'right'});}const fit=cfg.category==='k'?kitchenFitModules(run.length-left-right):orbitFitModules(run.length-left-right,cfg.category==='b');let start=run.start+left+fit.filler/2;fit.widths.forEach((width,i)=>{result.push({run,start,width,drawer:run===main&&i===Math.floor(fit.widths.length/2)});start+=width;});}
  return result;
 }
+// Washer dimensions are a generic visual model, not a specific manufacturer's installation sheet.
+function planBathroomWasher(cfg,original,items,side,walls=[]){
+  const fail=message=>({ok:false,plan:original,message});
+  const depth=[600,500,450].find(d=>d+40<=cfg.d);
+  if(!depth)return fail('Для стиральной машины нужна глубина столешницы от 490 мм (с монтажным запасом).');
+  const run=cabinetRuns(cfg).find(r=>r.main);
+  if(!run)return fail('Нет прямого участка для стиральной машины.');
+  const main=original.filter(m=>m.run.main),others=original.filter(m=>!m.run.main);
+  const left=run.start+(main.find(m=>m.corner==='left')?.width||0);
+  const right=run.start+run.length-(main.find(m=>m.corner==='right')?.width||0);
+  if(right-left<600)return fail('На выбранной стороне нет свободного отсека 600 мм.');
+  const start=side==='left'?left:right-600;
+  const rear=25,front=rear+depth;
+  const washer={run,start,width:600,washer:true,washerDepth:depth,drawer:false};
+  const footprint={x:start,y:rear,bw:600,bh:depth};
+  if([...items.filter(m=>m.prefix!=='hob'),...walls].some(m=>worktopItemsOverlap(footprint,m)))return fail('Стиральная машина пересекается с раковиной или стеновой панелью. Выберите другую сторону или измените расположение чаши.');
+  const corner=main.filter(m=>m.corner);
+  const remain=right-left-600,fit=orbitFitModules(remain,true);
+  const otherStart=side==='left'?start+600:right-600-remain;
+  // Leave any unused width at the outside of the remaining cabinet run.
+  let x=otherStart+(side==='right'?fit.filler:0);
+  const rebuilt=fit.widths.map(width=>{const m={run,start:x,width};x+=width;return m;});
+  const candidate=[...others,...corner,...rebuilt,washer].sort((a,b)=>a.start-b.start);
+  for(const item of items){
+    if(item.prefix==='hob'||vessel(item.prefix))continue;
+    const zone=item.zone||'main',along=zone==='main'?item.x:item.y,size=zone==='main'?item.bw:item.bh;
+    if(!candidate.some(m=>!m.washer&&(zone==='main'?m.run.main:m.run.side===zone)&&cabinetFitsSink(m,along,size)))return fail('На выбранной стороне нельзя поставить машинку без пересечения с тумбой раковины. Измените отступ раковины или выберите другую сторону.');
+  }
+  return {ok:true,plan:candidate,message:'Машинка: 590 × '+depth+' × 800 мм (Ш × Г × В). Спереди не выступает; сзади 25 мм запаса.'};
+}
 function currentCabinetConfig(){const n=id=>Number($(id)?.value||0);return {form,category:cat,rightWing:rightWing(),w:n('w'),d:n('d'),h:n('h'),a:n('a'),j:n('j'),b:n('b')};}
 function worktopItemsOverlap(a,b){
   return a.x<b.x+b.bw&&a.x+a.bw>b.x&&a.y<b.y+b.bh&&a.y+a.bh>b.y;
@@ -1700,11 +1741,12 @@ function orbitAddCabinet(group,run,startMm,widthMm,type,materials,corner){
     if(axis==='x')orbitAddBox(group,THREE,[widthAlong,p*.72,height],[along,frontY,z],materials.front);
     else orbitAddBox(group,THREE,[p*.72,widthAlong,height],[frontX,along,z],materials.front);
   };
-  if(type==='drawers'){
-    for(let i=0;i<3;i++){
-      const available=bodyH-golaH, z=plinth+available*(i+.5)/3;
-      addFront(centerAlong,width-2*frontGap,z,available/3-.012);
-      if(i<2){const railZ=plinth+available*(i+1)/3;if(axis==='x')orbitAddBox(group,THREE,[width-2*frontGap,.012,.012],[cx,frontY-.005,railZ],materials.gola,false);else orbitAddBox(group,THREE,[.012,width-2*frontGap,.012],[frontX+(run.side==='left'?-.005:.005),cy,railZ],materials.gola,false);}
+  if(type==='drawers'||type==='bathDrawers'){
+    const count=type==='bathDrawers'?2:3;
+    for(let i=0;i<count;i++){
+      const available=bodyH-golaH, z=plinth+available*(i+.5)/count;
+      addFront(centerAlong,width-2*frontGap,z,available/count-.012);
+      if(i<count-1){const railZ=plinth+available*(i+1)/count;if(axis==='x')orbitAddBox(group,THREE,[width-2*frontGap,.012,.012],[cx,frontY-.005,railZ],materials.gola,false);else orbitAddBox(group,THREE,[.012,width-2*frontGap,.012],[frontX+(run.side==='left'?-.005:.005),cy,railZ],materials.gola,false);}
     }
   }else{
     const blind=corner==='left'?Math.min(width-.05,(run.cornerLeft||0)/1000):corner==='right'?Math.min(width-.05,(run.cornerRight||0)/1000):0;
@@ -1715,6 +1757,24 @@ function orbitAddCabinet(group,run,startMm,widthMm,type,materials,corner){
       addFront(along,aw,plinth+.004+frontHeight/2,frontHeight);
     }
   }
+}
+function orbitAddWasher(group,m){
+  const x=(m.start+m.width/2)/1000,depth=m.washerDepth/1000,back=.025,front=back+depth;
+  const white=new THREE.MeshStandardMaterial({color:0xf3f3ef,roughness:.37});
+  const dark=new THREE.MeshStandardMaterial({color:0x22272a,roughness:.32});
+  const chrome=new THREE.MeshStandardMaterial({color:0xb9c0c2,metalness:.75,roughness:.24});
+  const glass=new THREE.MeshPhysicalMaterial({color:0x384650,roughness:.13,clearcoat:1,metalness:.22});
+  const box=(w,d,h,cx,cy,cz,mat)=>orbitAddBox(group,THREE,[w,d,h],[cx,cy,cz],mat);
+  const cyl=(radius,d,cx,cy,cz,mat)=>{const mesh=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,d,64),mat);mesh.position.set(cx,cy,cz);group.add(mesh);return mesh;};
+  box(.590,depth-.030,.786,x,back+(depth-.030)/2,.393,white);
+  box(.584,.010,.775,x,front-.025,.397,white);
+  cyl(.221,.016,x,front-.016,.365,dark);
+  cyl(.204,.010,x,front-.008,.365,chrome);
+  cyl(.173,.008,x,front-.004,.365,glass);
+  box(.174,.007,.065,x-.177,front-.013,.733,white);
+  box(.131,.005,.038,x+.192,front-.012,.737,dark);
+  cyl(.040,.014,x+.025,front-.008,.735,chrome);
+  for(const dx of [-.215,.215])box(.05,.045,.014,x+dx,back+.05,.007,dark);
 }
 const massimoShapeProfiles={
           tondo: {exp:1,foot:.99,power:1,wall:8,floor:14,flat:.90,wave:0,kind:'cylinder'},
@@ -2304,8 +2364,8 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     return;
   }
   // Bathroom and window display: a compact architectural room cutaway.
-  const W=Math.max(6,width*2+2.5),D=Math.max(bathroom?2.68:1.65,depth+1.08),H=Math.max(3.3,sillZ+1.62),front=back-D,midY=(front+back)/2,wallT=windowRoom?depth+.035:.105;
-  s.roomSpan=Math.max(1.83,width,depth);s.roomTargetY=midY;
+  const W=Math.max(bathroom?width+5.7:6,width*2+2.5),D=Math.max(bathroom?3.05:1.65,depth+1.08),H=Math.max(3.3,sillZ+1.62),front=back-D,midY=(front+back)/2,wallT=windowRoom?depth+.035:.105;
+  s.roomSpan=Math.max(1.83,bathroom?width+3.8:width,depth);s.roomTargetY=midY;
   s.scene.background.set(0xd8d1c8);
   const plaster=finish(0xf0ede7,.86),trim=finish(0xf5f2ed,.5),base=finish(0x333435,.7),black=finish(0x18191a,.37);
   const roomBox=(parent,w,d,h,x,y,z,mat,cast=true)=>orbitAddBox(parent,THREE,[w,d,h],[x,y,z],mat,cast);
@@ -2369,6 +2429,56 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     const fabric=new THREE.PlaneGeometry(.214,.415,44,12),p=fabric.attributes.position;
     for(let i=0;i<p.count;i++){const u=p.getX(i),v=p.getY(i);p.setZ(i,.008*Math.sin(u*107)+.005*Math.cos(65*u+v*3));}
     fabric.computeVertexNormals();const towel=new THREE.Mesh(fabric,cloth);towel.rotation.x=Math.PI/2;towel.position.set(railX,back-.11,.995);backdrop.add(towel);
+    // White ceramic wall-hung WC, built-in cistern enclosure, flush plate and two buttons.
+    const ceramic=new THREE.MeshPhysicalMaterial({color:0xf5f4ee,roughness:.25,clearcoat:.28,side:THREE.DoubleSide});
+    const cavity=new THREE.MeshStandardMaterial({color:0xe8e9e6,roughness:.35,side:THREE.DoubleSide});
+    const water=new THREE.MeshPhysicalMaterial({color:0xabbfc4,roughness:.2,clearcoat:.7,side:THREE.DoubleSide});
+    const wcX=width/2+.93,installY=back-.11,wcBack=back-.23;
+    roomBox(backdrop,.66,.225,1.13,wcX,installY,.565,plaster);
+    roomBox(backdrop,.69,.24,.027,wcX,installY,1.144,trim);
+    roomBox(backdrop,.225,.014,.145,wcX,wcBack-.009,.94,black,false);
+    for(const [dx,w] of [[-.039,.071],[.055,.095]])roomBox(backdrop,w,.008,.077,wcX+dx,wcBack-.021,.94,mat(0x3b3e3e,.55),false);
+    // Ring surfaces form a genuinely open bowl, not a solid white ellipsoid.
+    function sanitaryRings(cx,cy,rings,exp,material){
+      const pos=[],idx=[],N=72;
+      for(const [rx,ry,z,dy=0] of rings)for(let i=0;i<N;i++){
+        const a=i*Math.PI*2/N,u=Math.cos(a),v=Math.sin(a);
+        pos.push(cx+rx*Math.sign(u)*Math.pow(Math.abs(u),exp),cy+dy+ry*Math.sign(v)*Math.pow(Math.abs(v),exp),z);
+      }
+      for(let j=0;j<rings.length-1;j++)for(let i=0;i<N;i++){
+        const a=j*N+i,b=j*N+(i+1)%N;idx.push(a,b,b+N,a,b+N,a+N);
+      }
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+      const mesh=new THREE.Mesh(g,material);mesh.castShadow=mesh.receiveShadow=true;backdrop.add(mesh);return mesh;
+    }
+    const wcY=wcBack-.275;
+    roomBox(backdrop,.27,.18,.19,wcX,wcBack-.088,.305,ceramic);
+    sanitaryRings(wcX,wcY,[[.001,.001,.205,.06],[.12,.17,.213,.035],[.172,.257,.29],[.184,.274,.395],[.181,.273,.42],[.15,.232,.422],[.133,.208,.39],[.09,.13,.30,.025],[.001,.001,.27,.04]],.82,ceramic);
+    sanitaryRings(wcX,wcY,[[.181,.27,.42],[.185,.271,.43],[.177,.261,.449],[.144,.221,.449],[.139,.215,.438],[.15,.232,.423]],.82,ceramic);
+    sanitaryRings(wcX,wcY,[[.001,.001,.284,.04],[.058,.088,.284,.04]],1,water);
+    fade(wcX,wcY,.002,.62,.86,false,.35);
+    // Bath against the same wall to the left, with a wall-mounted rain shower above it.
+    const tubX=-width/2-1.56,tubY=back-.415;
+    sanitaryRings(tubX,tubY,[[.001,.001,.07],[.76,.31,.07],[.83,.365,.16],[.85,.38,.55],[.845,.378,.575],[.765,.305,.575],[.727,.277,.53],[.60,.235,.18],[.53,.205,.135],[.001,.001,.13]],.30,ceramic);
+    const drain=new THREE.Mesh(new THREE.CircleGeometry(.026,32),gold);drain.position.set(tubX-.54,tubY,.141);backdrop.add(drain);
+    const showerX=tubX-.49,showerY=back-.065;
+    const showerMat=mat(0x17191a,.62,.22);
+    for(const z of [.99,1.87])bar([showerX,back-.008,z],[showerX,showerY,z],.027,showerMat);
+    bar([showerX,showerY,.94],[showerX,showerY,2.23],.012,showerMat);
+    bar([showerX,showerY,2.23],[showerX,back-.39,2.23],.012,showerMat);
+    bar([showerX,back-.39,2.23],[showerX,back-.39,2.19],.014,showerMat);
+    roomBox(backdrop,.245,.245,.018,showerX,back-.39,2.18,showerMat,false);
+    const nozzleMat=mat(0x717474,.8);
+    for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)roomBox(backdrop,.008,.008,.003,showerX+i*.031,back-.39+j*.031,2.169,nozzleMat,false);
+    bar([showerX-.15,back-.09,.91],[showerX+.15,back-.09,.91],.034,showerMat);
+    bar([showerX,back-.09,.91],[showerX,back-.22,.91],.018,showerMat);
+    bar([showerX,back-.22,.91],[showerX,back-.22,.875],.018,showerMat);
+    const handX=showerX+.20;
+    bar([handX,back-.095,1.38],[handX,back-.095,1.57],.018,showerMat);
+    bar([handX,back-.095,1.57],[handX,back-.14,1.60],.034,showerMat);
+    const hose=new THREE.CatmullRomCurve3([[showerX+.10,back-.12,.90],[showerX+.12,back-.15,.68],[handX+.09,back-.17,.65],[handX+.13,back-.13,1.05],[handX,back-.095,1.38]].map(v=>new THREE.Vector3(...v)));
+    backdrop.add(new THREE.Mesh(new THREE.TubeGeometry(hose,40,.007,8,false),showerMat));
+    fade(tubX,tubY,.002,1.85,.92,false,.32);
     // Reveal the opposite wall through the mirror and when orbiting behind the vanity.
     if(reflection.isReflector||reflection.getRenderTarget){
       const opposite=new THREE.Group();room.add(opposite);opposite.visible=false;
@@ -2442,11 +2552,20 @@ function orbitBuildModel(points,cfg){
   if(cfg.category==='k'||bath){
     const runs=cabinetRuns(cfg);
     // Continuous toe-kick and recessed black Gola rail along each cabinet run.
-    for(const run of runs){const len=run.length/1000;if(len<=0)continue;const c=(run.start+run.length/2)/1000,sign=run.axis==='x'||run.side==='left'?1:-1;const cross=run.axis==='x'?run.centerY:run.centerX;const front=cross+sign*run.depth/2;const kick=front-sign*.07;const rail=front-sign*.004;if(run.axis==='x'){if(!bath)orbitAddBox(group,THREE,[len,.018,plinth],[c,kick,plinth/2],mats.kick);orbitAddBox(group,THREE,[len,.018,.035],[c,rail,topZ-.0175],mats.gola);}else{if(!bath)orbitAddBox(group,THREE,[.018,len,plinth],[kick,c,plinth/2],mats.kick);orbitAddBox(group,THREE,[.018,len,.035],[rail,c,topZ-.0175],mats.gola);}}
+    for(const run of runs){const len=run.length/1000;if(len<=0)continue;const c=(run.start+run.length/2)/1000,sign=run.axis==='x'||run.side==='left'?1:-1;const cross=run.axis==='x'?run.centerY:run.centerX;const front=cross+sign*run.depth/2;const kick=front-sign*.07;const rail=front-sign*.004;if(run.axis==='x'){if(!bath)orbitAddBox(group,THREE,[len,.018,plinth],[c,kick,plinth/2],mats.kick);if(!bath)orbitAddBox(group,THREE,[len,.018,.035],[c,rail,topZ-.0175],mats.gola);}else{if(!bath)orbitAddBox(group,THREE,[.018,len,plinth],[kick,c,plinth/2],mats.kick);if(!bath)orbitAddBox(group,THREE,[.018,len,.035],[rail,c,topZ-.0175],mats.gola);}}
     const modules=cfg.cabinetPlan;
-    const hasBasin=m=>bath&&cfg.items.some(v=>v.prefix!=='hob'&&!v.vessel&&(v.zone==='main'?m.run.main:m.run.side===v.zone)&&(m.run.axis==='x'?v.x:v.y)<m.start+m.width&&(m.run.axis==='x'?v.x+v.bw:v.y+v.bh)>m.start);
-    if(bath){const preferred=modules.find(m=>m.drawer&&!hasBasin(m))||modules.find(m=>!m.corner&&!hasBasin(m));for(const m of modules)m.drawer=m===preferred;}
-    for(const m of modules){orbitAddCabinet(group,m.run,m.start,m.width,m.drawer?'drawers':'doors',bath?{...mats,skipShelf:hasBasin(m)}:mats,m.corner);moduleCount++;if(m.drawer)drawerCount++;}
+    const hasBasin=m=>bath&&cfg.items.some(v=>v.prefix!=='hob'&&(v.zone==='main'?m.run.main:m.run.side===v.zone)&&(m.run.axis==='x'?v.x:v.y)<m.start+m.width&&(m.run.axis==='x'?v.x+v.bw:v.y+v.bh)>m.start);
+    if(bath){for(const m of modules)m.drawer=!m.washer&&!m.corner&&hasBasin(m);}
+    for(const m of modules){
+      if(bath&&m.washer){orbitAddWasher(group,m);continue;}
+      if(bath){
+        const run=m.run,len=m.width/1000,c=(m.start+m.width/2)/1000;
+        if(run.axis==='x')orbitAddBox(group,THREE,[len,.018,.035],[c,run.centerY+run.depth/2-.004,topZ-.0175],mats.gola);
+        else orbitAddBox(group,THREE,[.018,len,.035],[run.centerX+(run.side==='left'?1:-1)*(run.depth/2-.004),c,topZ-.0175],mats.gola);
+      }
+      orbitAddCabinet(group,m.run,m.start,m.width,m.drawer?(bath?'bathDrawers':'drawers'):'doors',bath?{...mats,skipShelf:hasBasin(m)}:mats,m.corner);
+      moduleCount++;if(m.drawer)drawerCount++;
+    }
   }
   if(bath)studioBathFittings(group,cfg,topZ+thick);
   orbitAddAccessories(group,cfg,topZ+thick,mats,stoneMat);if(cfg.category==='w')orbitAddWindow(group,cfg,topZ+thick,stoneMat);
