@@ -692,7 +692,7 @@ function materialMount(force=false){
 function draw(){
 
   materialMount();
-  $('openSlab').textContent=!slabRelative(mat)?'Фото образца':'Фото целого листа';
+  $('openSlab').textContent=slabRelative(mat)?'Фото целого листа':externalHanexSheet(mat)?'Фото листа (источник)':'Фото образца';
   showScale(mat);const [tileW,tileH]=textureSize(mat,mat.imageRatio);
   for(const prefix of ['sink','sink2']) syncMountMode(prefix);
   if($('model')){
@@ -1243,6 +1243,7 @@ function additionalSheet(m){
  const ids={'HANEX':['CC-001','CC-005'],'HI-MACS':['M601','M603','M605','M612','M614','M615','M617']};
  return ids[m.brand]?.includes(m.code)?'configurator/assets/sheet-catalog/'+m.code+'.jpg':null;
 }
+function externalHanexSheet(m){return m?.brand==='HANEX'?({"CS-502":"https://ssd.su/upload/iblock/8a3/r4zc21es3lwdzbjy88u7smnx8x526op1.jpg","ST-106":"https://ssd.su/upload/iblock/620/8nww8kzoif6yjl8un0gppily3vw6o6h8.jpg"})[m.code]||null:null;}
 function slabRelative(m){if(additionalSheet(m))return additionalSheet(m);if(m.brand==='GRANDEX'&&/^A-411(?: |$)/.test(m.code))return null;if(m.slabPath)return m.slabPath;const source=sources.find(x=>x.brand===m.brand);if(!source)return null;const file=decodeURIComponent(m.url.split('/').pop());return slabFiles[source.path+'/'+file]||null;}
 function slabFilename(m,original){return (original&&slabRelative(m)?.split('/').pop())||decodeURIComponent(m.url.split('/').pop());}
 function slabCandidates(m){const path=slabRelative(m);if(!path)return [m.thumb];const encoded=path.split('/').map(encodeURIComponent).join('/');const raw='https://raw.githubusercontent.com/d89139102041-svg/Stone-catalog/main/'+encoded;return path.startsWith('slabs/')?[raw]:['../'+encoded,raw];}
@@ -1251,7 +1252,7 @@ function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image
 async function getSlab(m){for(const url of slabCandidates(m)){try{const r=await fetch(url);if(!r.ok)continue;const blob=await r.blob();if(!blob.type.startsWith('image/'))continue;return {blob,original:!!slabRelative(m)};}catch(e){}}if(slabRelative(m)){const r=await fetch(m.thumb);if(r.ok){const blob=await r.blob();if(blob.type.startsWith('image/'))return {blob,original:false};}}throw Error('Не удалось загрузить фотографию листа');}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 let slabSelected=null;
-$('openSlab').onclick=()=>{const m=mat;const images=slabCandidates(m);if(!images.includes(m.thumb))images.push(m.thumb);openImageViewer(m.brand+' '+m.code+' '+(m.name||''),images,decodeURIComponent(m.url.split('/').pop()),m);};
+$('openSlab').onclick=()=>{const m=mat;const external=!slabRelative(m)&&externalHanexSheet(m);if(external){openImageViewer(m.brand+' '+m.code+' — фото листа с сайта поставщика',[external],m.code+'-sheet.jpg');return;}const images=slabCandidates(m);if(!images.includes(m.thumb))images.push(m.thumb);openImageViewer(m.brand+' '+m.code+' '+(m.name||''),images,decodeURIComponent(m.url.split('/').pop()),m);};
 $('closeSlab').onclick=()=>$('slabDialog').close();
 $('saveSlab').onclick=async()=>{try{const {blob,original}=await getSlab(slabSelected);downloadBlob(blob,slabFilename(slabSelected,original));}catch(e){$('slabStatus').textContent=e.message;}};
 $('shareSlab').onclick=async()=>{try{const {blob,original}=await getSlab(slabSelected);const f=new File([blob],slabFilename(slabSelected,original),{type:blob.type});if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:slabSelected.brand+' '+slabSelected.code});}else{downloadBlob(blob,f.name);$('slabStatus').textContent='Фото сохранено для отправки клиенту.';}}catch(e){if(e.name!=='AbortError')$('slabStatus').textContent=e.message;}};
