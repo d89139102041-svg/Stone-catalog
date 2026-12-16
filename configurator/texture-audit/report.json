@@ -1,0 +1,18 @@
+{
+  "materials": 623,
+  "errors": [],
+  "pixel_candidates": {
+    "solid_candidate": 192,
+    "manual_review": 195,
+    "directional_candidate": 73,
+    "grain_candidate": 163
+  },
+  "flags": {
+    "slab_face_crop_or_ratio_review": 251,
+    "texture_scale_unverified": 623,
+    "sheet_scale_unverified": 623,
+    "pattern_review": 448,
+    "no_sheet_photo": 237
+  },
+  "note": "Automated pixel screening only. Not a visual or physical-scale certification."
+}
