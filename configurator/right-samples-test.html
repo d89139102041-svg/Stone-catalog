@@ -2173,7 +2173,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
       if(material)materials.add(material);
     });
     geometries.forEach(geometry=>geometry.dispose());
-    materials.forEach(material=>{material.map?.dispose();if(s.room?.userData.signature?.startsWith('w:')){material.normalMap?.dispose();material.bumpMap?.dispose();}material.dispose();});
+    materials.forEach(material=>{if(!material.userData?.borrowedStoneMap)material.map?.dispose();if(s.room?.userData.signature?.startsWith('w:')){material.normalMap?.dispose();material.bumpMap?.dispose();}material.dispose();});
     s.scene.remove(s.room);
   }
   const room=new THREE.Group();
@@ -2304,13 +2304,32 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
       edge=b;
     }
     masonry(W/2-edge,upper-bottom,(edge+W/2)/2,(bottom+upper)/2);
-    const neutralFrame=finish(0x303334,.53),neutralSill=finish(0xe3ded5,.64);
+    const neutralFrame=finish(0x303334,.53);
+    // Independent material instance with a borrowed copy of the current stone texture.
+    // The room is cached across material selections, so update this material on every redraw.
+    const sideStone=new THREE.MeshPhysicalMaterial({color:0xd1c9bb,roughness:.46,side:THREE.DoubleSide});
+    sideStone.userData.stonePhysicalUV=true;
+    sideStone.userData.borrowedStoneMap=true;
+    room.userData.sideStone=sideStone;
+    room.userData.sideReveals=[];
     const glazing=new THREE.MeshPhysicalMaterial({color:0xc3dbe3,transparent:true,opacity:.045,roughness:.2,depthWrite:false,side:THREE.DoubleSide});
     const fy=outer-.065,frameH=upper-lower;
     for(const [a,b] of [leftSide,rightSide]){
       const x=(a+b)/2,w=b-a,sillBottom=Math.max(bottom,lower-.032);
       masonry(w,sillBottom-bottom,x,(sillBottom+bottom)/2);
-      rb(w+.10,outer-face+.13,.032,x,(outer+face)/2-.035,lower-.016,neutralSill,false);
+      rb(w+.10,outer-face+.13,.032,x,(outer+face)/2-.035,lower-.016,sideStone,false);
+      // Same 12 mm stone reveals as the central opening. Stop at the frame,
+      // leaving glazing and frame unobstructed.
+      const revealT=.012,revealBack=fy-.045,revealDepth=revealBack-face;
+      if(revealDepth>.002){
+        const revealY=(face+revealBack)/2;
+        const revealMeshes=[
+          rb(revealT,revealDepth,frameH-revealT,a+revealT/2,revealY,lower+(frameH-revealT)/2,sideStone,false),
+          rb(revealT,revealDepth,frameH-revealT,b-revealT/2,revealY,lower+(frameH-revealT)/2,sideStone,false),
+          rb(w-2*revealT,revealDepth,revealT,x,revealY,upper-revealT/2,sideStone,false)
+        ];
+        for(const mesh of revealMeshes)if(mesh){mesh.visible=false;room.userData.sideReveals.push(mesh);}
+      }
       for(const xp of [a+.025,x,b-.025])rb(.045,.085,frameH,xp,fy,(lower+upper)/2,neutralFrame,false);
       for(const zp of [lower+.025,upper-.025])rb(w,.085,.045,x,fy,zp,neutralFrame,false);
       plane(backdrop,w-.082,frameH-.082,glazing,x,fy+.025,(lower+upper)/2,true);
@@ -2577,6 +2596,17 @@ function orbitBuildModel(points,cfg){
     s.room.traverse(o=>{if(o.material?.isMeshStandardMaterial)o.material.envMapIntensity=.32});
     group.traverse(o=>{if(o.material?.isMeshStandardMaterial&&o.material!==stoneMat&&!o.material.userData.stonePhysicalUV)o.material.envMapIntensity=Math.min(.42,o.material.envMapIntensity)});
     stoneMat.envMapIntensity=.44;
+  }
+  if(windowActive&&s.room?.userData.sideStone){
+    // Copy the current material parameters and texture reference; do not dispose
+    // the texture when the architectural room is rebuilt.
+    const sideStone=s.room.userData.sideStone;
+    const previousMap=sideStone.map;
+    sideStone.copy(stoneMat);
+    sideStone.userData.borrowedStoneMap=true;
+    if(previousMap!==sideStone.map)sideStone.needsUpdate=true;
+    const reveals=!!$('windowReveals')?.checked;
+    for(const mesh of s.room.userData.sideReveals||[])mesh.visible=reveals;
   }
   const span=windowActive?maxDim:Math.max(maxDim,s.roomSpan||0);s.span=span;const shadowSpan=Math.max(2.2,span*.78+1);const sc=s.key.shadow.camera;sc.left=-shadowSpan;sc.right=shadowSpan;sc.top=shadowSpan;sc.bottom=-shadowSpan;s.key.intensity=bath?.83:windowActive?.51:1.15;s.key.shadow.radius=3;s.key.position.set(-shadowSpan*.8,-shadowSpan*1.1,shadowSpan*1.8);sc.far=shadowSpan*6;sc.updateProjectionMatrix();s.camera.far=Math.max(100,span*20);s.camera.updateProjectionMatrix();
   s.resize();if(!s.fitted){orbitResetCamera();s.fitted=true;}
