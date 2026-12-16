@@ -1606,7 +1606,7 @@ function orbitCreateScene(){
   return state;
 }
 function orbitResetCamera(){
-  const s=orbit3DState;if(!s)return;s.resize?.();const span=s.span||3;const aspect=Math.max(.2,s.camera.aspect||1);const kitchen=s.cameraKey==='k',isWindow=s.cameraKey==='w',tan=Math.tan(THREE.Math.degToRad(s.camera.fov/2)),distance=s.cameraKey==='b'?Math.max(aspect>1.8?3.11:3.36,(span*.5+.18)/(tan*aspect)*1.14):isWindow?Math.max(aspect>1.8?3.52:3.95,((s.windowSpan||1.4)/2+.25)/(tan*aspect)*1.1):Math.max(kitchen?3:2.65,span*(kitchen?1.57:1.43)/Math.min(1,aspect));const z=kitchen?1.15:s.cameraKey==='b'?(aspect>1.8?1.17:1.13):s.cameraKey==='w'?(s.targetZ||1.43):(s.targetZ??.45),x=kitchen?.25:0,y=kitchen?(s.roomTargetY||0):0;s.controls.maxDistance=Math.max(18,distance*2);s.controls.target.set(x,y,z);s.camera.position.set(x-distance*(kitchen?.60:s.cameraKey==='b'?.20:isWindow?.28:.30),y-distance*.90,z+distance*(kitchen?.60:s.cameraKey==='b'?.35:isWindow?.395:.20));s.controls.update();
+  const s=orbit3DState;if(!s)return;s.resize?.();const span=s.span||3;const aspect=Math.max(.2,s.camera.aspect||1);const kitchen=s.cameraKey==='k',isWindow=s.cameraKey==='w',tan=Math.tan(THREE.Math.degToRad(s.camera.fov/2)),distance=s.cameraKey==='b'?Math.max(aspect>1.8?3.11:3.36,(span*.5+.18)/(tan*aspect)*1.14):isWindow?Math.max(aspect>1.8?3.52:3.95,((aspect>=1.2?Math.max(s.windowSpan||1.4,(s.windowContextSpan||1.4)*.94):s.windowSpan||1.4)/2+.15)/(tan*aspect)*1.12):Math.max(kitchen?3:2.65,span*(kitchen?1.57:1.43)/Math.min(1,aspect));const z=kitchen?1.15:s.cameraKey==='b'?(aspect>1.8?1.17:1.13):s.cameraKey==='w'?(s.targetZ||1.43):(s.targetZ??.45),x=kitchen?.25:isWindow?(s.windowFocusX||0):0,y=kitchen?(s.roomTargetY||0):0;s.controls.maxDistance=Math.max(18,distance*2);s.controls.target.set(x,y,z);s.camera.position.set(x-distance*(kitchen?.60:s.cameraKey==='b'?.20:isWindow?.14:.30),y-distance*.90,z+distance*(kitchen?.60:s.cameraKey==='b'?.35:isWindow?.395:.20));s.controls.update();
 }
 const eggerKitchenDecors={
  H1385:{url:'https://wsrv.nl/?url=cdn.egger.com%2Fimg%2Fpim%2F8854530424862%2F8854530457630%2Foriginal.png&w=900&h=1800&fit=inside&output=webp&q=88',sourceUrl:'https://cdn.egger.com/img/pim/8854530424862/8854530457630/original.png',color:0xb79a75},
@@ -1987,7 +1987,7 @@ function orbitSummerForestMap(){
  return target;
 }
 // Far cylindrical panorama in world space (Z up).
-function winterLandscape(parent,x,y,z,sign,heading,opening,summer=false){
+function winterLandscape(parent,x,y,z,sign,heading,opening,summer=false,extraOpenings=[]){
  const R=summer?24:16,cols=128,rows=64,pos=[],uv=[],indices=[];
  const map=summer?orbitSummerForestMap():new THREE.TextureLoader().load('assets/rooms/winter-woods.jpg');
  map.encoding=THREE.sRGBEncoding;map.wrapS=THREE.RepeatWrapping;map.anisotropy=4;
@@ -2008,15 +2008,20 @@ function winterLandscape(parent,x,y,z,sign,heading,opening,summer=false){
  const [left,right,low,high]=opening;
  landscape.material.onBeforeCompile=shader=>{
    shader.uniforms.aperture={value:new THREE.Vector4(left,right,low,high)};
+   shader.uniforms.apertureLeft={value:new THREE.Vector4(...(extraOpenings[0]||[1,-1,1,-1]))};
+   shader.uniforms.apertureRight={value:new THREE.Vector4(...(extraOpenings[1]||[1,-1,1,-1]))};
    shader.uniforms.wallPlane={value:y};
    shader.vertexShader='varying vec3 panoramaPosition;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n panoramaPosition=(modelMatrix*vec4(position,1.0)).xyz;');
-   shader.fragmentShader='varying vec3 panoramaPosition; uniform vec4 aperture; uniform float wallPlane;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+   shader.fragmentShader='varying vec3 panoramaPosition; uniform vec4 aperture; uniform vec4 apertureLeft; uniform vec4 apertureRight; uniform float wallPlane;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
      vec3 eyeWorld=-viewMatrix[3].xyz*mat3(viewMatrix);
      vec3 ray=panoramaPosition-eyeWorld;
      if(abs(ray.y)<0.00001) discard;
      float q=(wallPlane-eyeWorld.y)/ray.y;
      vec2 hit=eyeWorld.xz+q*ray.xz;
-     if(q<0.0||q>1.0||hit.x<aperture.x||hit.x>aperture.y||hit.y<aperture.z||hit.y>aperture.w) discard;
+     bool centerHit=hit.x>=aperture.x&&hit.x<=aperture.y&&hit.y>=aperture.z&&hit.y<=aperture.w;
+     bool leftHit=hit.x>=apertureLeft.x&&hit.x<=apertureLeft.y&&hit.y>=apertureLeft.z&&hit.y<=apertureLeft.w;
+     bool rightHit=hit.x>=apertureRight.x&&hit.x<=apertureRight.y&&hit.y>=apertureRight.z&&hit.y<=apertureRight.w;
+     if(q<0.0||q>1.0||!(centerHit||leftHit||rightHit)) discard;
      #include <map_fragment>
    `);
  };
@@ -2217,10 +2222,12 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
   }
   if(windowRoom){
     // Keep the stone itself unchanged: model only the architectural context around it.
-    const W=Math.max(6,width*2+2.5),D=Math.max(3,depth+2),H=Math.max(3.25,sillZ+1.95);
+    const flankW=1.20,pier=.83,corner=.42;
+    const W=Math.max(6,width*2+2.5,2*(Math.abs(windowX)+windowWidth/2+pier+flankW+corner)),D=Math.max(3.65,depth+2.5),H=Math.max(3.25,sillZ+1.95);
     const projection=orbitWindowProjection(depth),face=back+projection,outer=back+depth+.032,wallDepth=Math.max(.025,outer-face);
     const front=face-D,mid=(front+face)/2,lower=sillZ,upper=lower+1.4,left=windowX-windowWidth/2,right=windowX+windowWidth/2;
-    s.roomSpan=Math.max(W,D,H);s.roomTargetY=mid;s.windowSpan=Math.max(width,windowWidth);s.scene.background.set(0xc1c1b8);
+    s.roomSpan=Math.max(W,D,H);s.roomTargetY=mid;s.windowSpan=Math.max(width,windowWidth);
+    s.windowContextSpan=windowWidth+2*(pier+flankW);s.windowFocusX=windowX;s.scene.background.set(0xc1c1b8);
     const plaster=finish(0xb9ac9c,.88),trim=finish(0xe7e0d4,.65),joint=finish(0xc8c7c1,.9),base=finish(0x645039,.72);
     const grainCanvas=document.createElement('canvas');grainCanvas.width=grainCanvas.height=128;
     const grain=grainCanvas.getContext('2d');if(grain){const pixels=grain.createImageData(128,128);let seed=743;for(let i=0;i<pixels.data.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const v=130+(seed>>>29)*10;pixels.data.set([v,v,v,255],i);}grain.putImageData(pixels,0,0);
@@ -2229,11 +2236,31 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     const masonry=(w,h,x,z)=>rb(w,wallDepth,h,x,face+wallDepth/2,z,plaster);
     const bottom=Math.max(0,lower-sillThick);
     masonry(W,bottom,0,bottom/2);masonry(W,H-upper,0,(H+upper)/2);
-    masonry(left+W/2,upper-bottom,(-W/2+left)/2,(bottom+upper)/2);
-    masonry(W/2-right,upper-bottom,(right+W/2)/2,(bottom+upper)/2);
-    // Seal line above the frame and paint return, with no overlapping stone overlays.
+    // Three independent openings in the same facade; only the center sill is configurable.
+    const leftSide=[left-pier-flankW,left-pier],rightSide=[right+pier,right+pier+flankW];
+    const openings=[leftSide,[left,right],rightSide];
+    let edge=-W/2;
+    for(const [a,b] of openings){
+      masonry(a-edge,upper-bottom,(edge+a)/2,(bottom+upper)/2);
+      edge=b;
+    }
+    masonry(W/2-edge,upper-bottom,(edge+W/2)/2,(bottom+upper)/2);
+    const neutralFrame=finish(0x303334,.53),neutralSill=finish(0xe3ded5,.64);
+    const glazing=new THREE.MeshPhysicalMaterial({color:0xc3dbe3,transparent:true,opacity:.045,roughness:.2,depthWrite:false,side:THREE.DoubleSide});
+    const fy=outer-.065,frameH=upper-lower;
+    for(const [a,b] of [leftSide,rightSide]){
+      const x=(a+b)/2,w=b-a,sillBottom=Math.max(bottom,lower-.032);
+      masonry(w,sillBottom-bottom,x,(sillBottom+bottom)/2);
+      rb(w+.10,outer-face+.13,.032,x,(outer+face)/2-.035,lower-.016,neutralSill,false);
+      for(const xp of [a+.025,x,b-.025])rb(.045,.085,frameH,xp,fy,(lower+upper)/2,neutralFrame,false);
+      for(const zp of [lower+.025,upper-.025])rb(w,.085,.045,x,fy,zp,neutralFrame,false);
+      plane(backdrop,w-.082,frameH-.082,glazing,x,fy+.025,(lower+upper)/2,true);
+      rb(.014,.038,.095,x+.05,fy-.055,lower+.68,neutralFrame,false);
+    }
+    // One world-space panorama spans all three openings, without repeated scenery.
     rb(windowWidth,.010,.004,windowX,outer-.016,upper+.002,joint,false);
-    winterLandscape(backdrop,windowX,outer,(lower+upper)/2,1,.305,[left,right,lower,upper],true);
+    winterLandscape(backdrop,windowX,outer,(lower+upper)/2,1,.305,[left,right,lower,upper],true,
+      [[...leftSide,lower,upper],[...rightSide,lower,upper]]);
     // Warm, matte timber floor and low skirting; leave the side open for orbiting.
     const floor=tiled('#c9b39a','#b5a088',W/.18,D/1.20);floor.roughness=.76;
     // The same real wood-floor diffuse and normal maps as the kitchen showroom.
