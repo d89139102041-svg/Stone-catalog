@@ -1391,32 +1391,36 @@ async function readStoneImage(url){
 }
 async function scaledImage(m){
  m.coverageY=1;m.isSheet=false;m.hanex3D=false;m.override=undefined;
+ const path=slabRelative(m),external=externalHanexSheet(m);
+ // A confirmed sheet face takes precedence over a small supplier texture map.
+ // Read the original: preview resizing invalidates the calibrated crop coordinates.
+ const candidates=[...new Set([external,path&&stoneHost+path.split('/').map(encodeURIComponent).join('/')].filter(Boolean))];
+ for(const source of candidates){
+  try{
+   const im=await readStoneImage(source);
+   const w=im.naturalWidth,h=im.naturalHeight,[sw,sh]=sheetSize(m),ratio=sw/sh;
+   if(!w||!h)throw Error('Empty sheet');
+   let c;
+   if(m.brand==='HANEX'&&Math.abs(w/h-1170/497)<.025&&!additionalSheet(m)){
+    c=document.createElement('canvas');c.width=Math.min(2400,Math.round(w*1084/1170));c.height=Math.round(c.width/(1084/233));
+    c.getContext('2d').drawImage(im,w*43/1170,h*130/497,w*1084/1170,h*233/497,0,0,c.width,c.height);
+   }else if(source===external&&Math.abs(w/h-ratio)<.8){
+    const W=Math.min(w,h*ratio),H=W/ratio;c=document.createElement('canvas');c.width=Math.min(2400,Math.round(W));c.height=Math.round(c.width/ratio);
+    c.getContext('2d').drawImage(im,(w-W)/2,(h-H)/2,W,H,0,0,c.width,c.height);
+   }else if(m.brand==='HANEX'&&!additionalSheet(m)&&Math.abs(w/h-ratio)<.35){
+    c=document.createElement('canvas');c.width=Math.min(2400,w);c.height=Math.round(h*c.width/w);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   }else{
+    c=sheetCanvas(im,m);
+   }
+   m.isSheet=true;return c;
+  }catch(e){m.coverageY=1;console.warn('Sheet face not validated',m.brand,m.code,e);}
+ }
  const source3D=hanex3DTexture(m);
  if(source3D){try{const im=await readStoneImage(source3D);const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw Error('Invalid texture');const f=Math.min(1,4096/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*f);c.height=Math.round(h*f);c.getContext('2d').drawImage(im,0,0,c.width,c.height);m.hanex3D=true;return c;}catch(e){console.warn('HANEX 3D map unavailable; using original material',m.code,e);}}
- const hanexSheet=externalHanexSheet(m);
- if(hanexSheet){
-   try{
-    const im=await readStoneImage(hanexSheet);
-    const w=im.naturalWidth,h=im.naturalHeight,[sw,sh]=sheetSize(m),ratio=sw/sh;
-    if(!w||!h||Math.abs(w/h-ratio)>.8)throw Error('Unexpected HANEX sheet aspect');
-    // Use an unwarped central crop at the physical aspect of the sheet.
-    const W=Math.min(w,h*ratio),H=W/ratio,c=document.createElement('canvas');
-    c.width=Math.min(2400,Math.round(W));c.height=Math.round(c.width/ratio);
-    c.getContext('2d').drawImage(im,(w-W)/2,(h-H)/2,W,H,0,0,c.width,c.height);
-    m.isSheet=true;return c;
-   }catch(e){console.warn('HANEX original unavailable; using local texture',m.code,e);}
- }
- const path=slabRelative(m);
- if(path&&['HANEX','STARON','VICOSTONE'].includes(m.brand)&&!(m.brand==='VICOSTONE'&&m.code==='BQ200')){
-  try{
-   const im=await readStoneImage(slabPreview(m)||stoneHost+path.split('/').map(encodeURIComponent).join('/'));
-   const canvas=sheetCanvas(im,m);m.isSheet=true;return canvas
-  }catch{m.coverageY=1}
- }
  const im=await readStoneImage(m.textureUrl||m.url);
  m.isSheet=!!path&&(['GRANDEX','AVANT','AVARUS','NOBLLE','CAESARSTONE'].includes(m.brand)||/Fullslab/i.test(m.url))&&Math.abs(im.naturalWidth/im.naturalHeight-sheetSize(m)[0]/sheetSize(m)[1])<.75;
  if(m.isSheet)return im;
- return vicostoneTextureSource(im,m)
+ return vicostoneTextureSource(im,m);
 }
 
 async function loadStoneOriginal(m){
