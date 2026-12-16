@@ -2540,3 +2540,46 @@ body.mobileUxActive.guide-running .mu-inline-guide{display:flex;align-items:cent
   #showroomCanvas{height:clamp(280px,42vh,480px)}
 }
 </style>
+
+<style id="desktop-catalog-controls-height">
+@media screen and (min-width:901px){
+  .layout>.visual{min-width:0}
+  .layout>.visual #catalog{
+    width:100%;box-sizing:border-box;
+    height:var(--desktop-catalog-height,420px);
+    min-height:420px;max-height:none;
+    overflow-y:auto;overflow-x:hidden;align-content:start;
+    grid-template-columns:repeat(auto-fill,minmax(85px,1fr));
+  }
+}
+</style>
+<script id="desktop-catalog-controls-height-script">
+(function(){
+  const layout=document.querySelector('.layout');
+  const controls=layout?.querySelector(':scope > .controls');
+  const visual=layout?.querySelector(':scope > .visual');
+  const catalog=document.getElementById('catalog');
+  if(!controls||!visual||!catalog)return;
+  const desktop=matchMedia('(min-width:901px)');
+  let frame=0;
+  function sync(){
+    frame=0;
+    if(!desktop.matches||!visual.contains(catalog)){
+      catalog.style.removeProperty('--desktop-catalog-height');return;
+    }
+    const padding=parseFloat(getComputedStyle(visual).paddingBottom)||0;
+    const available=Math.floor(controls.getBoundingClientRect().bottom-catalog.getBoundingClientRect().top-padding);
+    const height=Math.max(420,available)+'px';
+    if(catalog.style.getPropertyValue('--desktop-catalog-height')!==height)
+      catalog.style.setProperty('--desktop-catalog-height',height);
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(sync);}
+  const observer=new ResizeObserver(schedule);
+  observer.observe(controls);
+  for(const child of visual.children)if(child!==catalog)observer.observe(child);
+  new MutationObserver(schedule).observe(visual,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+  desktop.addEventListener('change',schedule);
+  window.addEventListener('resize',schedule);
+  schedule();
+})();
+</script>
