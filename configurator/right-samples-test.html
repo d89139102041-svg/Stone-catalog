@@ -1001,14 +1001,14 @@ function draw(){
         polygon(inner,'none','stroke="#737976" stroke-opacity=".38" stroke-width=".55"');
       }else if($(prefix+'Under')?.checked){
         const aperture=(inset,z)=>{const W=cw-2*inset,H=ch-2*inset, spec=sinkSpecs[model], oval=spec[3].startsWith('oval'), pts=[];if(oval){for(let i=0;i<96;i++){const t=i*Math.PI/48;pts.push(P(cw/2+W/2*Math.cos(t),ch/2+H/2*Math.sin(t),z));}}else{const R=Math.max(.5,Math.min(spec[4]-inset,W/2,H/2));for(const [xx,yy,t0] of [[cw-inset-R,ch-inset-R,0],[inset+R,ch-inset-R,90],[inset+R,inset+R,180],[cw-inset-R,inset+R,270]])for(let i=0;i<=16;i++){const t=(t0+i*90/16)*Math.PI/180;pts.push(P(xx+R*Math.cos(t),yy+R*Math.sin(t),z));}}return pts;};
-        const rim=Math.min(6,cw*.03,ch*.03), top=aperture(rim,0), floor=aperture(rim,iso?12*s:0), id='under_'+prefix;
+        const rim=Math.min(6,cw*.03,ch*.03), top=aperture(rim,0), floor=aperture(rim,iso?(mat.type==='quartz'?20:12)*s:0), id='under_'+prefix;
         out+=`<defs><clipPath id="${id}"><polygon points="${top.join(' ')}"/></clipPath></defs><g clip-path="url(#${id})"><polygon points="${top.join(' ')}" fill="url(#stone)"/>`;
         const finish=$(prefix+'Finish')?.value||'white', finishId='finish_'+prefix;
-        const palette={white:['#fafafa','#dedfe0','#ffffff'],black:['#26282a','#101113','#44474a'],bronze:['#98704d','#d1ad83','#63482f'],graphite:['#565d63','#92999e','#33383d'],steel:['#aeb4b8','#e9edef','#777e83']};
+        const palette={white:['#fafafa','#dedfe0','#ffffff'],black:['#08090a','#030405','#18191a'],bronze:['#98704d','#d1ad83','#63482f'],graphite:['#565d63','#92999e','#33383d'],steel:['#aeb4b8','#e9edef','#777e83']};
         const colors=palette[finish]||palette.white;
         out+=`<defs><linearGradient id="${finishId}" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${colors[0]}"/><stop offset=".48" stop-color="${colors[1]}"/><stop offset=".72" stop-color="${colors[2]}"/><stop offset="1" stop-color="${colors[0]}"/></linearGradient></defs>`;
         out+=`<defs><clipPath id="${id}_floor"><polygon points="${floor.join(' ')}"/></clipPath></defs><g clip-path="url(#${id}_floor)">`;
-        const mountP=P;P=(u,v,z=0)=>mountP(u,v,z+(iso?12*s:0));const start=out.length;drawSink(cw,ch,model);P=mountP;
+        const mountP=P;P=(u,v,z=0)=>mountP(u,v,z+(iso?(mat.type==='quartz'?20:12)*s:0));const start=out.length;drawSink(cw,ch,model);P=mountP;
         out=out.slice(0,start)+out.slice(start).replaceAll('fill="url(#stone)"',`fill="url(#${finishId})"`);
         out+='</g>'; 
         if(iso){for(let i=0;i<top.length;i++){const k=(i+1)%top.length;if(top[k][0]>top[i][0])out+=`<polygon points="${[top[i],top[k],floor[k],floor[i]].join(' ')}" fill="url(#stone)"/><polygon points="${[top[i],top[k],floor[k],floor[i]].join(' ')}" fill="#000" opacity=".045"/>`;}}
@@ -1600,7 +1600,7 @@ const massimoShapeProfiles={
           piazza:{exp:0,foot:1,power:1,wall:9,floor:14,flat:.96,wave:0,kind:'box'},
           quattro:{exp:.30,foot:.19,power:.58,wall:8,floor:13,flat:.16,wave:.31}
         };
-function orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat){
+function orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat,mountThickness){
  const W=item.cw,H=item.ch,cx=W/2,cy=H/2,spec=sinkSpecs[item.model]||sinkSpecs.quartzBath;
  const at=(u,v,z)=>{const [a,b]=item.rot===90?[H-v,u]:item.rot===180?[W-u,H-v]:item.rot===270?[v,W-u]:[u,v];return [(item.x+a)/1000,(item.y+b)/1000,topZ+z/1000];};
  const mesh=(rings,m=mat)=>ringMesh(rings,m);
@@ -1635,7 +1635,7 @@ function orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat){
   for(let k=1;k<=M;k++){const t=k/M,r=1-(1-f.flat)*(upright?Math.pow(t,3):Math.pow(t,.85));rings.push(ring(r,a=>f.floor+(rim(a)-1.5-f.floor)*(1-(upright?t:Math.sqrt(t*(2-t)))),f.wall));}
   rings.push(collapsed(inner,cx,cy,f.floor));mesh(rings,vm);valve(cx,cy,f.floor+.4,29);return;
  }
- const mount=item.under?-12:0,opening=item.under?6:0,base=round(opening,mount);
+ const mount=item.under?-mountThickness:0,opening=item.under?6:0,base=round(opening,mount);
  if(item.under)mesh([round(opening,0),base],stoneMat);
  if(['205','205L','210','211'].includes(item.model)){
   const rim=['205','205L'].includes(item.model)?8:12,L=rim,R=W-rim,T=rim,B=H-rim,z=d=>mount-d;
@@ -1670,7 +1670,8 @@ function orbitContour(item,inset=0){
  else for(const [x,y,a] of [[item.cw-inset-r,item.ch-inset-r,0],[inset+r,item.ch-inset-r,90],[inset+r,inset+r,180],[item.cw-inset-r,inset+r,270]])for(let i=0;i<12;i++){const t=(a+i*90/11)*Math.PI/180;pts.push([x+r*Math.cos(t),y+r*Math.sin(t)]);}
  return pts.map(([u,v])=>{const [a,b]=item.rot===90?[item.ch-v,u]:item.rot===180?[item.cw-u,item.ch-v]:item.rot===270?[v,item.cw-u]:[u,v];return [(item.x+a)/1000,(item.y+b)/1000];});
 }
-function orbitAddAccessories(group,cfg,topZ,materials,stoneMat){
+function matSelectionType(){return mat.type;}
+ function orbitAddAccessories(group,cfg,topZ,materials,stoneMat){
  const ringMesh=(rings,mat)=>{const vertices=[];for(let k=1;k<rings.length;k++)for(let i=0;i<rings[k].length;i++){const j=(i+1)%rings[k].length;vertices.push(...rings[k-1][i],...rings[k-1][j],...rings[k][j],...rings[k-1][i],...rings[k][j],...rings[k][i]);}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(vertices.flatMap((v,i)=>i%3===0?[v,vertices[i+1]]:[]),2));geo.computeVertexNormals();if(mat.userData?.stonePhysicalUV)orbitStoneUV(geo);const mesh=new THREE.Mesh(geo,mat);mesh.receiveShadow=true;mesh.castShadow=true;group.add(mesh);};
  for(const item of cfg.items){
  const cx=(item.x+item.bw/2)/1000,cy=(item.y+item.bh/2)/1000,w=item.cw/1000,h=item.ch/1000;
@@ -1682,18 +1683,18 @@ function orbitAddAccessories(group,cfg,topZ,materials,stoneMat){
  continue;
  }
  const spec=sinkSpecs[item.model]||[0,0,180,'box',15],depth=spec[2]/1000;
- const mat=item.under?new THREE.MeshStandardMaterial({color:({white:0xf4f4f4,black:0x242628,bronze:0x98704d,graphite:0x565d63,steel:0xb8c0c1})[item.finish]||0xf4f4f4,metalness:['steel','bronze','graphite','black'].includes(item.finish)?.65:0,roughness:.38,side:THREE.DoubleSide}):stoneMat;
+ const mat=item.under?new THREE.MeshStandardMaterial({color:({white:0xf4f4f4,black:0x070809,bronze:0x98704d,graphite:0x565d63,steel:0xb8c0c1})[item.finish]||0xf4f4f4,metalness:['steel','bronze','graphite','black'].includes(item.finish)?.65:0,roughness:item.finish==='black'?.56:.38,envMapIntensity:item.finish==='black'?.22:1,side:THREE.DoubleSide}):stoneMat;
  const contour=orbitContour(item,item.under?6:0);if(item.cabinetConflict){const g=new THREE.BufferGeometry().setFromPoints(contour.map(([x,y])=>new THREE.Vector3(x,y,topZ+.003)));group.add(new THREE.LineLoop(g,new THREE.LineBasicMaterial({color:0xe12525,depthTest:false})));}const ring=(scale,z)=>contour.map(([x,y])=>[cx+(x-cx)*scale,cy+(y-cy)*scale,z]);
- if(cfg.category==='b'){orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat);continue;}
+ if(cfg.category==='b'){orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat,(cfg.materialType||matSelectionType())==='quartz'?20:12);continue;}
  if(item.vessel){const z=topZ+item.vesselHeight/1000;const vm=item.vFinish==='stone'?stoneMat:new THREE.MeshStandardMaterial({color:0xf6f6f6,roughness:.35,side:THREE.DoubleSide});ringMesh([ring(.65,topZ),ring(1,z),ring(.94,z),ring(.58,topZ+.015),ring(0,topZ+.015)],vm);}
  else {
- const z=topZ-(item.under?.012:0),floor=z-depth;
+ const z=topZ-(item.under?((cfg.materialType||matSelectionType())==='quartz'?.020:.012):0),floor=z-depth;
  const localY=['413','450','500'].includes(item.model)?item.ch*.36:item.ch/2;
  const u=item.cw/2,v=localY;
  const [a,b]=item.rot===90?[item.ch-v,u]:item.rot===180?[item.cw-u,item.ch-v]:item.rot===270?[v,item.cw-u]:[u,v];
  const dx=(item.x+a)/1000,dy=(item.y+b)/1000;
  // Flat bowl floor, with enough space for the off-center drain.
- ringMesh([ring(1,topZ),ring(1,z),ring(.86,floor),ring(0,floor)],mat);
+ if(item.under){ringMesh([ring(1,z),ring(.86,floor),ring(0,floor)],mat);}else{ringMesh([ring(1,topZ),ring(1,z),ring(.86,floor),ring(0,floor)],mat);}
  const radius=Math.min(.045,w*.22,h*.22);
  const chrome=new THREE.MeshStandardMaterial({color:0xd9dfe1,metalness:.9,roughness:.18,envMapIntensity:1.25,side:THREE.DoubleSide});
  const dark=new THREE.MeshStandardMaterial({color:0x303639,roughness:.55,side:THREE.DoubleSide});
