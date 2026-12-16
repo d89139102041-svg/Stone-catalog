@@ -654,7 +654,8 @@ function textureSize(m,ratio){
 }
 const scaleButton=document.createElement('button');
 scaleButton.type='button';scaleButton.id='aaScale';scaleButton.style.cssText='font-size:11px;padding:4px 6px;white-space:normal;line-height:1.25';
-$('openSlab').after(scaleButton);$('openSlab').parentElement.style.cssText='flex-direction:column;gap:3px;align-items:stretch';
+// Scale control remains internal; do not display it below the sheet photo button.
+scaleButton.hidden=true;
 const sizeDialog=document.createElement('dialog');
 sizeDialog.style.cssText='width:min(340px,85vw);padding:18px;border:1px solid #ccc;border-radius:14px;color:#233d34';
 sizeDialog.innerHTML='<form><strong></strong><p></p><div style="display:flex;gap:10px"><label>Длина, мм<input required type="number" min="1" max="10000" step="any" style="width:100%"></label><label>Ширина, мм<input required type="number" min="1" max="10000" step="any" style="width:100%"></label></div><br><button>Применить</button> <button type="reset">Сбросить</button> <button type="button">Закрыть</button></form>';
