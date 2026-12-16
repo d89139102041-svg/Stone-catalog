@@ -2631,4 +2631,11 @@ body.mobileUxActive.guide-running .mu-inline-guide{display:flex;align-items:cent
  .rightStonePanel #catalog .swatch img{min-height:0;max-height:none;object-fit:cover}
 }
 
+
+/* desktop-follow-sketch-v2: allow sticky sketch to travel along the full settings row */
+@media screen and (min-width:1100px){
+ body:not(.mobileUxActive) .layout>.visual{align-self:stretch;align-items:start;overflow:visible;min-height:0}
+ body:not(.mobileUxActive) .layout>.visual>.desktopSketch54{position:sticky;top:8px;align-self:start;min-width:0}
+ body:not(.mobileUxActive) .layout>.visual>.rightStonePanel{align-self:start}
+}
 </style>
