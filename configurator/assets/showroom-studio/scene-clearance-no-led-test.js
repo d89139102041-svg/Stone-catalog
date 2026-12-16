@@ -119,11 +119,11 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
   const sharedMaterials = new Set([floor, plaster, ceiling, graphite, blackTrim, lower, upper, walnut,
     backsplash, diffuser, ledDiffuser, glass, hob, burner, steel, stone, dining]);
 
-  scene.add(new T.HemisphereLight(0xf0f3ff, 0x827760, .44));
-  const bounce = new T.DirectionalLight(0xffe7cc, .27);
+  scene.add(new T.HemisphereLight(0xffffff, 0x929292, .68));
+  const bounce = new T.DirectionalLight(0xffffff, .22);
   bounce.position.set(3, -4, 4);
   scene.add(bounce);
-  const sun = new T.DirectionalLight(0xfff2d9, 1.60);
+  const sun = new T.DirectionalLight(0xffffff, 0);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048);
   sun.shadow.normalBias = .013;
@@ -303,7 +303,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     }),
     loadTexture(new URL('city.jpg', stage).href, true).then(map => {
       panorama.map = map;
-      panorama.color.setHex(0xffffff);
+      panorama.color.setHex(0x68758d);
       panorama.needsUpdate = true;
     }),
     ...['plant'].map(name => gltf.loadAsync(new URL(name + '/model.gltf', hd).href).then(asset => {
@@ -313,7 +313,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       });
     }))
   ];
-  const panorama = new T.MeshBasicMaterial({ color: 0xc5d0d5, side: T.DoubleSide, toneMapped: false });
+  const panorama = new T.MeshBasicMaterial({ color: 0x434e64, side: T.DoubleSide, toneMapped: false });
   const ready = Promise.allSettled(assets).then(results => {
     sceneKey = null;
     if (last) update(...last);
@@ -530,7 +530,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     const range = Math.max(width, Math.min(length, 12))*.68;
     Object.assign(sun.shadow.camera, { left: -range, right: range, top: range, bottom: -range, far: Math.max(12, width*2) });
     sun.shadow.camera.updateProjectionMatrix();
-    const daylight = new T.SpotLight(0xe4edff, 10, 6.5, .90, .87, 2);
+    const daylight = new T.SpotLight(0xe4edff, 0, 6.5, .90, .87, 2);
     daylight.position.set(L-.09, wy, 2.17);
     daylight.target.position.set(L+2.1, Math.max(.25,wy-.75), .83);
     room.add(daylight, daylight.target);
