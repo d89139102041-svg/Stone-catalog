@@ -1691,11 +1691,59 @@ const massimoShapeProfiles={
           piazza:{exp:0,foot:1,power:1,wall:9,floor:14,flat:.96,wave:0,kind:'box'},
           quattro:{exp:.30,foot:.19,power:.58,wall:8,floor:13,flat:.16,wave:.31}
         };
+
+// Shared vertices within a curved surface. Separate meshes keep machined corners sharp.
+function basinSurface(group,material,positions,uv,indices){
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ g.setIndex(indices);g.computeVertexNormals();
+ const mesh=new THREE.Mesh(g,material);
+ mesh.castShadow=true;mesh.receiveShadow=false;group.add(mesh);
+ return g;
+}
+function basinSkin(group,mat,rings,radial){
+ const n=rings[0].length,last=rings.length-1,stride=radial?n:n+1;
+ const pos=[],uv=[],idx=[],lengths=[],dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+ const center=rings[last][0].map((_,j)=>rings[last].reduce((sum,p)=>sum+p[j],0)/n);
+ let run=0;
+ for(let i=0;i<stride;i++){
+  const j=i%n,edge=rings[0][j];
+  if(i)run+=dist(edge,rings[0][i-1]);
+  lengths[i]=[0];
+  for(let k=1;k<=last;k++)lengths[i].push(lengths[i][k-1]+dist(rings[k][j],rings[k-1][j]));
+  const total=lengths[i][last],base=rings[last][j];
+  for(let k=0;k<=last;k++){
+   const p=rings[k][j],d=lengths[i][k];pos.push(...p);
+   if(radial){
+    // Interpolate by meridian arc length, anchored at both lip and flat bottom.
+    const t=total?d/total:0;
+    uv.push(edge[0]+(base[0]-edge[0])*t,edge[1]+(base[1]-edge[1])*t);
+   }else uv.push(rings[0][0][0]+run,edge[2]-d);
+   if(i<n&&k<last){
+    const a=i*(last+1)+k,b=((i+1)%stride)*(last+1)+k;
+    idx.push(a,b,b+1,a,b+1,a+1);
+   }
+  }
+ }
+ if(radial){
+  const c=pos.length/3;pos.push(...center);uv.push(center[0],center[1]);
+  for(let i=0;i<n;i++)idx.push(i*(last+1)+last,((i+1)%n)*(last+1)+last,c);
+ }
+ const g=basinSurface(group,mat,pos,uv,idx);
+ if(!radial){
+  const normals=g.attributes.normal;
+  for(let k=0;k<=last;k++){
+   const j=n*(last+1)+k,v=new THREE.Vector3().fromBufferAttribute(normals,k).add(new THREE.Vector3().fromBufferAttribute(normals,j)).normalize();
+   normals.setXYZ(k,v.x,v.y,v.z);normals.setXYZ(j,v.x,v.y,v.z);
+  }
+ }
+}
 function orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat,mountThickness){
  const W=item.cw,H=item.ch,cx=W/2,cy=H/2,spec=sinkSpecs[item.model]||sinkSpecs.quartzBath;
  const at=(u,v,z)=>{const [a,b]=item.rot===90?[H-v,u]:item.rot===180?[W-u,H-v]:item.rot===270?[v,W-u]:[u,v];return [(item.x+a)/1000,(item.y+b)/1000,topZ+z/1000];};
  const mesh=(rings,m=mat)=>ringMesh(rings,m);
- const face=(pts,m=mat)=>{const v=pts.map(p=>at(...p)),a=[];for(let i=1;i<v.length-1;i++)a.push(...v[0],...v[i],...v[i+1]);if(!a.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(a.flatMap((q,i)=>i%3===0?[q,a[i+1]]:[]),2));g.computeVertexNormals();if(m.userData?.stonePhysicalUV)orbitStoneUV(g);const m3=new THREE.Mesh(g,m);m3.castShadow=true;m3.receiveShadow=true;group.add(m3);};
+ const face=(pts,m=mat)=>{const v=pts.map(p=>at(...p)),a=[];for(let i=1;i<v.length-1;i++)a.push(...v[0],...v[i],...v[i+1]);if(!a.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(a.flatMap((q,i)=>i%3===0?[q,a[i+1]]:[]),2));g.computeVertexNormals();if(m.userData?.stonePhysicalUV)orbitStoneUV(g);const m3=new THREE.Mesh(g,m);m3.castShadow=true;m3.receiveShadow=false;group.add(m3);};
  const dark=new THREE.MeshStandardMaterial({color:0x252728,roughness:.45,side:THREE.DoubleSide});
  const disk=(u,v,z,r,m=dark)=>{const f=typeof z==='function'?z:()=>z,pts=Array.from({length:64},(_,i)=>{const t=i*Math.PI/32,x=u+r*Math.cos(t),y=v+r*Math.sin(t);return at(x,y,f(x,y));});mesh([pts,pts.map(()=>at(u,v,f(u,v)))],m);};
  const valve=(u,v,z,r)=>{
@@ -1732,8 +1780,17 @@ function orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat,mountThi
   const rim=['205','205L'].includes(item.model)?8:12,L=rim,R=W-rim,T=rim,B=H-rim,z=d=>mount-d;
   mesh([base,round(rim,mount)]);
   if(item.model==='205'||item.model==='205L'){
-   const N=64,curve=u=>130*(1-Math.pow(Math.abs(2*u-1),2.6)),profile=Array.from({length:N+1},(_,i)=>[L+(R-L)*i/N,curve(i/N)]);
-   for(let i=0;i<N;i++){const [a,da]=profile[i],[b,db]=profile[i+1];face([[a,T,z(da)],[b,T,z(db)],[b,B,z(db)],[a,B,z(da)]]);face([[a,T,z(0)],[b,T,z(0)],[b,T,z(db)],[a,T,z(da)]]);face([[a,B,z(0)],[b,B,z(0)],[b,B,z(db)],[a,B,z(da)]]);}
+   const N=128,curve=u=>130*(1-Math.pow(Math.abs(2*u-1),2.6)),profile=Array.from({length:N+1},(_,i)=>[L+(R-L)*i/N,curve(i/N)]);
+   const verts=[],uv=[],indices=[];let arc=0;
+   for(let i=0;i<=N;i++){
+    const [a,da]=profile[i];
+    if(i)arc+=Math.hypot(a-profile[i-1][0],da-profile[i-1][1]);
+    for(const y of [T,B]){verts.push(...at(a,y,z(da)));uv.push(...at(L+arc,y,0).slice(0,2));}
+    if(i===N)break;
+    const [b,db]=profile[i+1],j=2*i;indices.push(j,j+2,j+3,j,j+3,j+1);
+    for(const y of [T,B])face([[a,y,z(0)],[b,y,z(0)],[b,y,z(db)],[a,y,z(da)]]);
+   }
+   basinSurface(group,mat,verts,uv,indices);
    valve(cx,cy,x=>z(curve((x-L)/(R-L)))+.5,32.5);return;
   }
   const wall=(a,b,da,db)=>face([[...a,z(0)],[...b,z(0)],[...b,z(db)],[...a,z(da)]]);
@@ -1752,18 +1809,20 @@ function orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat,mountThi
  }
  const type=spec[3],depth=spec[2],maxInset=Math.min(W,H)*(type==='oval'?.39:.095),rings=[base];
  for(let i=1;i<=40;i++){const t=i/40,inset=opening+(maxInset-opening)*t,z=mount-depth*(type==='oval'?Math.sin(t*Math.PI/2):Math.pow(t,.55));rings.push(round(inset,z));}
- rings.push(collapsed(base,cx,cy,mount-depth));mesh(rings);valve(cx,cy,mount-depth+.4,32.5);
+ basinSkin(group,mat,rings,type==='oval');
+ if(type!=='oval')mesh([rings[rings.length-1],collapsed(base,cx,cy,mount-depth)]);
+ valve(cx,cy,mount-depth+.4,32.5);
 }
 
 function orbitContour(item,inset=0){
  const w=item.cw-2*inset,h=item.ch-2*inset,spec=sinkSpecs[item.model]||[0,0,180,'box',15],oval=spec[3].startsWith('oval'),r=Math.max(.5,Math.min(spec[4]-inset,w/2,h/2)),pts=[];
- if(oval){for(let i=0;i<64;i++){const t=i*Math.PI/32;pts.push([item.cw/2+w/2*Math.cos(t),item.ch/2+h/2*Math.sin(t)]);}}
+ if(oval){for(let i=0;i<128;i++){const t=i*Math.PI/64;pts.push([item.cw/2+w/2*Math.cos(t),item.ch/2+h/2*Math.sin(t)]);}}
  else for(const [x,y,a] of [[item.cw-inset-r,item.ch-inset-r,0],[inset+r,item.ch-inset-r,90],[inset+r,inset+r,180],[item.cw-inset-r,inset+r,270]])for(let i=0;i<12;i++){const t=(a+i*90/11)*Math.PI/180;pts.push([x+r*Math.cos(t),y+r*Math.sin(t)]);}
  return pts.map(([u,v])=>{const [a,b]=item.rot===90?[item.ch-v,u]:item.rot===180?[item.cw-u,item.ch-v]:item.rot===270?[v,item.cw-u]:[u,v];return [(item.x+a)/1000,(item.y+b)/1000];});
 }
 function matSelectionType(){return mat.type;}
  function orbitAddAccessories(group,cfg,topZ,materials,stoneMat){
- const ringMesh=(rings,mat)=>{const vertices=[];for(let k=1;k<rings.length;k++)for(let i=0;i<rings[k].length;i++){const j=(i+1)%rings[k].length;vertices.push(...rings[k-1][i],...rings[k-1][j],...rings[k][j],...rings[k-1][i],...rings[k][j],...rings[k][i]);}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(vertices.flatMap((v,i)=>i%3===0?[v,vertices[i+1]]:[]),2));geo.computeVertexNormals();if(mat.userData?.stonePhysicalUV)orbitStoneUV(geo);const mesh=new THREE.Mesh(geo,mat);mesh.receiveShadow=true;mesh.castShadow=true;group.add(mesh);};
+ const ringMesh=(rings,mat)=>{const vertices=[];for(let k=1;k<rings.length;k++)for(let i=0;i<rings[k].length;i++){const j=(i+1)%rings[k].length;vertices.push(...rings[k-1][i],...rings[k-1][j],...rings[k][j],...rings[k-1][i],...rings[k][j],...rings[k][i]);}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(vertices.flatMap((v,i)=>i%3===0?[v,vertices[i+1]]:[]),2));geo.computeVertexNormals();if(mat.userData?.stonePhysicalUV)orbitStoneUV(geo);const mesh=new THREE.Mesh(geo,mat);mesh.receiveShadow=false;mesh.castShadow=true;group.add(mesh);};
  for(const item of cfg.items){
  const cx=(item.x+item.bw/2)/1000,cy=(item.y+item.bh/2)/1000,w=item.cw/1000,h=item.ch/1000;
  if(item.prefix==='hob'){
@@ -1776,7 +1835,10 @@ function matSelectionType(){return mat.type;}
  const spec=sinkSpecs[item.model]||[0,0,180,'box',15],depth=spec[2]/1000;
  const mat=item.under?new THREE.MeshStandardMaterial({color:({white:0xf4f4f4,black:0x070809,bronze:0x98704d,graphite:0x565d63,steel:0xb8c0c1})[item.finish]||0xf4f4f4,metalness:['steel','bronze','graphite','black'].includes(item.finish)?.65:0,roughness:item.finish==='black'?.56:.38,envMapIntensity:item.finish==='black'?.22:1,side:THREE.DoubleSide}):stoneMat;
  const contour=orbitContour(item,item.under?6:0);if(item.cabinetConflict){const g=new THREE.BufferGeometry().setFromPoints(contour.map(([x,y])=>new THREE.Vector3(x,y,topZ+.003)));group.add(new THREE.LineLoop(g,new THREE.LineBasicMaterial({color:0xe12525,depthTest:false})));}const ring=(scale,z)=>contour.map(([x,y])=>[cx+(x-cx)*scale,cy+(y-cy)*scale,z]);
- if(cfg.category==='b'){orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat,(cfg.materialType||matSelectionType())==='quartz'?20:12);continue;}
+ if(cfg.category==='b'){
+ const bowlMat=item.under||item.vessel?mat:stoneMat.clone();
+ if(bowlMat!==mat){bowlMat.roughness=.57;bowlMat.clearcoat=.045;bowlMat.envMapIntensity*=.78;}
+ orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,bowlMat,(cfg.materialType||matSelectionType())==='quartz'?20:12);continue;}
  if(item.vessel){const z=topZ+item.vesselHeight/1000;const vm=item.vFinish==='stone'?stoneMat:new THREE.MeshStandardMaterial({color:0xf6f6f6,roughness:.35,side:THREE.DoubleSide});ringMesh([ring(.65,topZ),ring(1,z),ring(.94,z),ring(.58,topZ+.015),ring(0,topZ+.015)],vm);}
  else {
  const z=topZ-(item.under?((cfg.materialType||matSelectionType())==='quartz'?.020:.012):0),floor=z-depth;
@@ -1785,7 +1847,8 @@ function matSelectionType(){return mat.type;}
  const [a,b]=item.rot===90?[item.ch-v,u]:item.rot===180?[item.cw-u,item.ch-v]:item.rot===270?[v,item.cw-u]:[u,v];
  const dx=(item.x+a)/1000,dy=(item.y+b)/1000;
  // Flat bowl floor, with enough space for the off-center drain.
- if(item.under){ringMesh([ring(1,z),ring(.86,floor),ring(0,floor)],mat);}else{ringMesh([ring(1,topZ),ring(1,z),ring(.86,floor),ring(0,floor)],mat);}
+ basinSkin(group,mat,[ring(1,z),ring(.86,floor)],false);
+ ringMesh([ring(.86,floor),ring(0,floor)],mat);
  const radius=Math.min(.045,w*.22,h*.22);
  const chrome=new THREE.MeshStandardMaterial({color:0xd9dfe1,metalness:.9,roughness:.18,envMapIntensity:1.25,side:THREE.DoubleSide});
  const dark=new THREE.MeshStandardMaterial({color:0x303639,roughness:.55,side:THREE.DoubleSide});
