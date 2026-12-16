@@ -784,14 +784,18 @@ function draw(){
   const points=(arr,z=0)=>arr.map(v=>P(...v,z).join(',')).join(' ');
 
   // A single composited tile avoids antialiasing gaps between the mirrored quadrants.
-  const stonePatternImage=mat.sketchTile
-    ? `<image href="${mat.sketchTile}" width="${2*tileW}" height="${2*tileH}" preserveAspectRatio="none"/>`
-    : '<use href="#stoneSheet"/>'+
-      `<use href="#stoneSheet" transform="translate(${2*tileW} 0) scale(-1 1)"/>`+
-      `<use href="#stoneSheet" transform="translate(0 ${2*tileH}) scale(1 -1)"/>`+
-      `<use href="#stoneSheet" transform="translate(${2*tileW} ${2*tileH}) scale(-1 -1)"/>`;
+  const noMirror=mat.isSheet||textureKind(mat)==='directional';
+  const patternFactor=noMirror?1:2;
+  const stonePatternImage=noMirror
+    ? `<image href="${mat.texture}" width="${tileW}" height="${tileH}" preserveAspectRatio="none"/>`
+    : mat.sketchTile
+      ? `<image href="${mat.sketchTile}" width="${2*tileW}" height="${2*tileH}" preserveAspectRatio="none"/>`
+      : '<use href="#stoneSheet"/>'+ 
+        `<use href="#stoneSheet" transform="translate(${2*tileW} 0) scale(-1 1)"/>`+
+        `<use href="#stoneSheet" transform="translate(0 ${2*tileH}) scale(1 -1)"/>`+
+        `<use href="#stoneSheet" transform="translate(${2*tileW} ${2*tileH}) scale(-1 -1)"/>`;
   let out=`<defs>
-    ${tileW?`${mat.sketchTile?'':`<image id="stoneSheet" href="${mat.texture}" width="${tileW}" height="${tileH}" preserveAspectRatio="none"/>`}<pattern id="stone" patternUnits="userSpaceOnUse" width="${2*tileW}" height="${2*tileH}" x="0" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})">${stonePatternImage}</pattern>`:`<pattern id="stone" patternUnits="userSpaceOnUse" width="${Math.max(1,maxX-minX)}" height="${H}" x="${minX}" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})"><image href="${mat.texture}" x="0" y="0" width="${maxX-minX}" height="${H}" preserveAspectRatio="xMidYMid slice"/></pattern>`}
+    ${tileW?`${mat.sketchTile?'':`<image id="stoneSheet" href="${mat.texture}" width="${tileW}" height="${tileH}" preserveAspectRatio="none"/>`}<pattern id="stone" patternUnits="userSpaceOnUse" width="${patternFactor*tileW}" height="${patternFactor*tileH}" x="0" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})">${stonePatternImage}</pattern>`:`<pattern id="stone" patternUnits="userSpaceOnUse" width="${Math.max(1,maxX-minX)}" height="${H}" x="${minX}" y="0" patternTransform="matrix(${(iso?0.92:1)*s} ${(iso?-0.26:0)*s} ${(iso?0.5:0)*s} ${(iso?0.52:1)*s} ${ox} ${oy})"><image href="${mat.texture}" x="0" y="0" width="${maxX-minX}" height="${H}" preserveAspectRatio="xMidYMid slice"/></pattern>`}
     <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
     <linearGradient id="side" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
   </defs>
@@ -1236,7 +1240,7 @@ function draw(){
   parts.push(iso?'Визуализация':'Вид сверху');
   out+=`<text x="380" y="416" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="3" paint-order="stroke" font-size="12">${parts.slice(0,2).join(' · ')}</text><text x="380" y="432" text-anchor="middle" fill="#55625d" stroke="#ffffff" stroke-width="2.5" paint-order="stroke" font-size="10">${parts.slice(2).join(' · ')}</text>`;
 
-  $('drawing').innerHTML=out; if(!mat.loaded){$('pdf').disabled=true;$('save').disabled=true; $('print').disabled=true;} syncOrbitView(p,{w,d,h,a,j,b,thickness,form,category:cat,rightWing:rightWing(),maxX,maxY:H,texture:mat.texture,loaded:mat.loaded,tileW,tileH,wallRuns,wallHeight,wallThick,cabinetPlan,items:placed.map(v=>({...v,model:v.prefix==='hob'?null:effectiveSinkModel(v.prefix),vessel:v.prefix!=='hob'&&vessel(v.prefix),vesselHeight:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).height_mm:0,vesselId:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).id:null,finish:$(v.prefix+'Finish')?.value,under:!!$(v.prefix+'Under')?.checked,vFinish:$(v.prefix+'VFinish')?.value,hobType:$('hobType')?.value}))});
+  $('drawing').innerHTML=out; if(!mat.loaded){$('pdf').disabled=true;$('save').disabled=true; $('print').disabled=true;} syncOrbitView(p,{w,d,h,a,j,b,thickness,form,category:cat,rightWing:rightWing(),maxX,maxY:H,texture:mat.texture,loaded:mat.loaded,noMirror,tileW,tileH,wallRuns,wallHeight,wallThick,cabinetPlan,items:placed.map(v=>({...v,model:v.prefix==='hob'?null:effectiveSinkModel(v.prefix),vessel:v.prefix!=='hob'&&vessel(v.prefix),vesselHeight:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).height_mm:0,vesselId:v.prefix!=='hob'&&vessel(v.prefix)?vesselModel(v.prefix).id:null,finish:$(v.prefix+'Finish')?.value,under:!!$(v.prefix+'Under')?.checked,vFinish:$(v.prefix+'VFinish')?.value,hobType:$('hobType')?.value}))});
 }
 
 $('search').oninput=()=>{catalog.chosenSearch='';catalog();};
@@ -1434,7 +1438,7 @@ async function loadStoneOriginal(m){
  try{const working=await scaledImage(m);
  if(working.naturalWidth){const c=document.createElement('canvas');c.width=working.naturalWidth;c.height=working.naturalHeight;c.getContext('2d').drawImage(working,0,0);m.texture=c.toDataURL('image/webp',.97)}
  else m.texture=working.toDataURL('image/webp',.97);
- m.sketchTile=mirroredSketchTile(working);
+ m.sketchTile=(m.isSheet||textureKind(m)==='directional')?null:mirroredSketchTile(working);
  m.imageRatio=(working.naturalWidth||working.width)/(working.naturalHeight||working.height);[m.tileW,m.tileH]=textureSize(m,m.imageRatio);m.loaded=true;if(mat===m){status.textContent='';draw();}}
  catch(e){if(mat===m){status.textContent='Не удалось загрузить текстуру. Проверьте интернет и выберите материал ещё раз.';draw();}}
 }
@@ -2606,7 +2610,7 @@ function orbitBuildModel(points,cfg){
   const caseMat=new THREE.MeshStandardMaterial({color:0xd8d4cb,roughness:.88}),backMat=new THREE.MeshStandardMaterial({color:0xb9b5ac,roughness:1}),shelfMat=new THREE.MeshStandardMaterial({color:0xc9c4b9,roughness:.9}),frontMat=new THREE.MeshStandardMaterial({color:0xc0b5a4,roughness:.8}),kickMat=new THREE.MeshStandardMaterial({color:0x343936,roughness:.85}),handleMat=new THREE.MeshStandardMaterial({color:0x555b58,metalness:.72,roughness:.28}),steelMat=new THREE.MeshStandardMaterial({color:0xb8c0c1,metalness:.72,roughness:.28}),basinMat=new THREE.MeshStandardMaterial({color:0x59605f,metalness:.35,roughness:.32}),basinInnerMat=new THREE.MeshStandardMaterial({color:0x242a2a,metalness:.2,roughness:.22}),hobMat=new THREE.MeshPhysicalMaterial({color:0x101010,metalness:0,roughness:1,clearcoat:0,specularIntensity:0,envMapIntensity:0}),burnerMat=new THREE.MeshPhysicalMaterial({color:0x505050,metalness:0,roughness:1,clearcoat:0,specularIntensity:0,envMapIntensity:0});
   const stoneMat=new THREE.MeshPhysicalMaterial({color:0xd1c9bb,roughness:.46,metalness:0,clearcoat:.15,clearcoatRoughness:.48,envMapIntensity:.75,side:THREE.DoubleSide});stoneMat.userData.stonePhysicalUV=true;
   if(windowActive){stoneMat.roughness=.46;stoneMat.clearcoat=.10;stoneMat.clearcoatRoughness=.40;}
-  if(cfg.texture&&cfg.loaded){try{if(s.textureSource!==cfg.texture){if(s.texture)s.texture.dispose();s.texture=new THREE.TextureLoader().load(cfg.texture);s.texture.flipY=false;s.texture.wrapS=s.texture.wrapT=THREE.MirroredRepeatWrapping;s.texture.encoding=THREE.sRGBEncoding;s.texture.anisotropy=Math.min(8,s.renderer.capabilities.getMaxAnisotropy());s.textureSource=cfg.texture;}s.texture.repeat.set(1000/Math.max(1,cfg.tileW||1200),1000/Math.max(1,cfg.tileH||1200));stoneMat.map=s.texture;stoneMat.color.set(0xffffff);stoneMat.needsUpdate=true;}catch(e){}}
+  if(cfg.texture&&cfg.loaded){try{if(s.textureSource!==cfg.texture){if(s.texture)s.texture.dispose();s.texture=new THREE.TextureLoader().load(cfg.texture);s.texture.flipY=false;s.texture.wrapS=s.texture.wrapT=cfg.noMirror?THREE.RepeatWrapping:THREE.MirroredRepeatWrapping;s.texture.encoding=THREE.sRGBEncoding;s.texture.anisotropy=Math.min(8,s.renderer.capabilities.getMaxAnisotropy());s.textureSource=cfg.texture;}s.texture.wrapS=s.texture.wrapT=cfg.noMirror?THREE.RepeatWrapping:THREE.MirroredRepeatWrapping;s.texture.needsUpdate=true;s.texture.repeat.set(1000/Math.max(1,cfg.tileW||1200),1000/Math.max(1,cfg.tileH||1200));stoneMat.map=s.texture;stoneMat.color.set(0xffffff);stoneMat.needsUpdate=true;}catch(e){}}
   const shape=new THREE.Shape();shape.moveTo(points[0][0]/1000,points[0][1]/1000);for(let i=1;i<points.length;i++)shape.lineTo(points[i][0]/1000,points[i][1]/1000);shape.closePath();
   for(const item of cfg.items.filter(v=>v.prefix!=='hob'&&!v.vessel)){const pts=orbitContour(item,item.under?6:0);const hole=new THREE.Path();hole.moveTo(...pts[0]);for(const p of pts.slice(1))hole.lineTo(...p);hole.closePath();shape.holes.push(hole);}
   const topGeo=new THREE.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:false,steps:1,curveSegments:1});topGeo.computeVertexNormals();orbitStoneUV(topGeo,[0,0,topZ]);const top=new THREE.Mesh(topGeo,stoneMat);top.position.z=topZ;top.castShadow=true;top.receiveShadow=!windowActive;group.add(top);
