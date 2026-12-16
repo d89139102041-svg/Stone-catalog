@@ -1602,7 +1602,7 @@ function orbitCreateScene(){
   const state={scene,camera,renderer,controls,group,key,span:3,frame:0,fitted:false,texture:null,textureSource:null};
   let lastW=0,lastH=0;const resize=()=>{const w=mount.clientWidth,h=mount.clientHeight;if(w<2||h<2||w===lastW&&h===lastH)return;lastW=w;lastH=h;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};state.resize=resize;resize();
   if(window.ResizeObserver){state.resizeObserver=new ResizeObserver(resize);state.resizeObserver.observe(mount);}else window.addEventListener('resize',resize);
-  const animate=()=>{state.frame=requestAnimationFrame(animate);if(!mount.getClientRects().length)return;resize();controls.update();if(state.backdrop)state.backdrop.visible=camera.position.y<state.backdropY-.02;if(state.sideWall)state.sideWall.visible=camera.position.x<state.sideWallX-.025;renderer.render(scene,camera);};animate();
+  const animate=()=>{state.frame=requestAnimationFrame(animate);if(!mount.getClientRects().length)return;resize();controls.update();if(state.backdrop)state.backdrop.visible=camera.position.y<state.backdropY-.02;if(state.group.userData.wallTaps)state.group.userData.wallTaps.visible=state.backdrop.visible;if(state.opposite)state.opposite.visible=camera.position.y>state.backdropY+.02;if(state.sideWall)state.sideWall.visible=camera.position.x<state.sideWallX-.025;renderer.render(scene,camera);};animate();
   return state;
 }
 function orbitResetCamera(){
@@ -1960,14 +1960,25 @@ function orbitCityTexture(s){
     }
     return null;
 }
-function orbitWindowViewTexture(s, openingAspect=1){
- // Reuse the exact photographic city background from the kitchen showroom, served locally.
- const c=document.createElement('canvas');c.width=1024;c.height=Math.max(256,Math.min(1536,Math.round(1024/Math.max(.15,openingAspect))));
- const ctx=c.getContext('2d');if(!ctx)return null;ctx.fillStyle='#c5d0d5';ctx.fillRect(0,0,c.width,c.height);
- const map=new THREE.CanvasTexture(c);map.encoding=THREE.sRGBEncoding;map.anisotropy=Math.min(4,s.renderer.capabilities.getMaxAnisotropy());
- let active=true;map.addEventListener('dispose',()=>{active=false;});
- const img=new Image();img.onload=()=>{if(!active)return;const scale=Math.max(c.width/img.naturalWidth,c.height/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;ctx.drawImage(img,(c.width-w)/2,(c.height-h)/2,w,h);map.needsUpdate=true;};
- img.src=new URL('assets/showroom-studio/city.jpg',location.href).href;return map;
+// Poly Haven snowy_forest_path_01. Far cylindrical panorama in world space (Z up).
+function winterLandscape(parent,x,y,z,sign,heading){
+ const R=16,cols=128,rows=64,pos=[],uv=[],indices=[];
+ const map=new THREE.TextureLoader().load('assets/rooms/winter-woods.jpg');
+ map.encoding=THREE.sRGBEncoding;map.wrapS=THREE.RepeatWrapping;map.anisotropy=4;
+ for(let j=0;j<=rows;j++){
+  const h=3*(2*j/rows-1);
+  for(let i=0;i<=cols;i++){
+   const a=(i/cols-.5)*Math.PI;
+   pos.push(x+R*Math.sin(a),y+sign*R*Math.cos(a),z+R*h);
+   uv.push(heading+sign*a*(sign===1?2.04:1.62)/(2*Math.PI),.5+Math.atan(h*(sign===1?1.8:1.38))/Math.PI);
+   const k=j*(cols+1)+i;
+   if(i<cols&&j<rows)indices.push(k,k+1,k+cols+1,k+1,k+cols+2,k+cols+1);
+  }
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);
+ const landscape=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide,toneMapped:false}));
+ parent.add(landscape);
 }
 function orbitWindowShowroomEnvironment(s,enabled){
  if(!Object.prototype.hasOwnProperty.call(s,'baseEnvironment'))s.baseEnvironment=s.scene.environment;
@@ -2020,14 +2031,15 @@ function studioDecor(parent){
 }
 function studioBathFittings(group,cfg,z){
  const {bar,mat,jar,fade}=studioDecor(group),metal=mat(0x282524,.32,.68),bronze=mat(0xa88961,.35,.74);
+ const taps=new THREE.Group();group.add(taps);group.userData.wallTaps=taps;const tap=studioDecor(taps).bar;
  const bowls=cfg.items.filter(i=>i.prefix!=='hob');
  for(const i of bowls){
   if(i.zone&&i.zone!=='main')continue;
   const inlet=cfg.wallRuns?.length?cfg.wallThick/1000:0;const x=(i.x+i.bw/2)/1000,h=z+(i.vessel?i.vesselHeight/1000:0)+.155,d=Math.min((i.y+i.bh*.42)/1000,.34);
-  bar([x,-.006,h],[x,inlet+.01,h],.033,metal);bar([x,inlet+.01,h],[x,d,h],.012,metal);
-  bar([x,d,h+.01],[x,d,h-.046],.012,metal);bar([x,d,h-.046],[x,d,h-.05],.01,bronze);
+  tap([x,-.006,h],[x,inlet+.01,h],.033,metal);tap([x,inlet+.01,h],[x,d,h],.012,metal);
+  tap([x,d,h+.01],[x,d,h-.046],.012,metal);tap([x,d,h-.046],[x,d,h-.05],.01,bronze);
   const a=x+(x>cfg.w/2000?-.114:.114);
-  bar([a,-.006,h],[a,inlet+.025,h],.025,metal);bar([a,inlet+.021,h],[a,inlet+.021,h+.052],.004,bronze);
+  tap([a,-.006,h],[a,inlet+.025,h],.025,metal);tap([a,inlet+.021,h],[a,inlet+.021,h+.052],.004,bronze);
  }
  if(cfg.form!=='rect'||cfg.d<300)return;
  const W=cfg.w/1000;
@@ -2064,7 +2076,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
   const backdrop=new THREE.Group();
   backdrop.name='Задняя стена и декор';
   room.add(backdrop);
-  s.room=room;
+  s.room=room;s.opposite=null;
   s.sideWall=null;s.roomSpan=0;s.roomTargetY=0;
   s.backdrop=backdrop;
   s.scene.add(room);
@@ -2179,9 +2191,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     masonry(W/2-right,upper-bottom,(right+W/2)/2,(bottom+upper)/2);
     // Seal line above the frame and paint return, with no overlapping stone overlays.
     rb(windowWidth,.010,.004,windowX,outer-.016,upper+.002,joint,false);
-    const scenery=orbitWindowViewTexture(s,windowWidth/1.4);
-    const outdoors=new THREE.MeshBasicMaterial(scenery?{map:scenery,toneMapped:false}:{color:0xdce6e2,toneMapped:false});
-    plane(backdrop,Math.max(.001,windowWidth-.002),1.398,outdoors,windowX,outer+.004,lower+.7,true);
+    winterLandscape(backdrop,windowX,outer,-3.12,1,.305);
     // Warm, matte timber floor and low skirting; leave the side open for orbiting.
     const floor=tiled('#c9b39a','#b5a088',W/.18,D/1.20);floor.roughness=.76;
     // The same real wood-floor diffuse and normal maps as the kitchen showroom.
@@ -2219,7 +2229,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
      }
      fade(edge+sign*.19,face-.004,1.25,.68,4.1,true,.38);
     }
-    fade(windowX,face-.003,bottom-.02,width*1.48,.25,true,.58);
+    fade(windowX,face-.003,bottom-.052,width*1.33,.098,true,.13);
     fade(windowX,face-.004,rz,radW*1.65,radH*1.7,true,.53);
     for(const dir of [-1,1])bar([windowX+dir*(radW/2-.05),ry,.002],[windowX+dir*(radW/2-.05),ry,.148],.009,enamel);
     const plantX=right+.175;
@@ -2230,7 +2240,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     return;
   }
   // Bathroom and window display: a compact architectural room cutaway.
-  const W=Math.max(6,width*2+2.5),D=Math.max(bathroom?3:1.65,depth+1.08),H=Math.max(3.3,sillZ+1.62),front=back-D,midY=(front+back)/2,wallT=windowRoom?depth+.035:.105;
+  const W=Math.max(6,width*2+2.5),D=Math.max(bathroom?2.68:1.65,depth+1.08),H=Math.max(3.3,sillZ+1.62),front=back-D,midY=(front+back)/2,wallT=windowRoom?depth+.035:.105;
   s.roomSpan=Math.max(1.83,width,depth);s.roomTargetY=midY;
   s.scene.background.set(0xd8d1c8);
   const plaster=finish(0xf0ede7,.86),trim=finish(0xf5f2ed,.5),base=finish(0x333435,.7),black=finish(0x18191a,.37);
@@ -2295,20 +2305,30 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     const fabric=new THREE.PlaneGeometry(.214,.415,44,12),p=fabric.attributes.position;
     for(let i=0;i<p.count;i++){const u=p.getX(i),v=p.getY(i);p.setZ(i,.008*Math.sin(u*107)+.005*Math.cos(65*u+v*3));}
     fabric.computeVertexNormals();const towel=new THREE.Mesh(fabric,cloth);towel.rotation.x=Math.PI/2;towel.position.set(railX,back-.11,.995);backdrop.add(towel);
-    // Opposite wall is visible in the live mirror only, leaving orbit controls unobstructed.
+    // Reveal the opposite wall through the mirror and when orbiting behind the vanity.
     if(reflection.isReflector||reflection.getRenderTarget){
       const opposite=new THREE.Group();room.add(opposite);opposite.visible=false;
       const wall=mat(0xc9bca9,.86),y=back-2.7;
-      roomBox(opposite,10,.06,4,0,y,1.5,wall,false);
-      roomBox(opposite,1.14,.08,2.44,1.06,y+.06,1.22,walnut,false);
-      for(let i=0;i<10;i++)roomBox(opposite,.008,.014,2.44,.51+i*.116,y+.103,1.22,black,false);
-      const sky=new THREE.MeshBasicMaterial({map:orbitWindowViewTexture(s,.7),side:THREE.DoubleSide,toneMapped:false});
-      const win=new THREE.Mesh(new THREE.PlaneGeometry(1.17,1.84),sky);win.rotation.x=-Math.PI/2;win.position.set(-.34,y+.08,1.44);opposite.add(win);
-      for(const x of [-.93,-.35,.25])roomBox(opposite,.036,.08,1.89,x,y+.1,1.44,black,false);
-      for(const z of [.51,2.37])roomBox(opposite,1.21,.08,.042,-.34,y+.1,z,black,false);
-      roomBox(opposite,9,6,.06,0,back-2.9,-.055,wall,false);
+      s.opposite=opposite;
+      const L=-.48,R=1.56,B=.31,T=2.46,mid=(L+R)/2;
+      const block=(w,h,x,z)=>roomBox(opposite,w,.095,h,x,y,z,wall,false);
+      block(7+L,4,(L-7)/2,2);block(7-R,4,(7+R)/2,2);
+      block(R-L,B,mid,B/2);block(R-L,4-T,mid,(4+T)/2);
+      winterLandscape(opposite,mid,y-.1,-2.25,-1,.223);
+      for(const x of [L,mid,R])roomBox(opposite,.044,.11,T-B+.055,x,y+.01,(T+B)/2,black,false);
+      for(const z of [B,T])roomBox(opposite,R-L+.04,.11,.045,mid,y+.01,z,black,false);
+      roomBox(opposite,R-L+.14,.22,.04,mid,y+.04,B-.025,trim,false);
+      const doorX=-1.13,doorMat=mat(0x947355,.68);doorMat.map=studioMap('kitchen_wood',.65,1);
+      roomBox(opposite,.968,.065,2.23,doorX,y+.068,1.115,black,false);
+      roomBox(opposite,.916,.046,2.18,doorX,y+.099,1.1,doorMat,false);
+      const hardware=studioDecor(opposite);
+      hardware.bar([doorX+.34,y+.12,1],[doorX+.34,y+.17,1],.032,black);
+      hardware.bar([doorX+.345,y+.17,1],[doorX+.218,y+.17,1],.012,black);
+      for(const dx of [-.454,.454])roomBox(opposite,.01,.012,2.18,doorX+dx,y+.125,1.1,walnut,false);
+      roomBox(opposite,9,.018,.085,0,y+.055,.0425,trim,false);
+      roomBox(opposite,9,2.68,.06,0,back-1.34,-.055,wall,false);
       const render=reflection.onBeforeRender;
-      reflection.onBeforeRender=function(...args){opposite.visible=true;try{return render.apply(this,args)}finally{opposite.visible=false}};
+      reflection.onBeforeRender=function(...args){const prev=opposite.visible;opposite.visible=true;try{return render.apply(this,args)}finally{opposite.visible=prev}};
     }
   }else{
     // A single real opening aligned with the configured sill, including asymmetric ears.
@@ -2346,7 +2366,7 @@ function orbitBuildModel(points,cfg){
   if(cfg.texture&&cfg.loaded){try{if(s.textureSource!==cfg.texture){if(s.texture)s.texture.dispose();s.texture=new THREE.TextureLoader().load(cfg.texture);s.texture.flipY=false;s.texture.wrapS=s.texture.wrapT=THREE.MirroredRepeatWrapping;s.texture.encoding=THREE.sRGBEncoding;s.texture.anisotropy=Math.min(8,s.renderer.capabilities.getMaxAnisotropy());s.textureSource=cfg.texture;}s.texture.repeat.set(1000/Math.max(1,cfg.tileW||1200),1000/Math.max(1,cfg.tileH||1200));stoneMat.map=s.texture;stoneMat.color.set(0xffffff);stoneMat.needsUpdate=true;}catch(e){}}
   const shape=new THREE.Shape();shape.moveTo(points[0][0]/1000,points[0][1]/1000);for(let i=1;i<points.length;i++)shape.lineTo(points[i][0]/1000,points[i][1]/1000);shape.closePath();
   for(const item of cfg.items.filter(v=>v.prefix!=='hob'&&!v.vessel)){const pts=orbitContour(item,item.under?6:0);const hole=new THREE.Path();hole.moveTo(...pts[0]);for(const p of pts.slice(1))hole.lineTo(...p);hole.closePath();shape.holes.push(hole);}
-  const topGeo=new THREE.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:false,steps:1,curveSegments:1});topGeo.computeVertexNormals();orbitStoneUV(topGeo,[0,0,topZ]);const top=new THREE.Mesh(topGeo,stoneMat);top.position.z=topZ;top.castShadow=true;top.receiveShadow=true;group.add(top);
+  const topGeo=new THREE.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:false,steps:1,curveSegments:1});topGeo.computeVertexNormals();orbitStoneUV(topGeo,[0,0,topZ]);const top=new THREE.Mesh(topGeo,stoneMat);top.position.z=topZ;top.castShadow=true;top.receiveShadow=!windowActive;group.add(top);
   if(bath){
     if(!s.bathOakTexture)s.bathOakTexture=studioMap('kitchen_wood',.72,1);
     frontMat.map=s.bathOakTexture;frontMat.color.set(0xb79c7c);frontMat.roughness=.58;caseMat.color.set(0x76533a);
