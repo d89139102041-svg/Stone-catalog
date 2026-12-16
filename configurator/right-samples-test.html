@@ -1606,7 +1606,7 @@ function orbitCreateScene(){
   return state;
 }
 function orbitResetCamera(){
-  const s=orbit3DState;if(!s)return;s.resize?.();const span=s.span||3;const aspect=Math.max(.2,s.camera.aspect||1);const kitchen=s.cameraKey==='k',isWindow=s.cameraKey==='w',tan=Math.tan(THREE.Math.degToRad(s.camera.fov/2)),distance=s.cameraKey==='b'?Math.max(aspect>1.8?3.11:3.36,(span*.5+.18)/(tan*aspect)*1.14):isWindow?Math.max(aspect>1.8?3.52:3.95,((aspect>=1.2?Math.max(s.windowSpan||1.4,(s.windowContextSpan||1.4)*.94):s.windowSpan||1.4)/2+.15)/(tan*aspect)*1.12):Math.max(kitchen?3:2.65,span*(kitchen?1.57:1.43)/Math.min(1,aspect));const z=kitchen?1.15:s.cameraKey==='b'?(aspect>1.8?1.17:1.13):s.cameraKey==='w'?(s.targetZ||1.43):(s.targetZ??.45),x=kitchen?.25:isWindow?(s.windowFocusX||0):0,y=kitchen?(s.roomTargetY||0):0;s.controls.maxDistance=Math.max(18,distance*2);s.controls.target.set(x,y,z);s.camera.position.set(x-distance*(kitchen?.60:s.cameraKey==='b'?.20:isWindow?.14:.30),y-distance*.90,z+distance*(kitchen?.60:s.cameraKey==='b'?.35:isWindow?.395:.20));s.controls.update();
+  const s=orbit3DState;if(!s)return;s.resize?.();const span=s.span||3;const aspect=Math.max(.2,s.camera.aspect||1);const kitchen=s.cameraKey==='k',isWindow=s.cameraKey==='w',tan=Math.tan(THREE.Math.degToRad(s.camera.fov/2)),distance=s.cameraKey==='b'?Math.max(aspect>1.8?3.11:3.36,(span*.5+.18)/(tan*aspect)*1.14):isWindow?Math.max(aspect>1.8?3.52:3.95,((aspect>=1.2?Math.max(s.windowSpan||1.4,(s.windowContextSpan||1.4)*.94):s.windowSpan||1.4)/2+.15)/(tan*aspect)*1.12):Math.max(kitchen?3:2.65,span*(kitchen?1.57:1.43)/Math.min(1,aspect));const z=kitchen?1.15:s.cameraKey==='b'?(aspect>1.8?1.17:1.13):s.cameraKey==='w'?(s.targetZ||1.43):(s.targetZ??.45),x=kitchen?.25:isWindow?(s.windowFocusX||0):0,y=kitchen?(s.roomTargetY||0):0;s.controls.maxDistance=Math.max(18,distance*2);s.controls.target.set(x,y,z);s.camera.position.set(x-distance*(kitchen?.60:s.cameraKey==='b'?.20:isWindow?.14:.30),y-distance*.90,isWindow?1.65:z+distance*(kitchen?.60:s.cameraKey==='b'?.35:.20));s.controls.update();
 }
 const eggerKitchenDecors={
  H1385:{url:'https://wsrv.nl/?url=cdn.egger.com%2Fimg%2Fpim%2F8854530424862%2F8854530457630%2Foriginal.png&w=900&h=1800&fit=inside&output=webp&q=88',sourceUrl:'https://cdn.egger.com/img/pim/8854530424862/8854530457630/original.png',color:0xb79a75},
@@ -1971,7 +1971,7 @@ function orbitSummerForestMap(){
  let seed=91837;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  for(let layer=0;layer<4;layer++){
   for(let i=0;i<70-layer*11;i++){
-   const x=rand()*W,base=H*(.55+layer*.095)+rand()*35,h=110+layer*95+rand()*100,w=h*(.18+rand()*.12);
+   const x=rand()*W,base=H*(.51+layer*.028)+rand()*18,h=65+layer*37+rand()*50,w=h*(.18+rand()*.12);
    q.fillStyle=['#737e65','#526c48','#405a35','#344c2d'][layer];q.fillRect(x-2-layer,base-h*.95,4+layer*2,h*.96);
    for(let j=0;j<7;j++){const y=base-h+j*h*.12,span=w*(.15+j*.13);q.beginPath();q.moveTo(x,y-h*.12);q.lineTo(x-span,y+h*.28);q.lineTo(x+span,y+h*.28);q.closePath();q.fill();}
   }
@@ -1980,15 +1980,14 @@ function orbitSummerForestMap(){
  const target=summerForestMap;
  const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
  const apply=loaded=>{target.image=loaded.image;target.needsUpdate=true;loaded.dispose();};
- // Forest Slope by Andreas Mischok, CC0, Poly Haven. Optimized equirectangular preview.
- loader.load('https://cdn.polyhaven.com/asset_img/primary/forest_slope.png?height=1024&quality=90&v=913d8ad9',apply,undefined,()=>{
-  loader.load('https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/forest_slope.jpg',apply,undefined,()=>{});
- });
+ // Meadow by Sergej Majboroda, CC0, Poly Haven: ground-level clearing with trees behind the lawn.
+ loader.load('https://cdn.polyhaven.com/asset_img/primary/meadow.png?height=760&quality=95&v=0c1fe483',apply,undefined,()=>{});
+
  return target;
 }
 // Far cylindrical panorama in world space (Z up).
 function winterLandscape(parent,x,y,z,sign,heading,opening,summer=false,extraOpenings=[]){
- const R=summer?24:16,cols=128,rows=64,pos=[],uv=[],indices=[];
+ const R=summer?42:16,cols=128,rows=64,pos=[],uv=[],indices=[];
  const map=summer?orbitSummerForestMap():new THREE.TextureLoader().load('assets/rooms/winter-woods.jpg');
  map.encoding=THREE.sRGBEncoding;map.wrapS=THREE.RepeatWrapping;map.anisotropy=4;
  for(let j=0;j<=rows;j++){
@@ -1996,7 +1995,7 @@ function winterLandscape(parent,x,y,z,sign,heading,opening,summer=false,extraOpe
   for(let i=0;i<=cols;i++){
    const a=(i/cols-.5)*Math.PI;
    pos.push(x+R*Math.sin(a),y+sign*R*Math.cos(a),z+R*h);
-   uv.push(heading+sign*a*(sign===1?2.04:1.62)/(2*Math.PI),.5+Math.atan(h*(sign===1?1.8:1.38))/Math.PI);
+   uv.push(heading+sign*a*(summer?2.55:sign===1?2.04:1.62)/(2*Math.PI),.5+Math.atan(h*(summer?2.35:sign===1?1.8:1.38))/Math.PI);
    const k=j*(cols+1)+i;
    if(i<cols&&j<rows)indices.push(k,k+1,k+cols+1,k+1,k+cols+2,k+cols+1);
   }
@@ -2259,7 +2258,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     }
     // One world-space panorama spans all three openings, without repeated scenery.
     rb(windowWidth,.010,.004,windowX,outer-.016,upper+.002,joint,false);
-    winterLandscape(backdrop,windowX,outer,(lower+upper)/2,1,.305,[left,right,lower,upper],true,
+    winterLandscape(backdrop,windowX,outer,1.55,1,.20,[left,right,lower,upper],true,
       [[...leftSide,lower,upper],[...rightSide,lower,upper]]);
     // Warm, matte timber floor and low skirting; leave the side open for orbiting.
     const floor=tiled('#c9b39a','#b5a088',W/.18,D/1.20);floor.roughness=.76;
@@ -2276,34 +2275,27 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     orbitAddBox(leftReturn,THREE,[.13,D,H],[-W/2-.065,mid,H/2],plaster,false);
     orbitAddBox(leftReturn,THREE,[.018,D,.085],[-W/2+.009,mid,.0425],trim,false);
     rb(W,.018,.085,0,face-.009,.0425,trim,false);
-    // A conventional panel radiator, with upper grille, end caps and wall clearance.
-    const radW=Math.min(Math.max(.22,windowWidth*.73),1.55),radH=Math.min(.48,Math.max(.12,bottom-.24)),rz=.13+radH/2,ry=face-.074;
+    // Three matte black radiators, each sized to its corresponding window.
+    const radH=Math.min(.48,Math.max(.12,bottom-.24)),rz=.13+radH/2,ry=face-.074;
     const enamel=finish(0x0e0e0e,.92),recess=finish(0x111111,.94);
-    rb(radW,.078,radH,windowX,ry,rz,enamel);
-    rb(radW-.025,.016,radH-.025,windowX,ry-.045,rz,recess,false);
-    const ribs=Math.max(4,Math.round(radW/.045));
-    for(let i=0;i<ribs;i++){const x=windowX-radW/2+(i+.5)*radW/ribs;rb(radW/ribs*.86,.022,radH-.024,x,ry-.055,rz,enamel,false);rb(radW/ribs*.56,.037,.006,x,ry,rz+radH/2+.002,recess,false);}
-    for(const x of [windowX-radW/2+.025,windowX+radW/2-.025])rb(.032,.073,radH,x,ry,rz,enamel,false);
-    const {mat,bar,fade,vase}=studioDecor(backdrop);
-    const cloth=mat(0xddd5c4,.97),drape=mat(0x756655,.94);cloth.side=drape.side=THREE.DoubleSide;
-    const railZ=upper+.194;
-    bar([left-.65,face-.18,railZ],[right+.65,face-.18,railZ],.012,enamel);
-    for(const sign of [-1,1]){
-     const edge=sign<0?left:right;
-     for(let layer=0;layer<2;layer++){
-      const h=railZ-.028,g=new THREE.PlaneGeometry(1,1,104,20),p=g.attributes.position;
-      for(let i=0;i<p.count;i++){
-       const u=p.getX(i)+.5,t=p.getY(i)+.5,w=layer?.42:.24;
-       const a=u*Math.PI*(layer?12:9)+.38*Math.cos(t*4+u*7);
-       p.setXYZ(i,edge+sign*((layer?.208:.028)+u*w+(.054*u-.016)*(1-t)**3),face-(layer?.20:.12)-.035*Math.cos(a)-.009*Math.cos(a*2),.015+t*h+.008*Math.sin(a)*(1-t));
+    const {bar,fade,vase}=studioDecor(backdrop);
+    function addRadiator(x0,openingWidth){
+      const radW=Math.min(Math.max(.22,openingWidth*.73),1.55);
+      rb(radW,.078,radH,x0,ry,rz,enamel);
+      rb(radW-.025,.016,radH-.025,x0,ry-.045,rz,recess,false);
+      const ribs=Math.max(4,Math.round(radW/.045));
+      for(let i=0;i<ribs;i++){
+        const x=x0-radW/2+(i+.5)*radW/ribs;
+        rb(radW/ribs*.86,.022,radH-.024,x,ry-.055,rz,enamel,false);
+        rb(radW/ribs*.56,.037,.006,x,ry,rz+radH/2+.002,recess,false);
       }
-      g.computeVertexNormals();const panel=new THREE.Mesh(g,layer?drape:cloth);panel.receiveShadow=true;backdrop.add(panel);
-     }
-     fade(edge+sign*.19,face-.004,1.25,.68,4.1,true,.38);
+      for(const x of [x0-radW/2+.025,x0+radW/2-.025])rb(.032,.073,radH,x,ry,rz,enamel,false);
+      fade(x0,face-.004,rz,radW*1.65,radH*1.7,true,.53);
+      for(const dir of [-1,1])bar([x0+dir*(radW/2-.05),ry,.002],[x0+dir*(radW/2-.05),ry,.148],.009,enamel);
     }
+    for(const [a,b] of openings)addRadiator((a+b)/2,b-a);
+    // Unobstructed windows: no curtain rail or fabric panels.
     fade(windowX,face-.003,bottom-.052,width*1.33,.098,true,.13);
-    fade(windowX,face-.004,rz,radW*1.65,radH*1.7,true,.53);
-    for(const dir of [-1,1])bar([windowX+dir*(radW/2-.05),ry,.002],[windowX+dir*(radW/2-.05),ry,.148],.009,enamel);
     const plantX=right+.175;
     vase(plantX,face-.52,-.01,1.13);fade(plantX,face-.52,-.009,.71,.55,false,.66);
     const daylight=new THREE.SpotLight(0xe4edff,.65,6.5,.90,.87,2);
