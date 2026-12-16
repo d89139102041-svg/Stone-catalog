@@ -1,0 +1,1208 @@
+[
+  {
+    "sku": "B-039",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/b-039-brionne-wild-fire/",
+    "status": "error",
+    "error": "404 Client Error: Not Found for url: https://ssd.su/catalog/akrilovyy-kamen/hanex/b-039-brionne-wild-fire/"
+  },
+  {
+    "sku": "BL-201",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/bl-201-kashmere/",
+    "title": "BL-201 КАШЕМИР / KASHMERE",
+    "archive": "https://ssd.su/upload/iblock/527/tw19zeftl1mjwsduje72ef9bdppfncjg.zip",
+    "members": [
+      "BL-201 KASHMERE.png"
+    ],
+    "status": "extracted",
+    "source_member": "BL-201 KASHMERE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "39f59c9d5120481262e5792eaf7e68b1be53419fa084802e76b1e5d550f57b86",
+    "file": "BL-201.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "BL-209",
+    "status": "product_not_found"
+  },
+  {
+    "sku": "BL-219",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/bl-219-bellasimo-marfim-/",
+    "title": "BL-219 КРЕМОВЫЙ / MARFIM",
+    "archive": "https://ssd.su/upload/iblock/b15/0kfj6eou2p4wc3gp5a7esxamm74ixij4.zip",
+    "members": [
+      "BL-219 MARFIM.png"
+    ],
+    "status": "extracted",
+    "source_member": "BL-219 MARFIM.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "9c3806eadcaea3fb3caef96946b54ff76be024bf0f5bc0e89bfb411af006e869",
+    "file": "BL-219.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "BL-256",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/bl-256-mountain-frost/",
+    "title": "BL-256 КАРРАРА ФРОСТ / MOUNTAIN FROST",
+    "archive": "https://ssd.su/upload/iblock/b59/mg2vw1rl3mqproesq4p9qb1i2v1ccdwr.zip",
+    "members": [
+      "BL-256 MOUNTAIN FROST.png"
+    ],
+    "status": "extracted",
+    "source_member": "BL-256 MOUNTAIN FROST.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "2b26084083f38dbd79fe2153acb63df943bb298f8ee62ef263f657cd4143ae51",
+    "file": "BL-256.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "C-007",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/c-007-cubic-milk/",
+    "title": "C-007 ОБЛАЧНЫЙ КАСКАД / CUBIC MILK",
+    "archive": "https://ssd.su/upload/iblock/c24/smrrim5erzc5mgrknukbth6k8usmwnkk.zip",
+    "members": [
+      "C-007 CUBIC MILK.png"
+    ],
+    "status": "extracted",
+    "source_member": "C-007 CUBIC MILK.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "14b4f73e7504c02812a2d4aea5cd561de2fedcc654dda47e4d1d570e3c2171f6",
+    "file": "C-007.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "CC-005",
+    "status": "product_not_found"
+  },
+  {
+    "sku": "CC-008",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/cc-008-cascade-wave/",
+    "title": "CC-008 ЛУННЫЙ МРАМОР / WAVE",
+    "archive": "https://ssd.su/upload/iblock/d15/g0e8p9pk20e63ez4vysoa4285iefhtrv.zip",
+    "members": [
+      "CC-008 CASCADE WAVE.png"
+    ],
+    "status": "extracted",
+    "source_member": "CC-008 CASCADE WAVE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "c675ad9c5db1cbcc5fa04d62166e43c245a627f6169b45383345a4bd07002a43",
+    "file": "CC-008.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "CC-010",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/cc-010-cascade-pure-grey/",
+    "title": "CC-010 АЛЬБА МРАМОР / PURE GREY",
+    "archive": "https://ssd.su/upload/iblock/459/d9kuub086chk2iq0k2fghtpo4otv4szs.zip",
+    "members": [
+      "CC-010 CASCADE PURE GREY.png"
+    ],
+    "status": "extracted",
+    "source_member": "CC-010 CASCADE PURE GREY.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "54132098d8fc0496989dc05ff07265fef6c3f837904bee92eac5fffe7439622c",
+    "file": "CC-010.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "CT-002",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/ct-002-modern-concrete/",
+    "title": "CT-002 УРБАН СВЕТЛЫЙ / MODERN CONCRETE",
+    "archive": "https://ssd.su/upload/iblock/646/l1dgelcrnwvoeq4qoprkhp057hb97hy6.zip",
+    "members": [
+      "CT-002 MODERN CONCRETE.png"
+    ],
+    "status": "extracted",
+    "source_member": "CT-002 MODERN CONCRETE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "a40109b6604bdcbfec8053e12a1c86a04cf78ad5d91eabae47200bd6ea0a64b0",
+    "file": "CT-002.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "CT-003",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/ct-003-smoky-concrete/",
+    "title": "CT-003 УРБАН ГРАФИТ / SMOKY CONCRETE",
+    "archive": "https://ssd.su/upload/iblock/b2b/cp3jhs9jbemmj6i95jf7awle3nu46qiu.zip",
+    "members": [
+      "CT-003 SMOKY CONCRETE.png"
+    ],
+    "status": "extracted",
+    "source_member": "CT-003 SMOKY CONCRETE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "a0f635274533a350f1f9c1c97d05ab35fce1d348d19ecc0897e971a10c473c19",
+    "file": "CT-003.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-001",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-001-silver-stone/",
+    "title": "D-001 СВЕТЛЫЙ ГРАНИТ / SILVER STONE",
+    "archive": "https://ssd.su/upload/iblock/da2/3gjzvsijgncjcr12k3ck3126k1e80ca9.zip",
+    "members": [
+      "D-001 SILVERSTONE.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-001 SILVERSTONE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "dd6c5750e8ed5039d9dc17f0be66d35001aefb293c5532ae880681fd794146de",
+    "file": "D-001.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-003",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-003-gold-brown/",
+    "title": "D-003 ЗОЛОТИСТЫЙ ПЕСОК / GOLD BROWN",
+    "archive": "https://ssd.su/upload/iblock/f9e/jmlgn4uqymgv82jkim0nsv38xbrsi8nd.zip",
+    "members": [
+      "D-003 GOLDBROWN.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-003 GOLDBROWN.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "b45cc3b91551231066e9f6313605ff5b1b7c30390bbfdceb61d34d919c14572a",
+    "file": "D-003.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-007",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-007-mist/",
+    "title": "D-007 СЕРЕБРИСТЫЙ ТУМАН / MIST",
+    "archive": "https://ssd.su/upload/iblock/467/1rb3vthaa0jztfn9q8lwn41hisgzmnk4.zip",
+    "members": [
+      "D-007 MIST.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-007 MIST.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "e9f44193b17603feb8fdfd38b4f7c5daa4228334483fb9ad738a4bd686e3e841",
+    "file": "D-007.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-012",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-012-light-brown/",
+    "title": "D-012 СВЕТЛЫЙ ПЕСЧАНИК / LIGHT BROWN",
+    "archive": "https://ssd.su/upload/iblock/409/5zemc19qqwk0sk8dikuu0sjk0susl8a7.zip",
+    "members": [
+      "D-012 LIGHTBROWN.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-012 LIGHTBROWN.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "3d214517e27f4c7165688d9ebe90360ee78a82231f2d1ae234a9205d926e1d3d",
+    "file": "D-012.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-013",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-013-night-light/",
+    "title": "D-013 ЗВЁЗДНАЯ НОЧЬ / NIGHTLIGHT",
+    "archive": "https://ssd.su/upload/iblock/5df/kwkxu7bxqathw3bvqlnwaw5ehvvebra9.zip",
+    "members": [
+      "D-013 NIGHT LIGHT.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-013 NIGHT LIGHT.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "fb3795f87cc74bae29549ee82afdcd776e10a4b54939722c2d09f569bbd0fdd3",
+    "file": "D-013.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-024",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-024-silver-white/",
+    "title": "D-024 СЕРЕБРИСТЫЙ БЕЛЫЙ / SILVER WHITE",
+    "archive": "https://ssd.su/upload/iblock/160/r7v0wcppv7jo26khc6qusxjnby4jngo1.zip",
+    "members": [
+      "D-024 SILVERWHITE.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-024 SILVERWHITE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "f786cfbe67c0fc8b46e8a3949c1a51c9a9a5b917672f7ea9efa998512c29fb3c",
+    "file": "D-024.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-025",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-025-light-sand/",
+    "title": "D-025 БЕЛАЯ ДЮНА / LIGHT SAND",
+    "archive": "https://ssd.su/upload/iblock/328/tu2s2bm5g7gwlu6cn1mnyolrsirf3ipg.zip",
+    "members": [
+      "D-025 LIGHTSAND.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-025 LIGHTSAND.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "a7270f063a18e8068cdb4784a74ef221418f38d165030eec91902f7e2cfa0ea4",
+    "file": "D-025.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-027",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-027-marronnier/",
+    "title": "D-027 КАШТАНОВЫЙ БЛЕСК / MARRONNIER",
+    "status": "archive_not_unique",
+    "archives": []
+  },
+  {
+    "sku": "D-028",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-028-black-beat/",
+    "title": "D-028 НОЧНАЯ ГАЛАКТИКА / BLACK BEAT",
+    "archive": "https://ssd.su/upload/iblock/817/vgv08s7vos3ap5yl0yy2cvxc9nbkrtzf.zip",
+    "members": [
+      "D-028 BLACKBEAT.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-028 BLACKBEAT.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "9440bb606b51c374e2151b5a4a022a6a56e622bad48a5332d96c4222c537d7ed",
+    "file": "D-028.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-039",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-039-navajo/",
+    "title": "D-039 ПЕСКИ НАВАХО / NAVAJO",
+    "archive": "https://ssd.su/upload/iblock/af0/bwtg21cb5acs4995dg6cgsmwbgeg2g9p.zip",
+    "members": [
+      "D-039 NAVAJO.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-039 NAVAJO.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "1bfafdf1928b2105d9c79fde9167f45cef0872a29953d19f301d2c654d0a1913",
+    "file": "D-039.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-047",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-047-cream-cheese/",
+    "title": "D-047 КРЕМОВЫЙ ПЕСОК / CREAM CHEESE",
+    "archive": "https://ssd.su/upload/iblock/eb2/2vtdxp7i43r9bhv5tce5d2i5q1q6owgr.zip",
+    "members": [
+      "D-047 CREAM CHEESE.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-047 CREAM CHEESE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "ec416662573b63c4687ffa4eba8ef7f4a5108103393b9bdc9f29c5eb461705bc",
+    "file": "D-047.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-048",
+    "status": "product_not_found"
+  },
+  {
+    "sku": "D-104",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-104-gravity/",
+    "title": "D-104 ГРАВИТАЦИЯ / GRAVITY",
+    "archive": "https://ssd.su/upload/iblock/fc7/adjhzb232xouo7jpdmuhts5uol0dljgi.zip",
+    "members": [
+      "D-104 GRAVITY.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-104 GRAVITY.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "1e3f69554511fc20154dccac2af4204d1d256399d05021867aa2c018f33b60f4",
+    "file": "D-104.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-211",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-211-milk-froth/",
+    "title": "D-211 МОЛОЧНЫЙ ПЕСОК / MILK FROTH",
+    "archive": "https://ssd.su/upload/iblock/cff/2h1dyj3f0kz0lelp0gxd8ev2ex1fxi3s.zip",
+    "members": [
+      "D-211 MILK FROTH.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-211 MILK FROTH.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "5bdce985721979467f45a21f2aa72a865ca011b03a25d2e2ed69ce7b2b666bff",
+    "file": "D-211.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-212",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-212-summer-sands/",
+    "title": "D-212 СОЛНЕЧНЫЙ ПЕСОК / SUMMER SANDS",
+    "archive": "https://ssd.su/upload/iblock/8cf/7w4x6oirv1xr24la3f3px3a5iheyukcu.zip",
+    "members": [
+      "D-212 SUMMER SANDS.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-212 SUMMER SANDS.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "351187aca5db16a4fff924701536b60376afea8b77b417669e7a7c20ee1c199f",
+    "file": "D-212.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-213",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-213-stonefall/",
+    "title": "D-213 СКАЛЬНЫЙ ГРАНИТ / STONEFALL",
+    "archive": "https://ssd.su/upload/iblock/2b6/kp9dgy8av268ywomz6chcvl1y9tmnxw3.zip",
+    "members": [
+      "D-213 STONEFALL.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-213 STONEFALL.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "fed11e4c135c9d5c16ecde60135c26807cb1b29ab4ff1a17ae8128e26ad97e17",
+    "file": "D-213.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-214",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-214-dijon-mustard/",
+    "title": "D-214 БРОНЗОВЫЙ ГРАНИТ / DIJON MUSTARD",
+    "archive": "https://ssd.su/upload/iblock/6fa/tlmcwjdb24sdtvglqqbyynfay40kequo.zip",
+    "members": [
+      "D-214 DIJON MUSTARD.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-214 DIJON MUSTARD.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "961689ffaae1c64f44c0f94a0aef4608747b785fb198a6b9230805edd06ce22d",
+    "file": "D-214.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-215",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-215-black-haze/",
+    "title": "D-215 ЧЁРНАЯ ДЫМКА / BLACK HAZE",
+    "archive": "https://ssd.su/upload/iblock/419/hlz1qtrmd0f2glosjc8b5w6x5byf5kw1.zip",
+    "members": [
+      "D-215 BLACK HAZE.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-215 BLACK HAZE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "41c56569fb0e523c4e8f86b5488de5e9203df799f0365ef2770d051ccffa9a9a",
+    "file": "D-215.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-216",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-216-cornmeal/",
+    "title": "D-216 КВАРЦЕВЫЙ ТУМАН / CORNMEAL",
+    "archive": "https://ssd.su/upload/iblock/25b/bpymt21w4e17ded7luv2f67j7qa75r89.zip",
+    "members": [],
+    "status": "ambiguous_image"
+  },
+  {
+    "sku": "D-217",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-217-crisp-snow/",
+    "title": "D-217 СНЕЖНЫЙ КАМЕНЬ / CRISP SNOW",
+    "archive": "https://ssd.su/upload/iblock/aed/toox60rn1h3h9e5plwj18kiu2m07b01j.zip",
+    "members": [
+      "D-217 CRISP SNOW.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-217 CRISP SNOW.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "d696cc6a5fc44810ef1297eaa285c56152cc0b22a0785b6830beb436a2550eea",
+    "file": "D-217.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "D-218",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/d-218-desire/",
+    "title": "D-218 СВЕТЛАЯ ВУАЛЬ / DESIRE",
+    "archive": "https://ssd.su/upload/iblock/51b/7j52lefhcg8nsfp8sbnedfnv3g5aylfp.zip",
+    "members": [
+      "D-218 DESIRE.png"
+    ],
+    "status": "extracted",
+    "source_member": "D-218 DESIRE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "0237f782abebebc1a767432becb62c919f3a33a37287ef68006375f61051148c",
+    "file": "D-218.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "GAD-003",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/gad-003-omega/",
+    "title": "GAD-003 ТЕРРАЦЦО СВЕТЛЫЙ / OMEGA",
+    "archive": "https://ssd.su/upload/iblock/6ff/y0nhsyuklceda57do5gy7xgttsgd8pd8.zip",
+    "members": [
+      "GAD-003 OMEGA.png"
+    ],
+    "status": "extracted",
+    "source_member": "GAD-003 OMEGA.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "156bc4342e5aabbd5aedbeb293b34dba18086bbcbd40c6e85717145a6e5018c6",
+    "file": "GAD-003.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "GAD-007",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/gad-007-juno/",
+    "title": "GAD-007 ТЕРРАЦЦО ТЁПЛЫЙ / JUNO",
+    "archive": "https://ssd.su/upload/iblock/225/sdgb0cdkucr1ol9hmkdbwb825y0w8k26.zip",
+    "members": [
+      "GAD-007 JUNO.png"
+    ],
+    "status": "extracted",
+    "source_member": "GAD-007 JUNO.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "cb2ab021877ac8c2434dc0ac9b817a2c9a2474cfa0b03a0b9e402af40535ac80",
+    "file": "GAD-007.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "GAD-020",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/gad-020-gaia/",
+    "title": "GAD-020 ТЕРРАЦЦО СЕРЫЙ / GAIA",
+    "archive": "https://ssd.su/upload/iblock/4f5/hqzwasaagc5uwcscgbh1hyp0stfhuico.zip",
+    "members": [
+      "GAD-020 GAIA.png"
+    ],
+    "status": "extracted",
+    "source_member": "GAD-020 GAIA.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "65e1ab232c10e89784e98f44a4a1aa5fb90b1ea8582e856fc2616dc49be5ef64",
+    "file": "GAD-020.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "GAM-001",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/gam-001-after-snow/",
+    "title": "GAM-001 СЕВЕРНЫЙ КВАРЦ / AFTER SNOW",
+    "archive": "https://ssd.su/upload/iblock/0ac/o93vsp4wob51o5cq4dtjlgj1kf3ess1b/After Snow.zip",
+    "members": [
+      "After Snow.png"
+    ],
+    "status": "extracted",
+    "source_member": "After Snow.png",
+    "source_pixels": [
+      8192,
+      8192
+    ],
+    "source_sha256": "7c550454a1ab11aa8e37f28317b27f5ead283656dabc8acd7b7eee0d9474d4b2",
+    "file": "GAM-001.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "GAM-004",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/gam-004-sand-flower/",
+    "title": "GAM-004 ПЕСЧАНЫЙ КВАРЦ / SAND FLOWER",
+    "archive": "https://ssd.su/upload/iblock/21d/slojqryprv6pfulvoliclwo6gjptk41x.zip",
+    "members": [
+      "GAM-004 SANDFLOWER.png"
+    ],
+    "status": "extracted",
+    "source_member": "GAM-004 SANDFLOWER.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "92fc4c15c827870ec9d9ecc482736a08f70cb36c4a78714b0321e6ef470b427a",
+    "file": "GAM-004.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "M-003",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/m-003-m-red/",
+    "title": "M-003 РУБИНОВЫЙ КРАСНЫЙ / M-RED",
+    "status": "archive_not_unique",
+    "archives": []
+  },
+  {
+    "sku": "M-007",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/m-007-m-black/",
+    "title": "M-007 ЧЁРНЫЙ ОНИКС / M-BLACK",
+    "archive": "https://ssd.su/upload/iblock/be2/4name09idewdw8po3414d5rup2ov5n2w.zip",
+    "members": [
+      "M-007 M-BLACK.png"
+    ],
+    "status": "extracted",
+    "source_member": "M-007 M-BLACK.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "a1da1ca90ffb17e391f5c0e87cd50c6df3b6f5635a4ee684869a9db286e319fa",
+    "file": "M-007.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "M-009",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/m-009-charcoal-sketch/",
+    "title": "M-009 АНТРАЦИТ / CHARCOAL SKETCH",
+    "archive": "https://ssd.su/upload/iblock/73d/se8jgnpkrnwro33dac2wlbl7ins4ea5g.zip",
+    "members": [
+      "M-009 CHARCOAL SKETCH.png"
+    ],
+    "status": "extracted",
+    "source_member": "M-009 CHARCOAL SKETCH.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "04fc59e48cd742f8efbc1a058d8eec4c26ee1a8874b0742b5ce3ccccd4933cac",
+    "file": "M-009.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "M-015",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/m-015-matcha/",
+    "title": "M-015 ОЛИВКОВЫЙ ЗЕЛЁНЫЙ / MATCHA",
+    "status": "archive_not_unique",
+    "archives": []
+  },
+  {
+    "sku": "P-002",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/p-002-metal-grey/",
+    "title": "P-002 СЕРЫЙ КВАРЦ / METAL GREY",
+    "archive": "https://ssd.su/upload/iblock/1d1/0bfn128l6a6qx1nfto971hllqaereddz.zip",
+    "members": [
+      "P-002 METALGREY.png"
+    ],
+    "status": "extracted",
+    "source_member": "P-002 METALGREY.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "c7ea76d04aca7e9a0d70fda1e61c9a463407bfa29e7c45d51684ba2f08409b02",
+    "file": "P-002.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "P-004",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/p-004-solaris/",
+    "title": "P-004 СНЕЖНОЕ СИЯНИЕ / SOLARIS",
+    "archive": "https://ssd.su/upload/iblock/e74/t0n17d9b1jeflf882lgvn650qdyfo9wg.zip",
+    "members": [
+      "P-004 SOLARIS.png"
+    ],
+    "status": "extracted",
+    "source_member": "P-004 SOLARIS.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "8c4b75ce1e36745034318a2c61e26c2a0ee9f9f4900dfa31b9116b692271f601",
+    "file": "P-004.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "P-005",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/p-005-night-gleam/",
+    "title": "P-005 БЛЕСК НОЧИ / NIGHT GLEAM",
+    "archive": "https://ssd.su/upload/iblock/fea/cmso4rxign60ycip6vexfffk43e0fkv2.zip",
+    "members": [
+      "P-005 NIGHT GLEAM.png"
+    ],
+    "status": "extracted",
+    "source_member": "P-005 NIGHT GLEAM.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "cdb2a04fa10fe8d9d6b1e6eaf61e1b45ce68899c09d30b4a32279f9c22547137",
+    "file": "P-005.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "P-007",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/p-007-brown-eyes/",
+    "title": "P-007 ГОРНЫЙ КРИСТАЛЛ / BROWN EYES",
+    "archive": "https://ssd.su/upload/iblock/6ab/jjhzagh0imchzpv1cdag060xprnowuob.zip",
+    "members": [],
+    "status": "ambiguous_image"
+  },
+  {
+    "sku": "S-004",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/s-004-ivory/",
+    "title": "S-004 СЛОНОВАЯ КОСТЬ / IVORY",
+    "archive": "https://ssd.su/upload/iblock/368/o093qh8ggp5qu1xjehmdnvaytdsb93cb.zip",
+    "members": [
+      "S-004 IVORY.png"
+    ],
+    "status": "extracted",
+    "source_member": "S-004 IVORY.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "aa4837198fb2c252d4ddbf77ee09ae2ae0a9c3be7e07c140ea9918f3dc1cd55c",
+    "file": "S-004.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "S-006",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/s-006-grey/",
+    "title": "S-006 СВЕТЛЫЙ СЕРЫЙ / GREY",
+    "archive": "https://ssd.su/upload/iblock/d9e/629f8g4dsagmlegiu1hc6bgii218uufa.zip",
+    "members": [
+      "S-006 GREY.png"
+    ],
+    "status": "extracted",
+    "source_member": "S-006 GREY.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "14b4deec307186e2048222d3e2a9353e8a47dada87a728af9d56bb937ceb5b0a",
+    "file": "S-006.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "S-008",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/s-008-n-white/",
+    "title": "S-008 ЧИСТЫЙ БЕЛЫЙ / N-WHITE",
+    "archive": "https://ssd.su/upload/iblock/174/wcep3mzd8bgcb2s5r1t0r3g64boj2iua.zip",
+    "members": [
+      "S-008 N-WHITE.png"
+    ],
+    "status": "extracted",
+    "source_member": "S-008 N-WHITE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "5c16180f6eb973b204377c9f2bec1604582bd9497a03f6ea664f6bac5225fb01",
+    "file": "S-008.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "S-022",
+    "status": "product_not_found"
+  },
+  {
+    "sku": "S-108",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/s-108-empire/",
+    "title": "S-108 ИМПЕРСКИЙ СЕРЫЙ / EMPIRE",
+    "status": "archive_not_unique",
+    "archives": []
+  },
+  {
+    "sku": "ST-104",
+    "status": "product_not_found"
+  },
+  {
+    "sku": "ST-205",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/st-205-stratum-caramel-drizzle/",
+    "title": "ST-205 КАРАМЕЛЬНЫЙ ТРАВЕРТИН / CARAMEL DRIZZLE",
+    "archive": "https://ssd.su/upload/iblock/6b1/vfeve5kmbywfl68cxp1kmf80edb1a991.zip",
+    "members": [
+      "ST-205 CARAMEL DRIZZLE.png"
+    ],
+    "status": "extracted",
+    "source_member": "ST-205 CARAMEL DRIZZLE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "037e41bf75761e6ee7846bd3496bb070ba28d1101ab2a7714ac2a3e1fb4f32ce",
+    "file": "ST-205.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "ST-303",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/st-303-volare/",
+    "title": "ST-303 МЕРЦАЮЩИЙ ОНИКС / VOLARE",
+    "archive": "https://ssd.su/upload/iblock/9ce/h16dn4h4mbb9tg9a7jqvbi60a1pf3t6o.zip",
+    "members": [
+      "ST-303 VOLARE.png"
+    ],
+    "status": "extracted",
+    "source_member": "ST-303 VOLARE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "e431467e43c200d066cdca5e221a688cf6ecb915f40ec29378820f5aa6145438",
+    "file": "ST-303.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-021",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-021-pure-arctic/",
+    "title": "T-021 АРКТИЧЕСКИЙ ЛЁД / PURE ARCTIC",
+    "archive": "https://ssd.su/upload/iblock/8db/ic6w4mlxyhqcwe0h9d4tz4zo2uu0a837.zip",
+    "members": [
+      "T-021 PUREARCTIC.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-021 PUREARCTIC.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "87c220c7fc34b13e49087225b45996ebd40053adf464c16769dcdef1ab05804c",
+    "file": "T-021.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-025",
+    "status": "product_not_found"
+  },
+  {
+    "sku": "T-050",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-050-ice-queen/",
+    "title": "T-050 ПОЛЯРНЫЙ КРИСТАЛЛ / ICE QUEEN",
+    "archive": "https://ssd.su/upload/iblock/edf/wj5i19qa9zamds7z9kn42e52fo2ngq1o.zip",
+    "members": [
+      "T-050 ICEQUEEN.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-050 ICEQUEEN.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "bb0eadcecb83e6771c523e23fe39c0c6efc293ba8ce34a4aa8ed9c9d626c2aec",
+    "file": "T-050.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-071",
+    "status": "product_not_found"
+  },
+  {
+    "sku": "T-089",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-089-vocalise/",
+    "title": "T-089 СВЕТЛАЯ ОРГАНИКА / VOCALISE",
+    "archive": "https://ssd.su/upload/iblock/e57/mx1mylbnaxtgpvaf6i1fye9jmcdpk7gc.zip",
+    "members": [
+      "T-089 VOCALISE.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-089 VOCALISE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "d21eb5d8c0aaa326612c20449582482e4e221a34eeb42944571421063e78770c",
+    "file": "T-089.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-105",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-105-quartz-grey/",
+    "title": "T-105 МЕРЦАЮЩИЙ КВАРЦИТ / QUARTZ GREY",
+    "archive": "https://ssd.su/upload/iblock/471/r0vmdc3222eld10pjnad2tjb6ptb1qnr.zip",
+    "members": [
+      "T-105 QUARTZ GREY.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-105 QUARTZ GREY.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "3ef2ae61cb54225ac30a2c31c58451148f1adc7b0071128a55242c4eaed39bae",
+    "file": "T-105.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-206",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-206-charles-rose/",
+    "title": "T-206 АРХИТЕКТУРНЫЙ БЕЖ / CHARLES ROSE",
+    "archive": "https://ssd.su/upload/iblock/033/9vmau1zcc8rd54qmijojdt15p3guoujm.zip",
+    "members": [
+      "T-206 CHARLES ROSE.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-206 CHARLES ROSE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "9086df4bfe97f77e38d0a5b7ec9d4ff5e22371fe986edc0567068ffd8eb84b3f",
+    "file": "T-206.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-210",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-210-rebeca/",
+    "title": "T-210 ТЁПЛЫЙ КАШЕМИР / REBECA",
+    "archive": "https://ssd.su/upload/iblock/aed/570syznzi3uxtqh99iuob3k6jkxge30b.zip",
+    "members": [
+      "T-210 REBECA.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-210 REBECA.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "84b90ee01b8153abaad61ed48ac77f49f72a1203f0135996b136e9c0b102bba4",
+    "file": "T-210.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-212",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-212-unicon/",
+    "title": "T-212 ПЕСОЧНАЯ ПУДРА / UNICON",
+    "archive": "https://ssd.su/upload/iblock/e7e/n8gii4e9lj38qf7wz6mgasc7mu3a7z43.zip",
+    "members": [
+      "T-212 UNICON.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-212 UNICON.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "30b969921e3519722beefcfdec124568e47c12ee7b96c6d9f5a8ab3a32597524",
+    "file": "T-212.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-218",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-218-l-beauty/",
+    "title": "T-218 СВЕТЛАЯ ГАРМОНИЯ / L-BEAUTY",
+    "archive": "https://ssd.su/upload/iblock/7e3/k1wm42a2dg08b46bfk0vrt5d3m0inb0e.zip",
+    "members": [
+      "T-218 L-BEAUTY.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-218 L-BEAUTY.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "0d972bc7ddaf5c814271d45c72d955060e431b29a7b4b1be1f67783baf4f01a9",
+    "file": "T-218.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-219",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-219-l-blanc/",
+    "title": "T-219 НЕЖНЫЙ СВЕТ / L-BLANC",
+    "archive": "https://ssd.su/upload/iblock/0fd/bcpqi9s6vlqe2b9d9azm0pmtfr4smqkj.zip",
+    "members": [
+      "T-219 L-BLANC.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-219 L-BLANC.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "775224bfe6c020f09c5ca38d63e3253d0afde095865525fa0f393a6ff1b6a5a8",
+    "file": "T-219.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-222",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-222-l-mocha/",
+    "title": "T-222 ТЁМНЫЙ ШОКОЛАД / L-MOCHA",
+    "archive": "https://ssd.su/upload/iblock/f05/ejyg838hdppsa4tx4yi8sonphl3mhfv0.zip",
+    "members": [
+      "T-222 L-MOCHA.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-222 L-MOCHA.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "e4f65d2188991fdddbe954469d79d5ca7ec1e3e77954ac8a38e33fb616cb481c",
+    "file": "T-222.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-223",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-223-l-cubic/",
+    "title": "T-223 ТЁПЛЫЙ КРИСТАЛЛИТ / L-CUBIC",
+    "archive": "https://ssd.su/upload/iblock/074/dv0pabrin0dafuagykaqhkkj9y9c2hj4.zip",
+    "members": [
+      "T-223 L-CUBIC.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-223 L-CUBIC.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "5ebec36849fefb67a9017e264afc2f5661d0af5ecb9236d3f5d2d8d97d6357ed",
+    "file": "T-223.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-233",
+    "status": "product_not_found"
+  },
+  {
+    "sku": "T-234",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-234-brutus/",
+    "title": "T-234 ТЁПЛЫЙ ТАУП / BRUTUS",
+    "archive": "https://ssd.su/upload/iblock/190/k4pcs6l2prgdops9e608ol9emyd73rxr.zip",
+    "members": [
+      "T-234 BRUTUS.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-234 BRUTUS.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "5a0e9e5f9a3940c94d4570c192fd7469a9882cc17da1ab5da20677961df1155e",
+    "file": "T-234.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-235",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-235-thetis/",
+    "title": "T-235 СКАЛЬНАЯ ГАЛЬКА / THETIS",
+    "archive": "https://ssd.su/upload/iblock/a72/xsf972ly6yiovqebag1hgpk8w40ysl15.zip",
+    "members": [
+      "T-235 THETIS.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-235 THETIS.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "eec87bbe823d83b11b0ccfcf56dd83d1f4fdea20b2f97dc33c51657988fabb05",
+    "file": "T-235.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-237",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-237-ice-cube/",
+    "title": "T-237 КРИСТАЛЬНЫЙ ЛЁД / ICE CUBE",
+    "archive": "https://ssd.su/upload/iblock/dd9/9rrdbr7371p06b2v9vv98g7eh64wiujn.zip",
+    "members": [
+      "T-237 ICE CUBE.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-237 ICE CUBE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "d459a634634820c0230b6df403905f7f296a2da94a6169e8c261943600ee4a68",
+    "file": "T-237.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-239",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-239-stone-grey/",
+    "title": "T-239 АРХИТЕКТУРНЫЙ СЕРЫЙ / STONE GREY",
+    "archive": "https://ssd.su/upload/iblock/813/y694f2ssmrmluxgm3rjbf2wp431nh5z5.zip",
+    "members": [
+      "T-239 STONE GREY.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-239 STONE GREY.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "7ffef924111ce807f2d8ca7c789de91af5bbfbcfffb1f9e2db3cecc93a81ed06",
+    "file": "T-239.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-240",
+    "status": "product_not_found"
+  },
+  {
+    "sku": "T-243",
+    "status": "product_not_found"
+  },
+  {
+    "sku": "T-411",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-411-ice-pile/",
+    "title": "T-411 ЛЕДЯНАЯ КРОШКА / ICE PILE",
+    "archive": "https://ssd.su/upload/iblock/5ad/9clfx4urz3yud4u1d5w03awsy44kukq2.zip",
+    "members": [
+      "T-411 ICE PILE.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-411 ICE PILE.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "8c84eec1711837fd86a0e6a1832ea1ec9a7a5e617658c2b569074ab781036e99",
+    "file": "T-411.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-412",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-412-serenity/",
+    "title": "T-412 МЯГКАЯ ГАРМОНИЯ / SERENITY",
+    "archive": "https://ssd.su/upload/iblock/486/8ugoxsag599ru0ybp1cdhuepeih0c8te.zip",
+    "members": [
+      "T-412 SERENITY.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-412 SERENITY.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "d58b7134118ea5d199313307ba5f4384a947f7bfaa72e602ca03b63a11eb418d",
+    "file": "T-412.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-507",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-507-h-sand/",
+    "title": "T-507 МИНЕРАЛЬНЫЙ БЕЛЫЙ / H-SAND",
+    "archive": "https://ssd.su/upload/iblock/870/i14g8yvgzetksv6cndarr54qf0gzwmd1.zip",
+    "members": [
+      "T-507 H-SAND.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-507 H-SAND.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "3450bc5b503b3b7f85fd05ced7edb48cda13f95929288a6ce2f3068b492b470f",
+    "file": "T-507.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-509",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-509-harvest/",
+    "title": "T-509 АРХИТЕКТУРНЫЙ ЛОФТ / HARVEST",
+    "archive": "https://ssd.su/upload/iblock/c9b/sos6xyc1x10tmu6p7h2ykbyzyr666qbk.zip",
+    "members": [
+      "T-509 HARVEST.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-509 HARVEST.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "a20196753a22ddbb31382c222a65e6261f2cdb2f8f8a7d4bc4bf60f448a68a4c",
+    "file": "T-509.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-510",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-510-haramis/",
+    "title": "T-510 ПРИРОДНЫЙ МИНЕРАЛ / HARAMIS",
+    "archive": "https://ssd.su/upload/iblock/37d/jqmjor7p1ofdwjc2dhqojjbfp188szsd.zip",
+    "members": [
+      "T-510 HARAMIS.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-510 HARAMIS.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "23a3ac6e68b88fea64126aaadaa88aaefecb4aa3a6b737ae6a50f8f4c022f6bf",
+    "file": "T-510.webp",
+    "physical_size_mm": null
+  },
+  {
+    "sku": "T-511",
+    "product": "https://ssd.su/catalog/akrilovyy-kamen/hanex/t-511-aria/",
+    "title": "T-511 КАМЕННАЯ АРИЯ / ARIA",
+    "archive": "https://ssd.su/upload/iblock/f79/t90s90vrty5aiyncnnrqrth17y728uzi.zip",
+    "members": [
+      "T-511 ARIA.png"
+    ],
+    "status": "extracted",
+    "source_member": "T-511 ARIA.png",
+    "source_pixels": [
+      4096,
+      4096
+    ],
+    "source_sha256": "fb24931b7fcdc49a6bc65a43972ef3d7226b5981f178a284f82e7209e5459825",
+    "file": "T-511.webp",
+    "physical_size_mm": null
+  }
+]
