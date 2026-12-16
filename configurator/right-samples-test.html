@@ -2601,5 +2601,17 @@ body.mobileUxActive.guide-running .mu-inline-guide{display:flex;align-items:cent
  .desktopSketch54 .sketchDownloadRow .compactExportOptions{flex:1 1 230px;min-width:0;width:auto}
  .rightStonePanel .materialToolsPopup{max-width:100%}
 }
+@media screen and (min-width:1100px){
+ body:not(.mobileUxActive) main{max-width:none;width:100%;padding:10px}
+ body:not(.mobileUxActive) .layout{grid-template-columns:270px minmax(0,1fr);gap:10px}
+ body:not(.mobileUxActive) .layout>.visual{grid-template-columns:minmax(0,1fr) clamp(300px,22vw,380px);gap:10px}
+ body:not(.mobileUxActive) .layout>.visual .rightStonePanel #catalog{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;align-items:start;align-content:start;gap:6px;min-height:0;overflow-y:auto}
+ body:not(.mobileUxActive) .layout>.visual .rightStonePanel #catalog .swatch{height:auto;min-height:0;min-width:0;display:flex;flex-direction:column;align-items:stretch;padding:4px;text-align:center;white-space:normal}
+ body:not(.mobileUxActive) .layout>.visual .rightStonePanel #catalog .swatch img{width:100%;height:auto;aspect-ratio:1 / 1;object-fit:cover;flex:none;display:block;margin:0 0 4px}
+ body:not(.mobileUxActive) .layout>.visual .rightStonePanel #catalog .swatch strong{display:block;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+ body:not(.mobileUxActive) .layout>.visual .rightStonePanel #catalog .swatch span{display:block;overflow-wrap:anywhere}
+ body:not(.mobileUxActive) .desktopSketch54 #showroomCanvas,body:not(.mobileUxActive) .desktopSketch54 #orbitCanvas{height:clamp(320px,68vh,850px);max-height:none}
+ body:not(.mobileUxActive) .desktopSketch54 .preview svg{width:100%;height:auto;max-height:68vh}
+}
 @media print{.rightStonePanel{display:none!important}}
 </style>
