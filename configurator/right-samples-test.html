@@ -2448,15 +2448,13 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     const fabric=new THREE.PlaneGeometry(.214,.415,44,12),p=fabric.attributes.position;
     for(let i=0;i<p.count;i++){const u=p.getX(i),v=p.getY(i);p.setZ(i,.008*Math.sin(u*107)+.005*Math.cos(65*u+v*3));}
     fabric.computeVertexNormals();const towel=new THREE.Mesh(fabric,cloth);towel.rotation.x=Math.PI/2;towel.position.set(railX,back-.11,.995);backdrop.add(towel);
-    // White ceramic wall-hung WC, built-in cistern enclosure, flush plate and two buttons.
+    // Concealed cistern behind the continuous wall finish; only the flush plate and suspended WC are visible.
     const ceramic=new THREE.MeshPhysicalMaterial({color:0xf5f4ee,roughness:.25,clearcoat:.28,side:THREE.DoubleSide});
-    const cavity=new THREE.MeshStandardMaterial({color:0xe8e9e6,roughness:.35,side:THREE.DoubleSide});
     const water=new THREE.MeshPhysicalMaterial({color:0xabbfc4,roughness:.2,clearcoat:.7,side:THREE.DoubleSide});
-    const wcX=width/2+.93,installY=back-.11,wcBack=back-.23;
-    roomBox(backdrop,.66,.225,1.13,wcX,installY,.565,plaster);
-    roomBox(backdrop,.69,.24,.027,wcX,installY,1.144,trim);
-    roomBox(backdrop,.225,.014,.145,wcX,wcBack-.009,.94,black,false);
-    for(const [dx,w] of [[-.039,.071],[.055,.095]])roomBox(backdrop,w,.008,.077,wcX+dx,wcBack-.021,.94,mat(0x3b3e3e,.55),false);
+    // Move the whole WC assembly 500 mm right, and mount it directly to the tiled wall.
+    const wcX=width/2+1.43,wcBack=back-.004;
+    roomBox(backdrop,.225,.008,.145,wcX,wcBack-.004,.94,black,false);
+    for(const [dx,w] of [[-.039,.071],[.055,.095]])roomBox(backdrop,w,.004,.077,wcX+dx,wcBack-.010,.94,mat(0x3b3e3e,.55),false);
     // Ring surfaces form a genuinely open bowl, not a solid white ellipsoid.
     function sanitaryRings(cx,cy,rings,exp,material){
       const pos=[],idx=[],N=72;
