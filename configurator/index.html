@@ -184,10 +184,31 @@ function previewSrc(img,original,preview){
  img.decoding='async';img.loading='lazy';
  img.onerror=()=>{img.onerror=null;if(url!==original)img.src=original;};img.src=url;
 }
+function normalizedAcrylicSample(img,m){
+ const verified=hanex3DTexture(m)||(m.textureUrl&&m.textureUrl!==m.url?m.textureUrl:null);
+ const source=verified||externalHanexSheet(m)||m.url;
+ // Existing texture maps are already clean; photographs need an inset crop.
+ if(verified){previewSrc(img,source);return;}
+ const photo=new Image();photo.crossOrigin='anonymous';
+ photo.onload=()=>{
+  try{
+   const w=photo.naturalWidth,h=photo.naturalHeight;
+   if(!w||!h)throw Error('empty photo');
+   const c=document.createElement('canvas');c.width=320;c.height=240;
+   const ctx=c.getContext('2d');
+   // Use the interior surface, not the outer sheet edges, labels or sample borders.
+   const cw=Math.min(w*.48,h*.48*4/3),ch=cw*3/4;
+   ctx.drawImage(photo,(w-cw)/2,(h-ch)/2,cw,ch,0,0,320,240);
+   img.src=c.toDataURL('image/webp',.92);
+  }catch(e){previewSrc(img,source);}
+ };
+ photo.onerror=()=>{previewSrc(img,source);};
+ photo.src=source;
+}
 function uniformStoneSample(m){
  const frame=document.createElement('div');frame.style.cssText='display:block;position:relative;width:100%;aspect-ratio:1.25;background:#f1f0ed;overflow:hidden;border-radius:4px;';
  const tile=document.createElement('div');tile.style.cssText='position:absolute;left:16%;top:12%;width:68%;height:68%;transform:matrix(1,.18,-.38,.72,0,0);box-shadow:0 5px 0 #777,2px 8px 6px #0003;overflow:hidden;background:#ddd;';
- const img=document.createElement('img');img.alt=m.code;img.style.cssText='display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0;';const source=hanex3DTexture(m)||m.textureUrl||m.url;previewSrc(img,source);img.style.setProperty('height','100%','important');tile.append(img);frame.append(tile);return frame;
+ const img=document.createElement('img');img.alt=m.code;img.style.cssText='display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0;';if(m.brand==='HANEX'||m.brand==='STARON')normalizedAcrylicSample(img,m);else{const source=hanex3DTexture(m)||m.textureUrl||m.url;previewSrc(img,source);}img.style.setProperty('height','100%','important');tile.append(img);frame.append(tile);return frame;
 }
 function stonePreview(m){const src=sources.find(x=>x.brand===m.brand);if(src&&(m.brand==='HI-MACS'||m.brand==='STARON'))return stoneHost+src.path+'/previews/'+encodeURIComponent(m.code)+'.webp';return src&&stonePreviews[src.path+'/'+decodeURIComponent(m.url.split('/').pop())];}
 const stoneBase=stoneHost+'acrylic/Grandex/';
@@ -374,7 +395,7 @@ function catalog(){
   const nodes=[];let last='';for(const m of list){const group=m.brand+(groupOf(m)?' · Серия '+groupOf(m):'');if(group!==last){const h=document.createElement('div');h.className='seriesTitle';h.textContent=group;nodes.push(h);last=group;}
     const b=document.createElement('button');b.type='button';b.className='swatch'+(m===mat?' selected':'');b.setAttribute('aria-pressed',String(m===mat));b.title=m.brand+' '+m.code+' '+(m.name||'');
     const img=document.createElement('img');const hanexSheet=hanex3DPreview(m)||externalHanexSheet(m);previewSrc(img,m.thumb||m.url,hanexSheet||stonePreview(m));img.alt=m.code;if(hanexSheet){img.style.objectFit='cover';img.style.objectPosition='center';}
-    const code=document.createElement('strong');code.textContent=m.code;const name=document.createElement('span');name.textContent=m.name||'Название не указано';b.append(m.brand==='GRANDEX'?img:uniformStoneSample(m),code,name);
+    const code=document.createElement('strong');code.textContent=m.code;const name=document.createElement('span');name.textContent=m.name||'Название не указано';if(m.brand==='HANEX'||m.brand==='STARON'){const flat=document.createElement('img');flat.alt=m.code;normalizedAcrylicSample(flat,m);b.append(flat,code,name);}else{b.append(m.brand==='GRANDEX'?img:uniformStoneSample(m),code,name);}
     const hover=$('stoneHover'),label=b.title;
     b.setAttribute('aria-label',label);b.removeAttribute('title');
     const show=()=>{
