@@ -187,7 +187,7 @@ function previewSrc(img,original,preview){
 function uniformStoneSample(m){
  const frame=document.createElement('span');frame.style.cssText='display:block;position:relative;width:100%;aspect-ratio:1.25;background:#f1f0ed;overflow:hidden;border-radius:4px;';
  const tile=document.createElement('span');tile.style.cssText='position:absolute;left:16%;top:12%;width:68%;height:68%;transform:matrix(1,.18,-.38,.72,0,0);box-shadow:0 5px 0 #777,2px 8px 6px #0003;overflow:hidden;background:#ddd;';
- const img=document.createElement('img');img.alt=m.code;img.style.cssText='display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0;';previewSrc(img,m.textureUrl||m.url,hanex3DTexture(m)||externalHanexSheet(m));tile.append(img);frame.append(tile);return frame;
+ const img=document.createElement('img');img.alt=m.code;img.style.cssText='display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0;';previewSrc(img,m.textureUrl||m.url,hanex3DPreview(m)||externalHanexSheet(m));tile.append(img);frame.append(tile);return frame;
 }
 function stonePreview(m){const src=sources.find(x=>x.brand===m.brand);if(src&&(m.brand==='HI-MACS'||m.brand==='STARON'))return stoneHost+src.path+'/previews/'+encodeURIComponent(m.code)+'.webp';return src&&stonePreviews[src.path+'/'+decodeURIComponent(m.url.split('/').pop())];}
 const stoneBase=stoneHost+'acrylic/Grandex/';
@@ -373,7 +373,7 @@ function catalog(){
   if(grandex||hiMacs||brandFilter==='STARON')list.sort((a,b)=>series.indexOf(groupOf(a))-series.indexOf(groupOf(b))||a.code.localeCompare(b.code,undefined,{numeric:true}));
   const nodes=[];let last='';for(const m of list){const group=m.brand+(groupOf(m)?' · Серия '+groupOf(m):'');if(group!==last){const h=document.createElement('div');h.className='seriesTitle';h.textContent=group;nodes.push(h);last=group;}
     const b=document.createElement('button');b.type='button';b.className='swatch'+(m===mat?' selected':'');b.setAttribute('aria-pressed',String(m===mat));b.title=m.brand+' '+m.code+' '+(m.name||'');
-    const img=document.createElement('img');const hanexSheet=hanex3DTexture(m)||externalHanexSheet(m);previewSrc(img,m.thumb||m.url,hanexSheet||stonePreview(m));img.alt=m.code;if(hanexSheet){img.style.objectFit='cover';img.style.objectPosition='center';}
+    const img=document.createElement('img');const hanexSheet=hanex3DPreview(m)||externalHanexSheet(m);previewSrc(img,m.thumb||m.url,hanexSheet||stonePreview(m));img.alt=m.code;if(hanexSheet){img.style.objectFit='cover';img.style.objectPosition='center';}
     const code=document.createElement('strong');code.textContent=m.code;const name=document.createElement('span');name.textContent=m.name||'Название не указано';b.append(img,code,name);
     const hover=$('stoneHover'),label=b.title;
     b.setAttribute('aria-label',label);b.removeAttribute('title');
@@ -384,7 +384,7 @@ function catalog(){
       const width=Math.min(340,Math.floor(edge-20));
       if(width<110)return;
       const photo=new Image(),caption=hover.querySelector('div'),sheet=slabRelative(m);
-      const sample=hanex3DTexture(m)||externalHanexSheet(m)||stonePreview(m)||m.thumb||m.url;
+      const sample=hanex3DPreview(m)||externalHanexSheet(m)||stonePreview(m)||m.thumb||m.url;
       const urls=[...new Set([sheet&&slabPreview(m),...(sheet?slabCandidates(m):[]),sample,m.thumb].filter(Boolean))];
       let index=0;
       const place=()=>{
@@ -1243,7 +1243,8 @@ function additionalSheet(m){
  const ids={'HANEX':['CC-001','CC-005'],'HI-MACS':['M601','M603','M605','M612','M614','M615','M617']};
  return ids[m.brand]?.includes(m.code)?'configurator/assets/sheet-catalog/'+m.code+'.jpg':null;
 }
-function hanex3DTexture(m){return m?.brand==='HANEX'?({"BL-302":"assets/hanex-3d-02/BL-302.png","CC-007":"assets/hanex-3d-02/CC-007.png","CS-405":"assets/hanex-3d-02/CS-405.png","CS-406":"assets/hanex-3d-02/CS-406.png","CS-501":"assets/hanex-3d-02/CS-501.png","CS-506":"assets/hanex-3d-02/CS-506.png","CS-508":"assets/hanex-3d-02/CS-508.png","ST-105":"assets/hanex-3d-02/ST-105.png","ST-204":"assets/hanex-3d-02/ST-204.png","VM-003":"assets/hanex-3d-02/VM-003.png"})[m.code]||null:null;}
+function hanex3DTexture(m){return m?.brand==='HANEX'?({"BL-302":"assets/hanex-3d-02/BL-302.webp","CC-007":"assets/hanex-3d-02/CC-007.webp","CS-405":"assets/hanex-3d-02/CS-405.webp","CS-406":"assets/hanex-3d-02/CS-406.webp","CS-501":"assets/hanex-3d-02/CS-501.webp","CS-506":"assets/hanex-3d-02/CS-506.webp","CS-508":"assets/hanex-3d-02/CS-508.webp","ST-105":"assets/hanex-3d-02/ST-105.webp","ST-204":"assets/hanex-3d-02/ST-204.webp","VM-003":"assets/hanex-3d-02/VM-003.webp"})[m.code]||null:null;}
+function hanex3DPreview(m){const src=hanex3DTexture(m);return src?src.replace(/\.webp$/,"-preview.webp"):null;}
 function externalHanexSheet(m){return m?.brand==='HANEX'?({"CS-502":"assets/hanex-approved/CS-502.jpg","ST-106":"assets/hanex-approved/ST-106.jpg","BL-206":"assets/hanex-approved/BL-206.jpg","CC-001":"assets/hanex-approved/CC-001.jpg","CC-002":"assets/hanex-approved/CC-002.jpg","CC-004":"assets/hanex-approved/CC-004.jpg","CC-006":"assets/hanex-approved/CC-006.jpg","CC-009":"assets/hanex-approved/CC-009.jpg","D-101":"assets/hanex-approved/D-101.jpg","D-102":"assets/hanex-approved/D-102.jpg","ST-101":"assets/hanex-approved/ST-101.jpg","ST-102":"assets/hanex-approved/ST-102.jpg","ST-103":"assets/hanex-approved/ST-103.jpg","ST-201":"assets/hanex-approved/ST-201.jpg","ST-302":"assets/hanex-approved/ST-302.jpg","T-102":"assets/hanex-approved/T-102.jpg","VM-001":"assets/hanex-approved/VM-001.jpg","VM-002":"assets/hanex-approved/VM-002.jpg"})[m.code]||null:null;}
 function slabRelative(m){if(additionalSheet(m))return additionalSheet(m);if(m.brand==='GRANDEX'&&/^A-411(?: |$)/.test(m.code))return null;if(m.slabPath)return m.slabPath;const source=sources.find(x=>x.brand===m.brand);if(!source)return null;const file=decodeURIComponent(m.url.split('/').pop());return slabFiles[source.path+'/'+file]||null;}
 function slabFilename(m,original){return (original&&slabRelative(m)?.split('/').pop())||decodeURIComponent(m.url.split('/').pop());}
