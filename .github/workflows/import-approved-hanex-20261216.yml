@@ -1,0 +1,52 @@
+name: Import approved Hanex sheets (one-time)
+on:
+  push:
+    paths:
+      - '.github/workflows/import-approved-hanex-20261216.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate approved originals
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, pathlib, urllib.request, json, re
+          urls = json.loads("{\"CS-502\":\"https://ssd.su/upload/iblock/8a3/r4zc21es3lwdzbjy88u7smnx8x526op1.jpg\",\"ST-106\":\"https://ssd.su/upload/iblock/620/8nww8kzoif6yjl8un0gppily3vw6o6h8.jpg\",\"BL-206\":\"https://hyundailncusa.com/uploads/products/hanex/slate-grey/slate-grey_full-slab_rgb.jpg\",\"CC-001\":\"https://hyundailncusa.com/uploads/products/hanex/Cascade_Ice_Sheet.jpg\",\"CC-002\":\"https://hyundailncusa.com/uploads/products/hanex/Cascade_Cream_Sheet.jpg\",\"CC-004\":\"https://hyundailncusa.com/uploads/products/hanex/Cascade_Beige_Sheet.jpg\",\"CC-006\":\"https://hyundailncusa.com/uploads/products/hanex/Cascade_Black_Sheet.jpg\",\"CC-009\":\"https://hyundailncusa.com/uploads/products/hanex/cascade-haze/cc-009-cascade-haze_-full.jpg\",\"D-101\":\"https://hyundailncusa.com/uploads/products/hanex/nantucket/d-101-nantucket_full.jpg\",\"D-102\":\"https://hyundailncusa.com/uploads/products/hanex/seashore/d-102-seashore_full.jpg\",\"ST-101\":\"https://hyundailncusa.com/uploads/products/hanex/clara/st-101-clara_full-large.jpeg\",\"ST-102\":\"https://hyundailncusa.com/uploads/products/hanex/marelinho/st-102-marelinho_full-large.jpeg\",\"ST-103\":\"https://hyundailncusa.com/uploads/products/hanex/nebula/nublado_full-slab_rgb.jpg\",\"ST-201\":\"https://hyundailncusa.com/uploads/products/hanex/romano/st-201-romano_full.jpg\",\"ST-302\":\"https://hyundailncusa.com/uploads/products/hanex/bianco-classico/st-302-bianco-classico_full.jpg\",\"T-102\":\"https://hyundailncusa.com/uploads/products/hanex/hidden-glen/t-102-hiddenglen_full-large.jpeg\",\"VM-001\":\"https://hyundailncusa.com/uploads/products/hanex/Venato_Sparkle_Sheet.jpg\",\"VM-002\":\"https://hyundailncusa.com/uploads/products/hanex/Venato_Snow_Sheet.jpg\"}")
+          out = pathlib.Path('configurator/assets/hanex-approved')
+          out.mkdir(parents=True, exist_ok=True)
+          def download(item):
+              sku, url = item
+              req = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0', 'Accept':'image/jpeg,image/*'})
+              with urllib.request.urlopen(req, timeout=45) as response:
+                  data = response.read(30000001)
+              if not (1024 < len(data) <= 30000000 and data.startswith(b'\xff\xd8\xff') and data.rstrip().endswith(b'\xff\xd9')):
+                  raise ValueError(f'{sku}: not a complete JPEG')
+              (out / (sku + '.jpg')).write_bytes(data)
+              print(sku, len(data), flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              list(pool.map(download, urls.items()))
+          page = pathlib.Path('configurator/right-samples-test.html')
+          original = page.read_text(encoding='utf-8')
+          changed = original
+          for sku, url in urls.items():
+              old = json.dumps(sku) + ':' + json.dumps(url)
+              new = json.dumps(sku) + ':' + json.dumps('assets/hanex-approved/' + sku + '.jpg')
+              if changed.count(old) != 1:
+                  raise ValueError(f'{sku}: expected exact source mapping')
+              changed = changed.replace(old, new, 1)
+          page.write_text(changed, encoding='utf-8')
+          PY
+      - name: Commit only approved assets and test page
+        shell: bash
+        run: |
+          git add configurator/assets/hanex-approved/ configurator/right-samples-test.html
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Archive 18 approved Hanex originals and use local files in test"
+          git push origin HEAD:main
