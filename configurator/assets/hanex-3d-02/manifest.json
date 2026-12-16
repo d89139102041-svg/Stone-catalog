@@ -2,151 +2,141 @@
   {
     "sku": "BL-302",
     "url": "https://ssd.su/upload/iblock/a6e/9810xisezp0zafusorp89sgqcupwuly6.zip",
-    "members": [
-      "BL-302 LINEN WHITE.png",
-      "BL-302 LINEN WHITE (Corona).fbx",
-      "BL-302 LINEN WHITE (Corona).mat",
-      "BL-302 LINEN WHITE (Corona).max",
-      "BL-302 LINEN WHITE (V-Ray).fbx",
-      "BL-302 LINEN WHITE (V-Ray).mat",
-      "BL-302 LINEN WHITE (V-Ray).max"
+    "member": "BL-302 LINEN WHITE.png",
+    "status": "extracted",
+    "file": "BL-302.png",
+    "pixels": [
+      4096,
+      4096
     ],
-    "candidates": [],
-    "status": "manual_review"
+    "bytes": 12014214,
+    "sha256": "4c85187e09e9757c6d4ba5c94a0f530f97dda8b0055fa34e431da247352c45a1",
+    "physical_size_mm": null
   },
   {
     "sku": "CC-007",
     "url": "https://ssd.su/upload/iblock/2ef/1lasg0b6947r3k05nah4191rn5uyg7tz.zip",
-    "members": [
-      "CC-007 CASCADE CLOUD.png",
-      "CC-007 CASCADE CLOUD (Corona).fbx",
-      "CC-007 CASCADE CLOUD (Corona).mat",
-      "CC-007 CASCADE CLOUD (Corona).max",
-      "CC-007 CASCADE CLOUD (V-Ray).fbx",
-      "CC-007 CASCADE CLOUD (V-Ray).mat",
-      "CC-007 CASCADE CLOUD (V-Ray).max"
+    "member": "CC-007 CASCADE CLOUD.png",
+    "status": "extracted",
+    "file": "CC-007.png",
+    "pixels": [
+      4096,
+      4096
     ],
-    "candidates": [],
-    "status": "manual_review"
+    "bytes": 11685824,
+    "sha256": "eadc01ee51e36e085a53e262505f374bfdab7ea8f321cae924da523a715b13e1",
+    "physical_size_mm": null
   },
   {
     "sku": "CS-405",
     "url": "https://ssd.su/upload/iblock/663/ks003j11zxzgy902o27icekq2xpqlbmn/Hanex%20Vanilla%20Cream.zip",
-    "members": [
-      "Vanilla Cream.png",
-      "Hanex Vanilla Cream (Corona).fbx",
-      "Hanex Vanilla Cream (Corona).mat",
-      "Hanex Vanilla Cream (Corona).max",
-      "Hanex Vanilla Cream (V-Ray).fbx",
-      "Hanex Vanilla Cream (V-Ray).mat",
-      "Hanex Vanilla Cream (V-Ray).max"
+    "member": "Vanilla Cream.png",
+    "status": "extracted",
+    "file": "CS-405.png",
+    "pixels": [
+      4096,
+      2048
     ],
-    "candidates": [],
-    "status": "manual_review"
+    "bytes": 8066122,
+    "sha256": "da4f61eef7d84b1c0717fe9eaad5fe67980dcb9c4b120ae82d5190715eacab36",
+    "physical_size_mm": null
   },
   {
     "sku": "CS-406",
     "url": "https://ssd.su/upload/iblock/83e/c0cb1i2jlfrrz5pm4tsub2pnrjydkohp/Hanex%20Still%20White.zip",
-    "members": [
-      "Still White.png",
-      "Hanex Still White (Corona).fbx",
-      "Hanex Still White (Corona).mat",
-      "Hanex Still White (Corona).max",
-      "Hanex Still White (V-Ray).fbx",
-      "Hanex Still White (V-Ray).mat",
-      "Hanex Still White (V-Ray).max"
+    "member": "Still White.png",
+    "status": "extracted",
+    "file": "CS-406.png",
+    "pixels": [
+      4096,
+      2048
     ],
-    "candidates": [],
-    "status": "manual_review"
+    "bytes": 7355778,
+    "sha256": "9618f1a490dd24fa138ce29fc0e7a9fcaf0c6ab42f76416154128d916e6dcf42",
+    "physical_size_mm": null
   },
   {
     "sku": "CS-501",
     "url": "https://ssd.su/upload/iblock/a44/qaqa0dlq6dycljm90emz4lga2ziwimk1.zip",
-    "members": [
-      "CS-501 CALACATTA GLORY.png",
-      "CS-501 CALACATTA GLORY (Corona).fbx",
-      "CS-501 CALACATTA GLORY (Corona).mat",
-      "CS-501 CALACATTA GLORY (Corona).max",
-      "CS-501 CALACATTA GLORY (V-Ray).fbx",
-      "CS-501 CALACATTA GLORY (V-Ray).mat",
-      "CS-501 CALACATTA GLORY (V-Ray).max"
+    "member": "CS-501 CALACATTA GLORY.png",
+    "status": "extracted",
+    "file": "CS-501.png",
+    "pixels": [
+      4096,
+      4096
     ],
-    "candidates": [],
-    "status": "manual_review"
+    "bytes": 3805574,
+    "sha256": "aabc4b714348467833160a45d162c73e5e98e98c3e4732b2fc22c71849605d1b",
+    "physical_size_mm": null
   },
   {
     "sku": "CS-506",
     "url": "https://ssd.su/upload/iblock/d7e/ol2uqt1orec4iuossldmjnvzg9epaa3c/Calacatta%20Prime.zip",
-    "members": [
-      "Calacatta Prime.png",
-      "Calacatta Prime (Corona).fbx",
-      "Calacatta Prime (Corona).mat",
-      "Calacatta Prime (Corona).max",
-      "Calacatta Prime (V-Ray).fbx",
-      "Calacatta Prime (V-Ray).mat",
-      "Calacatta Prime (V-Ray).max"
+    "member": "Calacatta Prime.png",
+    "status": "extracted",
+    "file": "CS-506.png",
+    "pixels": [
+      8192,
+      4096
     ],
-    "candidates": [],
-    "status": "manual_review"
+    "bytes": 28829989,
+    "sha256": "fce4a8ed65de31f5de1e23d698146c1f9893d8096a9d8f95e1bfe2df253eb429",
+    "physical_size_mm": null
   },
   {
     "sku": "CS-508",
     "url": "https://ssd.su/upload/iblock/93d/kxbmj4xx1qv3a97xkinnvetdiplvw7pw/Calacatta%20Urban%20Grey.zip",
-    "members": [
-      "Calacatta Urban Grey.png",
-      "Calacatta Urban Grey (Corona).fbx",
-      "Calacatta Urban Grey (Corona).mat",
-      "Calacatta Urban Grey (Corona).max",
-      "Calacatta Urban Grey (V-Ray).fbx",
-      "Calacatta Urban Grey (V-Ray).mat",
-      "Calacatta Urban Grey (V-Ray).max"
+    "member": "Calacatta Urban Grey.png",
+    "status": "extracted",
+    "file": "CS-508.png",
+    "pixels": [
+      8192,
+      4096
     ],
-    "candidates": [],
-    "status": "manual_review"
+    "bytes": 28193369,
+    "sha256": "b0cc316a3570f396cac73e5c665526b409febb29b8999e01a79fd33818d273f4",
+    "physical_size_mm": null
   },
   {
     "sku": "ST-105",
     "url": "https://ssd.su/upload/iblock/84a/8k58la2nm27za6vuvpfcn3bjc1jdllmg.zip",
-    "members": [
-      "ST-105 MORENO.png",
-      "ST-105 MORENO (Corona).fbx",
-      "ST-105 MORENO (Corona).mat",
-      "ST-105 MORENO (Corona).max",
-      "ST-105 MORENO (V-Ray).fbx",
-      "ST-105 MORENO (V-Ray).mat",
-      "ST-105 MORENO (V-Ray).max"
+    "member": "ST-105 MORENO.png",
+    "status": "extracted",
+    "file": "ST-105.png",
+    "pixels": [
+      4096,
+      4096
     ],
-    "candidates": [],
-    "status": "manual_review"
+    "bytes": 36549184,
+    "sha256": "592ab9e0d32ccbf207fcac070b2b22f81aa7aef5d02a4cf882be2acbff2fc5d4",
+    "physical_size_mm": null
   },
   {
     "sku": "ST-204",
     "url": "https://ssd.su/upload/iblock/6aa/02ba3pkpr73fhoej511sz6b0iyos6jin.zip",
-    "members": [
-      "ST-204 MARRON.png",
-      "ST-204 MARRON (Corona).fbx",
-      "ST-204 MARRON (Corona).mat",
-      "ST-204 MARRON (Corona).max",
-      "ST-204 MARRON (V-Ray).fbx",
-      "ST-204 MARRON (V-Ray).mat",
-      "ST-204 MARRON (V-Ray).max"
+    "member": "ST-204 MARRON.png",
+    "status": "extracted",
+    "file": "ST-204.png",
+    "pixels": [
+      4096,
+      4096
     ],
-    "candidates": [],
-    "status": "manual_review"
+    "bytes": 43156490,
+    "sha256": "e4b91de46f565b5cbc6e49575bf627c3250885aa4c2e5e6b85ac8d9107969f31",
+    "physical_size_mm": null
   },
   {
     "sku": "VM-003",
     "url": "https://ssd.su/upload/iblock/edd/iqop0f2h11zmv4kcb2uw5zygraf16phn.zip",
-    "members": [
-      "VM-003 VENATO BLANC.png",
-      "VM-003 VENATO BLANC (Corona).fbx",
-      "VM-003 VENATO BLANC (Corona).mat",
-      "VM-003 VENATO BLANC (Corona).max",
-      "VM-003 VENATO BLANC (V-Ray).fbx",
-      "VM-003 VENATO BLANC (V-Ray).mat",
-      "VM-003 VENATO BLANC (V-Ray).max"
+    "member": "VM-003 VENATO BLANC.png",
+    "status": "extracted",
+    "file": "VM-003.png",
+    "pixels": [
+      4096,
+      4096
     ],
-    "candidates": [],
-    "status": "manual_review"
+    "bytes": 11982506,
+    "sha256": "2923ae1240dcbee58815f003335c0f471e2cd7a38ef7df70cd72aa0fd5aa03e7",
+    "physical_size_mm": null
   }
 ]
