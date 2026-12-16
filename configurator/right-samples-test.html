@@ -1602,7 +1602,7 @@ function orbitCreateScene(){
   const state={scene,camera,renderer,controls,group,key,span:3,frame:0,fitted:false,texture:null,textureSource:null};
   let lastW=0,lastH=0;const resize=()=>{const w=mount.clientWidth,h=mount.clientHeight;if(w<2||h<2||w===lastW&&h===lastH)return;lastW=w;lastH=h;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};state.resize=resize;resize();
   if(window.ResizeObserver){state.resizeObserver=new ResizeObserver(resize);state.resizeObserver.observe(mount);}else window.addEventListener('resize',resize);
-  const animate=()=>{state.frame=requestAnimationFrame(animate);if(!mount.getClientRects().length)return;resize();controls.update();if(state.backdrop)state.backdrop.visible=camera.position.y<state.backdropY-.02;if(state.group.userData.wallTaps)state.group.userData.wallTaps.visible=state.backdrop.visible;if(state.opposite)state.opposite.visible=camera.position.y>state.backdropY+.02;if(state.sideWall)state.sideWall.visible=camera.position.x<state.sideWallX-.025;renderer.render(scene,camera);};animate();
+  const animate=()=>{state.frame=requestAnimationFrame(animate);if(!mount.getClientRects().length)return;resize();controls.update();if(state.backdrop)state.backdrop.visible=camera.position.y<state.backdropY-.02;if(state.group.userData.wallTaps)state.group.userData.wallTaps.visible=state.backdrop.visible;if(state.opposite)state.opposite.visible=camera.position.y>state.backdropY+.02;if(state.leftReturn)state.leftReturn.visible=camera.position.x>-state.sideWallX+.025;if(state.sideWall)state.sideWall.visible=camera.position.x<state.sideWallX-.025;renderer.render(scene,camera);};animate();
   return state;
 }
 function orbitResetCamera(){
@@ -1961,7 +1961,7 @@ function orbitCityTexture(s){
     return null;
 }
 // Poly Haven snowy_forest_path_01. Far cylindrical panorama in world space (Z up).
-function winterLandscape(parent,x,y,z,sign,heading){
+function winterLandscape(parent,x,y,z,sign,heading,opening){
  const R=16,cols=128,rows=64,pos=[],uv=[],indices=[];
  const map=new THREE.TextureLoader().load('assets/rooms/winter-woods.jpg');
  map.encoding=THREE.sRGBEncoding;map.wrapS=THREE.RepeatWrapping;map.anisotropy=4;
@@ -1978,6 +1978,22 @@ function winterLandscape(parent,x,y,z,sign,heading){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);
  const landscape=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide,toneMapped:false}));
+ // Keep the distant panorama visible only on rays through the actual opening.
+ const [left,right,low,high]=opening;
+ landscape.material.onBeforeCompile=shader=>{
+   shader.uniforms.aperture={value:new THREE.Vector4(left,right,low,high)};
+   shader.uniforms.wallPlane={value:y};
+   shader.vertexShader='varying vec3 panoramaPosition;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n panoramaPosition=(modelMatrix*vec4(position,1.0)).xyz;');
+   shader.fragmentShader='varying vec3 panoramaPosition; uniform vec4 aperture; uniform float wallPlane;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+     vec3 eyeWorld=-viewMatrix[3].xyz*mat3(viewMatrix);
+     vec3 ray=panoramaPosition-eyeWorld;
+     if(abs(ray.y)<0.00001) discard;
+     float q=(wallPlane-eyeWorld.y)/ray.y;
+     vec2 hit=eyeWorld.xz+q*ray.xz;
+     if(q<0.0||q>1.0||hit.x<aperture.x||hit.x>aperture.y||hit.y<aperture.z||hit.y>aperture.w) discard;
+     #include <map_fragment>
+   `);
+ };
  parent.add(landscape);
 }
 function orbitWindowShowroomEnvironment(s,enabled){
@@ -2077,7 +2093,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
   backdrop.name='Задняя стена и декор';
   room.add(backdrop);
   s.room=room;s.opposite=null;
-  s.sideWall=null;s.roomSpan=0;s.roomTargetY=0;
+  s.leftReturn=null;s.sideWall=null;s.roomSpan=0;s.roomTargetY=0;
   s.backdrop=backdrop;
   s.scene.add(room);
 
@@ -2191,7 +2207,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     masonry(W/2-right,upper-bottom,(right+W/2)/2,(bottom+upper)/2);
     // Seal line above the frame and paint return, with no overlapping stone overlays.
     rb(windowWidth,.010,.004,windowX,outer-.016,upper+.002,joint,false);
-    winterLandscape(backdrop,windowX,outer,-3.12,1,.305);
+    winterLandscape(backdrop,windowX,outer,-3.12,1,.305,[left,right,lower,upper]);
     // Warm, matte timber floor and low skirting; leave the side open for orbiting.
     const floor=tiled('#c9b39a','#b5a088',W/.18,D/1.20);floor.roughness=.76;
     // The same real wood-floor diffuse and normal maps as the kitchen showroom.
@@ -2203,6 +2219,9 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     const side=new THREE.Group();room.add(side);s.sideWall=side;s.sideWallX=W/2;
     orbitAddBox(side,THREE,[.13,D,H],[W/2+.065,mid,H/2],plaster,false);
     orbitAddBox(side,THREE,[.018,D,.085],[W/2-.009,mid,.0425],trim,false);
+    const leftReturn=new THREE.Group();room.add(leftReturn);s.leftReturn=leftReturn;
+    orbitAddBox(leftReturn,THREE,[.13,D,H],[-W/2-.065,mid,H/2],plaster,false);
+    orbitAddBox(leftReturn,THREE,[.018,D,.085],[-W/2+.009,mid,.0425],trim,false);
     rb(W,.018,.085,0,face-.009,.0425,trim,false);
     // A conventional panel radiator, with upper grille, end caps and wall clearance.
     const radW=Math.min(Math.max(.22,windowWidth*.73),1.55),radH=Math.min(.48,Math.max(.12,bottom-.24)),rz=.13+radH/2,ry=face-.074;
@@ -2314,7 +2333,7 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
       const block=(w,h,x,z)=>roomBox(opposite,w,.095,h,x,y,z,wall,false);
       block(7+L,4,(L-7)/2,2);block(7-R,4,(7+R)/2,2);
       block(R-L,B,mid,B/2);block(R-L,4-T,mid,(4+T)/2);
-      winterLandscape(opposite,mid,y-.1,-2.25,-1,.223);
+      winterLandscape(opposite,mid,y-.1,-2.25,-1,.223,[L,R,B,T]);
       for(const x of [L,mid,R])roomBox(opposite,.044,.11,T-B+.055,x,y+.01,(T+B)/2,black,false);
       for(const z of [B,T])roomBox(opposite,R-L+.04,.11,.045,mid,y+.01,z,black,false);
       roomBox(opposite,R-L+.14,.22,.04,mid,y+.04,B-.025,trim,false);
