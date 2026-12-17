@@ -1086,7 +1086,14 @@ function draw(){
           for(let k=1;k<=M;k++){const t=k/M, r=1-(1-f.flat)*(upright?Math.pow(t,3):Math.pow(t,.85));const next=ring(r,a=>f.floor+(rimHeight(a)-1.5-f.floor)*(1-(upright?t:Math.sqrt(t*(2-t)))),f.wall);strip(prev,next,true);prev=next;}
           face(prev,-.035);
           faces.sort((a,b)=>a.depth-b.depth);
-          for(const v of faces)paint(v.pts,v.shade);
+          // Paint opaque shading first, then apply the stone pattern once over the union.
+          if(stoneLike){
+            const id='massimoSkin_'+prefix;
+            const path=faces.map(v=>'M'+projectRing(v.pts).join(' L')+' Z').join(' ');
+            out+=`<defs><clipPath id="${id}"><path d="${path}"/></clipPath></defs>`;
+            for(const v of faces){const g=Math.round(225+v.shade*145);polygon(v.pts,`rgb(${g},${g},${g})`,'stroke-width=".45" stroke-linejoin="round" stroke="currentColor" style="color:inherit"'.replace('currentColor',`rgb(${g},${g},${g})`));}
+            out+=`<rect x="0" y="0" width="100%" height="100%" fill="url(#stone)" opacity=".78" clip-path="url(#${id})"/>`;
+          }else for(const v of faces)paint(v.pts,v.shade);
         }else{
           paint(outer,.02,true);paint(inner,-.08,true);
           if(upright)paint(ring(f.flat,f.floor,f.wall),-.035,true);
@@ -1923,7 +1930,13 @@ function orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat,mountThi
   for(let k=1;k<=M;k++){const t=k/M,r=f.foot+(1-f.foot)*Math.pow(t*(2-t),f.power);rings.push(ring(r,a=>rim(a)*t));}
   rings.push(inner);
   for(let k=1;k<=M;k++){const t=k/M,r=1-(1-f.flat)*(upright?Math.pow(t,3):Math.pow(t,.85));rings.push(ring(r,a=>f.floor+(rim(a)-1.5-f.floor)*(1-(upright?t:Math.sqrt(t*(2-t)))),f.wall));}
-  rings.push(collapsed(inner,cx,cy,f.floor));mesh(rings,vm);valve(cx,cy,f.floor+.4,29);return;
+  // Indexed surface with shared normals; planar UVs retain the selected stone scale.
+  const pos=[],uv=[],idx=[];
+  for(const r of rings)for(const q of r){pos.push(...q);uv.push(q[0],q[1]);}
+  for(let k=0;k<rings.length-1;k++)for(let i=0;i<N;i++){const j=(i+1)%N,a=k*N+i,b=k*N+j,c=(k+1)*N+j,d=(k+1)*N+i;idx.push(a,b,c,a,c,d);}
+  basinSurface(group,vm,pos,uv,idx);
+  face(Array.from({length:N},(_,i)=>{const t=i*2*Math.PI/N,[u,v]=contour(t);return [cx+(cx-f.wall)*f.flat*u,cy+(cy-f.wall)*f.flat*v,f.floor];}),vm);
+  valve(cx,cy,f.floor+.4,29);return;
  }
  const mount=item.under?-mountThickness:0,opening=item.under?6:0,base=round(opening,mount);
  if(item.under)mesh([round(opening,0),base],stoneMat);
@@ -1998,8 +2011,8 @@ function matSelectionType(){return mat.type;}
  const [a,b]=item.rot===90?[item.ch-v,u]:item.rot===180?[item.cw-u,item.ch-v]:item.rot===270?[v,item.cw-u]:[u,v];
  const dx=(item.x+a)/1000,dy=(item.y+b)/1000;
  // Flat bowl floor, with enough space for the off-center drain.
- basinSkin(group,mat,[ring(1,z),ring(.86,floor)],false);
- ringMesh([ring(.86,floor),ring(0,floor)],mat);
+ basinSkin(group,mat,[ring(1,z),ring(.86,floor)],true);
+ // Floor is already closed by basinSkin.
  const radius=Math.min(.045,w*.22,h*.22);
  const chrome=new THREE.MeshStandardMaterial({color:0xd9dfe1,metalness:.9,roughness:.18,envMapIntensity:1.25,side:THREE.DoubleSide});
  const dark=new THREE.MeshStandardMaterial({color:0x303639,roughness:.55,side:THREE.DoubleSide});
