@@ -2523,13 +2523,10 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     const ceramic=new THREE.MeshPhysicalMaterial({color:0xf5f4ee,roughness:.25,clearcoat:.28,side:THREE.DoubleSide});
     const water=new THREE.MeshPhysicalMaterial({color:0xabbfc4,roughness:.2,clearcoat:.7,side:THREE.DoubleSide});
     // Move the whole WC assembly 500 mm right, and mount it directly to the tiled wall.
-    const wcX=width/2+1.43,wcBack=back-.204;
-    // Enclose the concealed cistern with a finished front and a solid top cover.
-    const cisternW=.62,cisternD=.20,cisternH=1.12;
-    roomBox(backdrop,cisternW,cisternD,cisternH,wcX,back-cisternD/2,cisternH/2,tile);
-    roomBox(backdrop,cisternW+.018,cisternD+.012,.025,wcX,back-cisternD/2,cisternH+.0125,trim);
-    roomBox(backdrop,.225,.008,.145,wcX,back-cisternD-.004,.94,black,false);
-    for(const [dx,w] of [[-.039,.071],[.055,.095]])roomBox(backdrop,w,.004,.077,wcX+dx,back-cisternD-.010,.94,mat(0x3b3e3e,.55),false);
+    const wcX=width/2+1.43,wcBack=back-.004;
+    // Concealed cistern: flat wall, flush plate only.
+    roomBox(backdrop,.225,.008,.145,wcX,wcBack-.004,.94,black,false);
+    for(const [dx,w] of [[-.039,.071],[.055,.095]])roomBox(backdrop,w,.004,.077,wcX+dx,wcBack-.010,.94,mat(0x3b3e3e,.55),false);
     // Ring surfaces form a genuinely open bowl, not a solid white ellipsoid.
     function sanitaryRings(cx,cy,rings,exp,material){
       const pos=[],idx=[],N=72;
@@ -2547,7 +2544,11 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     roomBox(backdrop,.27,.18,.19,wcX,wcBack-.088,.305,ceramic);
     sanitaryRings(wcX,wcY,[[.001,.001,.205,.06],[.12,.17,.213,.035],[.172,.257,.29],[.184,.274,.395],[.181,.273,.42],[.15,.232,.422],[.133,.208,.39],[.09,.13,.30,.025],[.001,.001,.27,.04]],.82,ceramic);
     sanitaryRings(wcX,wcY,[[.181,.27,.42],[.185,.271,.43],[.177,.261,.449],[.144,.221,.449],[.139,.215,.438],[.15,.232,.423]],.82,ceramic);
-    sanitaryRings(wcX,wcY,[[.001,.001,.284,.04],[.058,.088,.284,.04]],1,water);
+    // Closed seat and lid: solid top, with a fine seam above the seat.
+    const seat= new THREE.MeshPhysicalMaterial({color:0xf5f4ee,roughness:.30,clearcoat:.22,side:THREE.DoubleSide});
+    const lid= new THREE.MeshPhysicalMaterial({color:0xf8f7f3,roughness:.28,clearcoat:.22,side:THREE.DoubleSide});
+    sanitaryRings(wcX,wcY,[[.177,.261,.449],[.181,.265,.452],[.181,.265,.458],[.175,.258,.461],[.145,.222,.461],[.141,.218,.453]],.82,seat);
+    sanitaryRings(wcX,wcY,[[.173,.257,.462],[.180,.264,.465],[.180,.264,.471],[.174,.258,.477],[.156,.239,.480],[.09,.14,.482],[0,0,.482]],.82,lid);
     fade(wcX,wcY,.002,.62,.86,false,.35);
     // Bath against the same wall to the left, with a wall-mounted rain shower above it.
     const tubX=-W/2+.85+.018,tubY=back-.415;
@@ -2572,6 +2573,38 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     pipe([.20,.095,1.57],[.20,.14,1.60],.034);
     const hose=new THREE.CatmullRomCurve3([[.10,.12,.90],[.12,.15,.68],[.29,.17,.65],[.33,.13,1.05],[.20,.095,1.38]].map(v=>new THREE.Vector3(...q(...v))));
     backdrop.add(new THREE.Mesh(new THREE.TubeGeometry(hose,40,.007,8,false),showerMat));
+    // Full-length closed bath screen: fixed pane and closed hinged door.
+    // Front of the bath faces the room (negative Y). The rear wall closes the other side.
+    const screen=new THREE.Group();backdrop.add(screen);
+    const frameMat=new THREE.MeshStandardMaterial({color:0x151719,roughness:.62,metalness:.18});
+    const screenGlass=new THREE.MeshPhysicalMaterial({color:0xddebf0,roughness:.08,metalness:0,transparent:true,opacity:.15,depthWrite:false,side:THREE.DoubleSide,clearcoat:1,clearcoatRoughness:.08});
+    const xL=tubX-.843,xR=tubX+.843, yFront=tubY-.365, zB=.58,zT=2.04, rail=.022;
+    const split=xL+(xR-xL)*.55;
+    const railBox=(w,d,h,x,y,z)=>roomBox(screen,w,d,h,x,y,z,frameMat,false);
+    function glazingPane(a,b,y){
+      const w=b-a-rail*1.55,h=zT-zB-rail*1.65;
+      if(w>0&&h>0){const pane=new THREE.Mesh(new THREE.BoxGeometry(w,.006,h),screenGlass);pane.position.set((a+b)/2,y,(zB+zT)/2);pane.renderOrder=3;screen.add(pane);}
+    }
+    for(const x of [xL,split-.006,split+.006,xR])railBox(rail,.028,zT-zB,x,yFront,(zB+zT)/2);
+    for(const [a,b] of [[xL,split-.008],[split+.008,xR]]){
+      for(const z of [zB,zT])railBox(b-a,.028,rail,(a+b)/2,yFront,z);
+      glazingPane(a,b,yFront);
+    }
+    // Closed end return joins the front screen to the tiled rear wall.
+    const endY=back-.008;
+    const endSpan=endY-yFront;
+    for(const z of [zB,zT])railBox(.028,endSpan,rail,xR,(endY+yFront)/2,z);
+    railBox(.028,rail,zT-zB,xR,endY,(zB+zT)/2);
+    const endGlass=new THREE.Mesh(new THREE.BoxGeometry(.006,Math.max(.01,endSpan-2*rail),zT-zB-2*rail),screenGlass);
+    endGlass.position.set(xR,(endY+yFront)/2,(zB+zT)/2);endGlass.renderOrder=3;screen.add(endGlass);
+    // Door hinges at the right edge and a vertical black pull on the free edge.
+    for(const z of [.85,1.79])railBox(.048,.041,.065,xR-.021,yFront-.007,z);
+    const handleX=split+.075;
+    for(const sign of [-1,1]){
+      const hy=yFront+sign*.042;
+      railBox(.018,.018,.245,handleX,hy,1.30);
+      for(const z of [1.19,1.41])railBox(.018,.050,.018,handleX,yFront+sign*.025,z);
+    }
     fade(tubX,tubY,.002,1.85,.92,false,.32);
     // Reveal the opposite wall through the mirror and when orbiting behind the vanity.
     if(reflection.isReflector||reflection.getRenderTarget){
