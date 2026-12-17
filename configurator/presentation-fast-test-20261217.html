@@ -2468,6 +2468,8 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
   const wallBox=(w,h,x,z,mat=plaster)=>{if(w>0&&h>0)roomBox(backdrop,w,wallT,h,x,back+wallT/2,z,mat);};
   if(bathroom){
     wallBox(W,H,0,H/2);
+    const bathLeftWall=new THREE.Group();room.add(bathLeftWall);s.leftReturn=bathLeftWall;
+    roomBox(bathLeftWall,.105,D,H,-W/2-.0525,midY,H/2,plaster);
     const tile=finish(0xcfc5b8,.78);tile.map=studioMap('white_plaster_02',W/2,H/2);
     tile.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','vec3 plasterBase = diffuseColor.rgb;\n#include <map_fragment>\ndiffuseColor.rgb = mix(plasterBase * .69, diffuseColor.rgb, .24);')};
     plane(backdrop,W,H,tile,0,back-.003,H/2,true);
@@ -2521,9 +2523,13 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     const ceramic=new THREE.MeshPhysicalMaterial({color:0xf5f4ee,roughness:.25,clearcoat:.28,side:THREE.DoubleSide});
     const water=new THREE.MeshPhysicalMaterial({color:0xabbfc4,roughness:.2,clearcoat:.7,side:THREE.DoubleSide});
     // Move the whole WC assembly 500 mm right, and mount it directly to the tiled wall.
-    const wcX=width/2+1.43,wcBack=back-.004;
-    roomBox(backdrop,.225,.008,.145,wcX,wcBack-.004,.94,black,false);
-    for(const [dx,w] of [[-.039,.071],[.055,.095]])roomBox(backdrop,w,.004,.077,wcX+dx,wcBack-.010,.94,mat(0x3b3e3e,.55),false);
+    const wcX=width/2+1.43,wcBack=back-.204;
+    // Enclose the concealed cistern with a finished front and a solid top cover.
+    const cisternW=.62,cisternD=.20,cisternH=1.12;
+    roomBox(backdrop,cisternW,cisternD,cisternH,wcX,back-cisternD/2,cisternH/2,tile);
+    roomBox(backdrop,cisternW+.018,cisternD+.012,.025,wcX,back-cisternD/2,cisternH+.0125,trim);
+    roomBox(backdrop,.225,.008,.145,wcX,back-cisternD-.004,.94,black,false);
+    for(const [dx,w] of [[-.039,.071],[.055,.095]])roomBox(backdrop,w,.004,.077,wcX+dx,back-cisternD-.010,.94,mat(0x3b3e3e,.55),false);
     // Ring surfaces form a genuinely open bowl, not a solid white ellipsoid.
     function sanitaryRings(cx,cy,rings,exp,material){
       const pos=[],idx=[],N=72;
@@ -2544,25 +2550,27 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     sanitaryRings(wcX,wcY,[[.001,.001,.284,.04],[.058,.088,.284,.04]],1,water);
     fade(wcX,wcY,.002,.62,.86,false,.35);
     // Bath against the same wall to the left, with a wall-mounted rain shower above it.
-    const tubX=-width/2-1.56,tubY=back-.415;
+    const tubX=-W/2+.85+.018,tubY=back-.415;
     sanitaryRings(tubX,tubY,[[.001,.001,.07],[.76,.31,.07],[.83,.365,.16],[.85,.38,.55],[.845,.378,.575],[.765,.305,.575],[.727,.277,.53],[.60,.235,.18],[.53,.205,.135],[.001,.001,.13]],.30,ceramic);
     const drain=new THREE.Mesh(new THREE.CircleGeometry(.026,32),gold);drain.position.set(tubX-.54,tubY,.141);backdrop.add(drain);
-    const showerX=tubX-.49,showerY=back-.065;
-    const showerMat=mat(0x17191a,.62,.22);
-    for(const z of [.99,1.87])bar([showerX,back-.008,z],[showerX,showerY,z],.027,showerMat);
-    bar([showerX,showerY,.94],[showerX,showerY,2.23],.012,showerMat);
-    bar([showerX,showerY,2.23],[showerX,back-.39,2.23],.012,showerMat);
-    bar([showerX,back-.39,2.23],[showerX,back-.39,2.19],.014,showerMat);
-    roomBox(backdrop,.245,.245,.018,showerX,back-.39,2.18,showerMat,false);
-    const nozzleMat=mat(0x717474,.8);
-    for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)roomBox(backdrop,.008,.008,.003,showerX+i*.031,back-.39+j*.031,2.169,nozzleMat,false);
-    bar([showerX-.15,back-.09,.91],[showerX+.15,back-.09,.91],.034,showerMat);
-    bar([showerX,back-.09,.91],[showerX,back-.22,.91],.018,showerMat);
-    bar([showerX,back-.22,.91],[showerX,back-.22,.875],.018,showerMat);
-    const handX=showerX+.20;
-    bar([handX,back-.095,1.38],[handX,back-.095,1.57],.018,showerMat);
-    bar([handX,back-.095,1.57],[handX,back-.14,1.60],.034,showerMat);
-    const hose=new THREE.CatmullRomCurve3([[showerX+.10,back-.12,.90],[showerX+.12,back-.15,.68],[handX+.09,back-.17,.65],[handX+.13,back-.13,1.05],[handX,back-.095,1.38]].map(v=>new THREE.Vector3(...v)));
+    // Move the entire shower assembly to the left wall. Transform local wall coordinates
+    // into room coordinates, keeping the shower head over the bathtub.
+    const showerX=-W/2,showerY=tubY;
+    const showerMat=mat(0x17191a,.62,.22),nozzleMat=mat(0x717474,.8);
+    const q=(u,v,z)=>[showerX+v,showerY+u,z];
+    const pipe=(a,b,r)=>bar(q(...a),q(...b),r,showerMat);
+    for(const z of [.99,1.87])pipe([0,.008,z],[0,.065,z],.027);
+    pipe([0,.065,.94],[0,.065,2.23],.012);
+    pipe([0,.065,2.23],[0,.39,2.23],.012);
+    pipe([0,.39,2.23],[0,.39,2.19],.014);
+    roomBox(backdrop,.245,.245,.018,...q(0,.39,2.18),showerMat,false);
+    for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)roomBox(backdrop,.008,.008,.003,...q(i*.031,.39+j*.031,2.169),nozzleMat,false);
+    pipe([-.15,.09,.91],[.15,.09,.91],.034);
+    pipe([0,.09,.91],[0,.22,.91],.018);
+    pipe([0,.22,.91],[0,.22,.875],.018);
+    pipe([.20,.095,1.38],[.20,.095,1.57],.018);
+    pipe([.20,.095,1.57],[.20,.14,1.60],.034);
+    const hose=new THREE.CatmullRomCurve3([[.10,.12,.90],[.12,.15,.68],[.29,.17,.65],[.33,.13,1.05],[.20,.095,1.38]].map(v=>new THREE.Vector3(...q(...v))));
     backdrop.add(new THREE.Mesh(new THREE.TubeGeometry(hose,40,.007,8,false),showerMat));
     fade(tubX,tubY,.002,1.85,.92,false,.32);
     // Reveal the opposite wall through the mirror and when orbiting behind the vanity.
