@@ -1446,7 +1446,13 @@ async function scaledImage(m){
  const source3D=hanex3DTexture(m);
  if(source3D){try{const im=await readStoneImage(source3D);const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw Error('Invalid texture');const f=Math.min(1,4096/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*f);c.height=Math.round(h*f);c.getContext('2d').drawImage(im,0,0,c.width,c.height);m.hanex3D=true;return c;}catch(e){console.warn('HANEX 3D map unavailable; using original material',m.code,e);}}
  const im=await readStoneImage(m.textureUrl||m.url);
- m.isSheet=!!path&&(['GRANDEX','AVANT','AVARUS','NOBLLE','CAESARSTONE'].includes(m.brand)||/Fullslab/i.test(m.url))&&Math.abs(im.naturalWidth/im.naturalHeight-sheetSize(m)[0]/sheetSize(m)[1])<.75;
+ // A rejected framed-sheet candidate must not be reclassified as a full sheet by a loose aspect test.
+ // Use the actual fallback image URL, not the thumbnail URL, for the full-slab filename check.
+ const fallbackUrl=m.textureUrl||m.url;
+ const fallbackRatio=im.naturalWidth/im.naturalHeight;
+ const [fallbackW,fallbackH]=sheetSize(m);
+ const aspectMatches=Math.abs(fallbackRatio/(fallbackW/fallbackH)-1)<.15;
+ m.isSheet=!!path&&!profile?.cropReview&&aspectMatches&&(['GRANDEX','AVANT','AVARUS','NOBLLE','CAESARSTONE'].includes(m.brand)||/Fullslab/i.test(fallbackUrl));
  if(m.isSheet)return im;
  return vicostoneTextureSource(im,m);
 }
