@@ -656,7 +656,9 @@ function setup(){
 
 const sheetDefaults={GRANDEX:[3680,760],HANEX:[3680,760],STARON:[3680,760],'HI-MACS':[3680,760],AVANT:[3050,1440],AVARUS:[3050,1440],CAESARSTONE:[3050,1440],NOBLLE:[3200,1600],VICOSTONE:[3050,1440]};
 const validSize=a=>Array.isArray(a)&&a.length===2&&a.every(v=>Number.isFinite(+v)&&+v>0);
-function sheetSize(m){return validSize(m.sheet_dimensions_mm)?m.sheet_dimensions_mm.map(Number):sheetDefaults[m.brand]||(m.type==='quartz'?[3050,1440]:[3680,760])}
+const hiMacsPilot={G034:180,G103:220,G110:220,G554:300,M601:0};
+function pilotHiMacs(m){return m.brand==='HI-MACS'&&Object.prototype.hasOwnProperty.call(hiMacsPilot,m.code);}
+function sheetSize(m){if(pilotHiMacs(m))return [3650,760];return validSize(m.sheet_dimensions_mm)?m.sheet_dimensions_mm.map(Number):sheetDefaults[m.brand]||(m.type==='quartz'?[3050,1440]:[3680,760])}
 function scaleKey(m){return 'aa-scale-1-'+m.brand+'-'+m.code+(m.hanex3D?'-supplier-3d':m.isSheet?'-sheet':'-sample')}
 function overrideSize(m){
  if(m.override!==undefined)return m.override;
@@ -1481,6 +1483,17 @@ async function scaledImage(m){
  const im=await readStoneImage(m.textureUrl||m.url);
  m.isSheet=!!path&&(['GRANDEX','AVANT','AVARUS','NOBLLE','CAESARSTONE'].includes(m.brand)||/Fullslab/i.test(m.url))&&Math.abs(im.naturalWidth/im.naturalHeight-sheetSize(m)[0]/sheetSize(m)[1])<.75;
  if(m.isSheet)return im;
+ if(pilotHiMacs(m)&&hiMacsPilot[m.code]>0){
+  // Estimated sample width, not supplier-calibrated. Build a virtual sheet without stretching the sample.
+  const mm=hiMacsPilot[m.code], ratio=im.naturalWidth/im.naturalHeight;
+  const canvas=document.createElement('canvas');canvas.width=3650;canvas.height=760;
+  const ctx=canvas.getContext('2d'),tw=mm,th=mm/ratio;
+  if(!ctx||!Number.isFinite(th)||th<=0)throw Error('Invalid pilot texture');
+  for(let y=0,j=0;y<760;y+=th,j++)for(let x=0,i=0;x<3650;x+=tw,i++){
+   ctx.save();ctx.translate(x+(i%2?tw:0),y+(j%2?th:0));ctx.scale(i%2?-1:1,j%2?-1:1);ctx.drawImage(im,0,0,tw,th);ctx.restore();
+  }
+  m.isSheet=true;return canvas;
+ }
  return vicostoneTextureSource(im,m);
 }
 
