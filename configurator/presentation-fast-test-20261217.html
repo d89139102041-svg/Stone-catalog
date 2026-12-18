@@ -422,6 +422,7 @@ function catalog(){
     const code=document.createElement('strong');code.textContent=m.code;const name=document.createElement('span');name.textContent=m.name||'Название не указано';if(m.brand==='HANEX'||m.brand==='STARON'){const flat=document.createElement('img');flat.alt=m.code;normalizedAcrylicSample(flat,m);b.append(flat,code,name);}else{b.append(img,code,name);}
     const hover=$('stoneHover'),label=b.title;
     b.setAttribute('aria-label',label);b.removeAttribute('title');
+    b.stoneMaterial=m;b.addEventListener('pointerenter',()=>warmStone(m),{once:true});if(textureWarmObserver)textureWarmObserver.observe(b);
     const show=()=>{
       hover.hidden=true;
       if(document.body.classList.contains('mobileUxActive'))return;
@@ -1351,6 +1352,30 @@ $('print').onclick=async()=>{
  }catch(e){if(!popup.closed)popup.close();status.textContent='Печать: '+e.message;}
 };
 const pendingTextures=new WeakMap();
+// Warm only nearby working textures. A click still starts its own load immediately.
+const textureWarmQueue=[];
+let textureWarmActive=0;
+const textureWarmQueued=new WeakSet();
+function warmStone(m){
+ if(m.loaded||pendingTextures.has(m)||textureWarmQueued.has(m))return;
+ textureWarmQueued.add(m);
+ textureWarmQueue.push(m);
+ if(textureWarmQueue.length>12)textureWarmQueued.delete(textureWarmQueue.shift());
+ pumpTextureWarmQueue();
+}
+function pumpTextureWarmQueue(){
+ if(textureWarmActive>=2||!textureWarmQueue.length)return;
+ const m=textureWarmQueue.shift();
+ textureWarmQueued.delete(m);
+ if(m.loaded||pendingTextures.has(m)){pumpTextureWarmQueue();return;}
+ textureWarmActive++;
+ loadStone(m).finally(()=>{textureWarmActive--;setTimeout(pumpTextureWarmQueue,80);});
+ if(textureWarmActive<2)setTimeout(pumpTextureWarmQueue,0);
+}
+const textureWarmObserver=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){textureWarmObserver.unobserve(entry.target);warmStone(entry.target.stoneMaterial);}
+},{root:null,rootMargin:'120px'});
+
 async function loadStone(m){
  if(m.loaded)return loadStoneOriginal(m);
  if(pendingTextures.has(m))return pendingTextures.get(m);
