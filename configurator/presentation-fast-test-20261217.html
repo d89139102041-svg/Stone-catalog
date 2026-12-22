@@ -2063,7 +2063,7 @@ function matSelectionType(){return mat.type;}
  const contour=orbitContour(item,item.under?6:0);if(item.cabinetConflict){const g=new THREE.BufferGeometry().setFromPoints(contour.map(([x,y])=>new THREE.Vector3(x,y,topZ+.003)));group.add(new THREE.LineLoop(g,new THREE.LineBasicMaterial({color:0xe12525,depthTest:false})));}const ring=(scale,z)=>contour.map(([x,y])=>[cx+(x-cx)*scale,cy+(y-cy)*scale,z]);
  if(cfg.category==='b'){
  const bowlMat=item.under||item.vessel?mat:stoneMat.clone();
- if(bowlMat!==mat){bowlMat.roughness=.57;bowlMat.clearcoat=.045;bowlMat.envMapIntensity*=.78;}
+ // Integrated bathroom bowls retain the countertop material properties; separate UV mapping is preserved.
  orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,bowlMat,(cfg.materialType||matSelectionType())==='quartz'?20:12);continue;}
  if(item.vessel){const z=topZ+item.vesselHeight/1000;const vm=item.vFinish==='stone'?stoneMat:new THREE.MeshStandardMaterial({color:0xf6f6f6,roughness:.35,side:THREE.DoubleSide});ringMesh([ring(.65,topZ),ring(1,z),ring(.94,z),ring(.58,topZ+.015),ring(0,topZ+.015)],vm);}
  else {
