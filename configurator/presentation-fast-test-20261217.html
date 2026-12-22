@@ -497,7 +497,7 @@ function syncVessel(p){const m=vesselModel(p),on=vessel(p),panel=$(p+'VPanel');i
 
 function setup(){
   buttons('cats',cats,cat,k=>{remember(); cat=k; form='rect'; setup();});
-  buttons('forms',forms[cat],form,k=>{remember(); form=k; setup();}); $('forms').classList.toggle('kitchenShapes',cat==='k');
+  buttons('forms',forms[cat],form,k=>{remember(); if(cat==='w'){const current=saved[cat+form],target={...(saved[cat+k]||{})};for(const id of ['w','d','thickness','windowReveals'])if(Object.prototype.hasOwnProperty.call(current,id))target[id]=current[id];if(k==='ears'){const depth=Number(target.d);if(depth>0&&Number(target.f??80)>depth)target.f=String(depth);}saved[cat+k]=target;} form=k; setup();}); $('forms').classList.toggle('kitchenShapes',cat==='k');
 
   const f=[['w',form==='ears'?'Ширина проёма':'Длина',cat==='k'?3000:cat==='b'?1200:1500],['d','Глубина',cat==='k'?600:cat==='b'?500:300]];
   if(form==='L'||form==='U') f.push(['h',(cat==='k'||cat==='b')&&form==='L'?'Длина крыла':'Левое крыло',2000],['a','Глубина крыла',600]);
