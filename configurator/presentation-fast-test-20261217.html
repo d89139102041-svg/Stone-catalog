@@ -1156,6 +1156,23 @@ function draw(){
   });
   const cabinetConfig=currentCabinetConfig();
   let cabinetPlan=cat==='k'||cat==='b'?cabinetLayout(cabinetConfig):[];
+  // Reserve the washer bay before drawing basins, then center each main-run basin in a free cabinet.
+  if(cat==='b'&&$('bathWasher')?.checked){
+    const side=$('bathWasherSide').value;
+    const reserved=planBathroomWasher(cabinetConfig,cabinetPlan,[],side,wallBoxes);
+    if(reserved.ok){
+      const used=new Set(), moves=[];
+      for(const prefix of ['sink','sink2']){
+        if(!$(prefix)?.checked)continue;
+        const q=sinkLocal(prefix),cw=Number($(prefix+'W').value),ch=Number($(prefix+'D').value),dy=Number($(prefix+'Y').value);
+        if(q.zone!=='main')continue;
+        const options=reserved.plan.filter(m=>m.run.main&&!m.washer&&!m.corner&&!used.has(m)&&m.width>=cw+2*(cabinetSideMm+12)).map(m=>({m,dx:Math.round(m.start+m.width/2-q.rx-cw/2)})).filter(({dx})=>dx>=0&&dx+cw<=q.along&&!wallBoxes.some(w=>worktopItemsOverlap(sinkPosition(prefix,dx,dy,cw,ch),w))).sort((a,b)=>side==='left'?b.m.start-a.m.start:a.m.start-b.m.start);
+        if(!options.length){moves.length=0;break;}
+        used.add(options[0].m);moves.push([prefix,options[0].dx]);
+      }
+      for(const [prefix,dx] of moves)$(prefix+'X').value=dx;
+    }
+  }
   let sinkBox=null, sink2Box=null, hobBox=null;
   if($('sink')?.checked){
     sinkBox=placeItem('sink','sink');
