@@ -2035,8 +2035,15 @@ function orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat,mountThi
  }
  const type=spec[3],depth=spec[2],maxInset=Math.min(W,H)*(type==='oval'?.39:.095),rings=[base];
  for(let i=1;i<=40;i++){const t=i/40,inset=opening+(maxInset-opening)*t,z=mount-depth*(type==='oval'?Math.sin(t*Math.PI/2):Math.pow(t,.55));rings.push(round(inset,z));}
- basinSkin(group,mat,rings,type==='oval');
- if(type!=='oval')mesh([rings[rings.length-1],collapsed(base,cx,cy,mount-depth)]);
+ if(!item.under&&type.startsWith('oval')){
+  // Continuous planar projection matches the countertop at the rim and bottom.
+  const n=base.length,pos=[],uv=[],idx=[];
+  for(const row of rings)for(const p of row){pos.push(...p);uv.push(p[0],p[1]);}
+  for(let k=0;k<rings.length-1;k++)for(let i=0;i<n;i++){const a=k*n+i,b=k*n+(i+1)%n;idx.push(a,b,b+n,a,b+n,a+n);}
+  const c=pos.length/3,p=at(cx,cy,mount-depth);pos.push(...p);uv.push(p[0],p[1]);
+  for(let i=0;i<n;i++)idx.push((rings.length-1)*n+i,(rings.length-1)*n+(i+1)%n,c);
+  basinSurface(group,mat,pos,uv,idx);
+ }else{basinSkin(group,mat,rings,false);mesh([rings[rings.length-1],collapsed(base,cx,cy,mount-depth)]);}
  valve(cx,cy,mount-depth+.4,32.5);
 }
 
@@ -2063,7 +2070,7 @@ function matSelectionType(){return mat.type;}
  const contour=orbitContour(item,item.under?6:0);if(item.cabinetConflict){const g=new THREE.BufferGeometry().setFromPoints(contour.map(([x,y])=>new THREE.Vector3(x,y,topZ+.003)));group.add(new THREE.LineLoop(g,new THREE.LineBasicMaterial({color:0xe12525,depthTest:false})));}const ring=(scale,z)=>contour.map(([x,y])=>[cx+(x-cx)*scale,cy+(y-cy)*scale,z]);
  if(cfg.category==='b'){
  const bowlMat=item.under||item.vessel?mat:stoneMat.clone();
- if(bowlMat!==mat){bowlMat.roughness=.57;bowlMat.clearcoat=.045;bowlMat.envMapIntensity*=.78;}
+ if(bowlMat!==mat){bowlMat.roughness=.92;bowlMat.clearcoat=0;bowlMat.specularIntensity=.08;bowlMat.envMapIntensity=.12;bowlMat.metalness=0;}
  orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,bowlMat,(cfg.materialType||matSelectionType())==='quartz'?20:12);continue;}
  if(item.vessel){const z=topZ+item.vesselHeight/1000;const vm=item.vFinish==='stone'?stoneMat:new THREE.MeshStandardMaterial({color:0xf6f6f6,roughness:.35,side:THREE.DoubleSide});ringMesh([ring(.65,topZ),ring(1,z),ring(.94,z),ring(.58,topZ+.015),ring(0,topZ+.015)],vm);}
  else {
