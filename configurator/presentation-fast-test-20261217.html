@@ -1914,8 +1914,11 @@ function orbitAddWasher(group,m){
   cyl(.204,.010,x,front-.008,.365,chrome);
   cyl(.173,.008,x,front-.004,.365,glass);
   box(.174,.007,.065,x-.177,front-.013,.733,white);
-  box(.131,.005,.038,x+.192,front-.012,.737,dark);
-  cyl(.040,.014,x+.025,front-.008,.735,chrome);
+  const screen=new THREE.MeshPhysicalMaterial({color:0x080a0d,roughness:.24,clearcoat:.35});
+  const lit=new THREE.MeshBasicMaterial({color:0x9ab8c9});
+  box(.365,.009,.082,x+.095,front-.010,.735,screen);
+  for(const dx of [-.115,-.065,.065,.115])box(.022,.002,.003,x+.095+dx,front-.004,.716,lit);
+  box(.075,.002,.014,x+.095,front-.004,.746,lit);
   for(const dx of [-.215,.215])box(.05,.045,.014,x+dx,back+.05,.007,dark);
 }
 const massimoShapeProfiles={
@@ -2772,7 +2775,16 @@ function orbitBuildModel(points,cfg){
     const hasBasin=m=>bath&&cfg.items.some(v=>v.prefix!=='hob'&&(v.zone==='main'?m.run.main:m.run.side===v.zone)&&(m.run.axis==='x'?v.x:v.y)<m.start+m.width&&(m.run.axis==='x'?v.x+v.bw:v.y+v.bh)>m.start);
     if(bath){for(const m of modules)m.drawer=!m.washer&&!m.corner&&hasBasin(m);}
     for(const m of modules){
-      if(bath&&m.washer){orbitAddWasher(group,m);continue;}
+      if(bath&&m.washer){
+        orbitAddWasher(group,m);
+        // Rear-wall cantilever support, clad in the selected countertop material.
+        const left=m.start<=m.run.start+1, bx=(m.start+(left?25:m.width-25))/1000;
+        const reach=Math.max(.12,Math.min(.48,cfg.d/1000-.06));
+        const support=(size,pos)=>{const g=new THREE.BoxGeometry(...size);orbitStoneUV(g,pos);const mesh=new THREE.Mesh(g,stoneMat);mesh.position.set(...pos);mesh.castShadow=true;group.add(mesh);};
+        support([.025,reach,.025],[bx,reach/2,topZ-.0125]);
+        support([.025,.025,.12],[bx,.0125,topZ-.06]);
+        continue;
+      }
       if(bath){
         const run=m.run,len=m.width/1000,c=(m.start+m.width/2)/1000;
         if(run.axis==='x')orbitAddBox(group,THREE,[len,.018,.035],[c,run.centerY+run.depth/2-.004,topZ-.0175],mats.gola);
