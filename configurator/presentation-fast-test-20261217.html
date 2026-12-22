@@ -2777,10 +2777,11 @@ function orbitBuildModel(points,cfg){
     for(const m of modules){
       if(bath&&m.washer){
         orbitAddWasher(group,m);
-        // Rear-wall cantilever support, clad in the selected countertop material.
+        // Rear-wall cantilever support with plain white finish.
         const left=m.start<=m.run.start+1, bx=(m.start+(left?25:m.width-25))/1000;
         const reach=Math.max(.12,Math.min(.48,cfg.d/1000-.06));
-        const support=(size,pos)=>{const g=new THREE.BoxGeometry(...size);orbitStoneUV(g,pos);const mesh=new THREE.Mesh(g,stoneMat);mesh.position.set(...pos);mesh.castShadow=true;group.add(mesh);};
+        const bracketMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.75,metalness:0});
+        const support=(size,pos)=>{const g=new THREE.BoxGeometry(...size);const mesh=new THREE.Mesh(g,bracketMat);mesh.position.set(...pos);mesh.castShadow=true;group.add(mesh);};
         support([.025,reach,.025],[bx,reach/2,topZ-.0125]);
         support([.025,.025,.12],[bx,.0125,topZ-.06]);
         continue;
