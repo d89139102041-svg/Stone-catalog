@@ -2123,7 +2123,7 @@ function orbitWindowProjection(depth){return Math.min(.065,Math.max(.008,depth*.
 function orbitAddWindow(group,cfg,topZ,stoneMat){
  const W=cfg.w/1000,H=1.4,count=cfg.w>1800?3:2;
  const frame=Math.min(.075,W/(count*5),H/5),depth=Math.min(.07,cfg.d/3000),y=depth/2,z=topZ;
- const white=new THREE.MeshStandardMaterial({color:0xf6f4ef,roughness:.36}),rubber=new THREE.MeshStandardMaterial({color:0x454d50,roughness:.8}),glass=new THREE.MeshPhysicalMaterial({color:0xdcecf4,roughness:.08,metalness:.02,clearcoat:.8,transparent:true,opacity:.12,depthWrite:false,envMapIntensity:.65}),handle=new THREE.MeshStandardMaterial({color:0xc5c8c6,roughness:.32,metalness:.25});
+ const white=new THREE.MeshStandardMaterial({color:0x303334,roughness:.53}),rubber=new THREE.MeshStandardMaterial({color:0x454d50,roughness:.8}),glass=new THREE.MeshPhysicalMaterial({color:0xdcecf4,roughness:.08,metalness:.02,clearcoat:.8,transparent:true,opacity:.12,depthWrite:false,envMapIntensity:.65}),handle=new THREE.MeshStandardMaterial({color:0xc5c8c6,roughness:.32,metalness:.25});
  const box=(dims,pos,mat)=>orbitAddBox(group,THREE,dims,pos,mat,false);
  const edge=new THREE.MeshStandardMaterial({color:0xd8d8d2,roughness:.56});
  for(const x of [frame/2,W-frame/2])box([frame,depth,H],[x,y,z+H/2],white);
