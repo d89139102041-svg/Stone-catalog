@@ -2073,8 +2073,10 @@ function matSelectionType(){return mat.type;}
  const [a,b]=item.rot===90?[item.ch-v,u]:item.rot===180?[item.cw-u,item.ch-v]:item.rot===270?[v,item.cw-u]:[u,v];
  const dx=(item.x+a)/1000,dy=(item.y+b)/1000;
  // Flat bowl floor, with enough space for the off-center drain.
- basinSkin(group,mat,[ring(1,z),ring(.86,floor)],true);
- // Floor is already closed by basinSkin.
+ const bowlBottom=ring(.86,floor);
+  basinSkin(group,mat,[ring(1,z),bowlBottom],false);
+  ringMesh([bowlBottom,bowlBottom.map(()=>[cx,cy,floor])],mat);
+ // Floor uses planar physical UVs, independently of the wall.
  const radius=Math.min(.045,w*.22,h*.22);
  const chrome=new THREE.MeshStandardMaterial({color:0xd9dfe1,metalness:.9,roughness:.18,envMapIntensity:1.25,side:THREE.DoubleSide});
  const dark=new THREE.MeshStandardMaterial({color:0x303639,roughness:.55,side:THREE.DoubleSide});
