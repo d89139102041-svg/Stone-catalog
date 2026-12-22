@@ -497,7 +497,7 @@ function syncVessel(p){const m=vesselModel(p),on=vessel(p),panel=$(p+'VPanel');i
 
 function setup(){
   buttons('cats',cats,cat,k=>{remember(); cat=k; form='rect'; setup();});
-  buttons('forms',forms[cat],form,k=>{remember(); form=k; setup();}); $('forms').classList.toggle('kitchenShapes',cat==='k');
+  buttons('forms',forms[cat],form,k=>{remember(); if(cat==='w'){const current=saved[cat+form],target={...(saved[cat+k]||{})};for(const id of ['w','d','thickness','windowReveals'])if(Object.prototype.hasOwnProperty.call(current,id))target[id]=current[id];if(k==='ears'){const depth=Number(target.d);if(depth>0&&Number(target.f??80)>depth)target.f=String(depth);}saved[cat+k]=target;} form=k; setup();}); $('forms').classList.toggle('kitchenShapes',cat==='k');
 
   const f=[['w',form==='ears'?'Ширина проёма':'Длина',cat==='k'?3000:cat==='b'?1200:1500],['d','Глубина',cat==='k'?600:cat==='b'?500:300]];
   if(form==='L'||form==='U') f.push(['h',(cat==='k'||cat==='b')&&form==='L'?'Длина крыла':'Левое крыло',2000],['a','Глубина крыла',600]);
@@ -2123,7 +2123,7 @@ function orbitWindowProjection(depth){return Math.min(.065,Math.max(.008,depth*.
 function orbitAddWindow(group,cfg,topZ,stoneMat){
  const W=cfg.w/1000,H=1.4,count=cfg.w>1800?3:2;
  const frame=Math.min(.075,W/(count*5),H/5),depth=Math.min(.07,cfg.d/3000),y=depth/2,z=topZ;
- const white=new THREE.MeshStandardMaterial({color:0xf6f4ef,roughness:.36}),rubber=new THREE.MeshStandardMaterial({color:0x454d50,roughness:.8}),glass=new THREE.MeshPhysicalMaterial({color:0xdcecf4,roughness:.08,metalness:.02,clearcoat:.8,transparent:true,opacity:.12,depthWrite:false,envMapIntensity:.65}),handle=new THREE.MeshStandardMaterial({color:0xc5c8c6,roughness:.32,metalness:.25});
+ const white=new THREE.MeshStandardMaterial({color:0x303334,roughness:.53}),rubber=new THREE.MeshStandardMaterial({color:0x454d50,roughness:.8}),glass=new THREE.MeshPhysicalMaterial({color:0xdcecf4,roughness:.08,metalness:.02,clearcoat:.8,transparent:true,opacity:.12,depthWrite:false,envMapIntensity:.65}),handle=new THREE.MeshStandardMaterial({color:0xc5c8c6,roughness:.32,metalness:.25});
  const box=(dims,pos,mat)=>orbitAddBox(group,THREE,dims,pos,mat,false);
  const edge=new THREE.MeshStandardMaterial({color:0xd8d8d2,roughness:.56});
  for(const x of [frame/2,W-frame/2])box([frame,depth,H],[x,y,z+H/2],white);
@@ -2322,8 +2322,8 @@ function studioBathFittings(group,cfg,z){
  }
 }
 
-function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0, sillThick=0){
-  const signature=[category,width,depth,windowWidth,sillZ,windowX,sillThick].join(':');
+function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0, sillThick=0, ears=null){
+  const signature=[category,width,depth,windowWidth,sillZ,windowX,sillThick,JSON.stringify(ears)].join(':');
   if(s.room?.userData.signature===signature)return;
   if(s.room){
     s.room.traverse(obj=>{if(obj.isReflector||typeof obj.getRenderTarget==='function')obj.getRenderTarget?.()?.dispose();});
@@ -2477,7 +2477,9 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     for(const [a,b] of [leftSide,rightSide]){
       const x=(a+b)/2,w=b-a,sillBottom=Math.max(bottom,lower-.032);
       masonry(w,sillBottom-bottom,x,(sillBottom+bottom)/2);
-      rb(w+.10,outer-face+.13,.032,x,(outer+face)/2-.035,lower-.016,sideStone,false);
+      const sillD=depth, t=sillThick||.032, rear=back+depth;
+      rb(w,sillD,t,x,rear-sillD/2,lower-t/2,sideStone,false);
+      if(ears){const f=Math.min(sillD,ears.f);if(ears.l>0)rb(ears.l,f,t,a-ears.l/2,back+f/2,lower-t/2,sideStone,false);if(ears.r>0)rb(ears.r,f,t,b+ears.r/2,back+f/2,lower-t/2,sideStone,false);}
       // Same 12 mm stone reveals as the central opening. Stop at the frame,
       // leaving glazing and frame unobstructed.
       const revealT=.012,revealBack=fy-.045,revealDepth=revealBack-face;
@@ -2750,8 +2752,8 @@ function orbitBuildModel(points,cfg){
   orbitDisposeGroup(s.group);s.scene.remove(s.group);const group=new THREE.Group();s.scene.add(group);s.group=group;
   const bath=cfg.category==='b',bodyH=bath?.50:.72,plinth=bath?.32:.10,topZ=plinth+bodyH,thick=Math.max(.001,Math.min(.3,cfg.thickness/1000));
   const minX=Math.min(...points.map(v=>v[0])),maxX=Math.max(...points.map(v=>v[0])),minY=Math.min(...points.map(v=>v[1])),maxY=Math.max(...points.map(v=>v[1]));
-  const centerX=(minX+maxX)/2000,centerY=(minY+maxY)/2000;
-  const windowActive=cfg.category==='w',windowH=windowActive?1.412:0;const maxDim=Math.max((maxX-minX)/1000,(maxY-minY)/1000,windowH,1.5);s.span=maxDim;s.targetZ=windowActive?topZ+thick+windowH*.20:.98;const cameraKey=cfg.category;if(s.cameraKey!==cameraKey||s.cameraForm!==cfg.form){s.fitted=false;s.cameraKey=cameraKey;s.cameraForm=cfg.form;}
+  const centerX=cfg.category==='w'?cfg.w/2000:(minX+maxX)/2000,centerY=(minY+maxY)/2000;
+  const windowActive=cfg.category==='w',windowH=windowActive?1.412:0;const maxDim=Math.max((maxX-minX)/1000,(maxY-minY)/1000,windowH,1.5);s.span=maxDim;s.targetZ=windowActive?topZ+thick+windowH*.20:.98;const cameraKey=cfg.category;if(s.cameraKey!==cameraKey||(!windowActive&&s.cameraForm!==cfg.form)){s.fitted=false;s.cameraKey=cameraKey;s.cameraForm=cfg.form;}
   const caseMat=new THREE.MeshStandardMaterial({color:0xd8d4cb,roughness:.88}),backMat=new THREE.MeshStandardMaterial({color:0xb9b5ac,roughness:1}),shelfMat=new THREE.MeshStandardMaterial({color:0xc9c4b9,roughness:.9}),frontMat=new THREE.MeshStandardMaterial({color:0xc0b5a4,roughness:.8}),kickMat=new THREE.MeshStandardMaterial({color:0x343936,roughness:.85}),handleMat=new THREE.MeshStandardMaterial({color:0x555b58,metalness:.72,roughness:.28}),steelMat=new THREE.MeshStandardMaterial({color:0xb8c0c1,metalness:.72,roughness:.28}),basinMat=new THREE.MeshStandardMaterial({color:0x59605f,metalness:.35,roughness:.32}),basinInnerMat=new THREE.MeshStandardMaterial({color:0x242a2a,metalness:.2,roughness:.22}),hobMat=new THREE.MeshPhysicalMaterial({color:0x101010,metalness:0,roughness:1,clearcoat:0,specularIntensity:0,envMapIntensity:0}),burnerMat=new THREE.MeshPhysicalMaterial({color:0x505050,metalness:0,roughness:1,clearcoat:0,specularIntensity:0,envMapIntensity:0});
   const stoneMat=new THREE.MeshPhysicalMaterial({color:0xd1c9bb,roughness:.46,metalness:0,clearcoat:.15,clearcoatRoughness:.48,envMapIntensity:.75,side:THREE.DoubleSide});stoneMat.userData.stonePhysicalUV=true;
   if(windowActive){stoneMat.roughness=.46;stoneMat.clearcoat=.10;stoneMat.clearcoatRoughness=.40;}
@@ -2799,7 +2801,7 @@ function orbitBuildModel(points,cfg){
   orbitAddAccessories(group,cfg,topZ+thick,mats,stoneMat);if(cfg.category==='w')orbitAddWindow(group,cfg,topZ+thick,stoneMat);
   // Sketch coordinates: X increases right, Y increases toward the front. Map to a Z-up scene.
   group.scale.set(1,-1,1);group.position.set(-centerX,centerY,0);
-  orbitInterior(s,cfg.category,(maxX-minX)/1000,(maxY-minY)/1000,windowActive?cfg.w/1000:0,(windowActive||bath)?topZ+thick:0,windowActive?cfg.w/2000-centerX:0,windowActive?thick:0);
+  orbitInterior(s,cfg.category,(maxX-minX)/1000,(maxY-minY)/1000,windowActive?cfg.w/1000:0,(windowActive||bath)?topZ+thick:0,windowActive?cfg.w/2000-centerX:0,windowActive?thick:0,windowActive&&cfg.form==='ears'?{l:Number($('l').value)/1000,r:Number($('r').value)/1000,f:Number($('f').value)/1000}:null);
   orbitWindowShowroomEnvironment(s,windowActive||bath);
   if(bath||windowActive){
     s.room.traverse(o=>{if(o.material?.isMeshStandardMaterial)o.material.envMapIntensity=.32});
