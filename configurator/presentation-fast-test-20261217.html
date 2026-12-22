@@ -2035,8 +2035,8 @@ function orbitBathBasin(group,item,topZ,materials,stoneMat,ringMesh,mat,mountThi
  }
  const type=spec[3],depth=spec[2],maxInset=Math.min(W,H)*(type==='oval'?.39:.095),rings=[base];
  for(let i=1;i<=40;i++){const t=i/40,inset=opening+(maxInset-opening)*t,z=mount-depth*(type==='oval'?Math.sin(t*Math.PI/2):Math.pow(t,.55));rings.push(round(inset,z));}
- basinSkin(group,mat,rings,type==='oval');
- if(type!=='oval')mesh([rings[rings.length-1],collapsed(base,cx,cy,mount-depth)]);
+ basinSkin(group,mat,rings,false);
+ mesh([rings[rings.length-1],collapsed(base,cx,cy,mount-depth)]);
  valve(cx,cy,mount-depth+.4,32.5);
 }
 
