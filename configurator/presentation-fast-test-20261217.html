@@ -2563,9 +2563,35 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     wallBox(W,H,0,H/2);
     const bathLeftWall=new THREE.Group();room.add(bathLeftWall);s.leftReturn=bathLeftWall;
     roomBox(bathLeftWall,.105,D,H,-W/2-.0525,midY,H/2,plaster);
-    const tile=finish(0xcfc5b8,.78);tile.map=studioMap('white_plaster_02',W/2,H/2);
-    tile.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','vec3 plasterBase = diffuseColor.rgb;\n#include <map_fragment>\ndiffuseColor.rgb = mix(plasterBase * .69, diffuseColor.rgb, .24);')};
+    // Large-format limestone porcelain: photographic base, subtle joints and surface relief.
+    function porcelain(w,h,base,repeatX,repeatY){
+      const m=finish(base,.69),map=studioMap('white_plaster_02',w/1.2,h/1.2);
+      m.map=map;m.bumpMap=map;m.bumpScale=.0015;
+      m.onBeforeCompile=shader=>{
+        shader.uniforms.tileRepeat={value:new THREE.Vector2(repeatX,repeatY)};
+        shader.fragmentShader='uniform vec2 tileRepeat;\n'+shader.fragmentShader;
+        shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+          #ifdef USE_MAP
+          vec2 tileUV=vUv / vec2(${(w/1.2).toFixed(6)},${(h/1.2).toFixed(6)}) * tileRepeat;
+          vec2 edge=min(fract(tileUV),1.0-fract(tileUV));
+          float joint=1.0-smoothstep(0.001,0.004,min(edge.x,edge.y));
+          float variation=fract(sin(dot(floor(tileUV),vec2(127.1,311.7)))*43758.5453);
+          diffuseColor.rgb*=mix(.92,1.04,variation);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.35,.31),joint*.65);
+          #endif
+        `);
+      };
+      m.customProgramCacheKey=()=> 'bath-porcelain-'+w+'-'+h;
+      return m;
+    }
+    const tile=porcelain(W,H,0xd1c4b3,W/.6,H/1.2);
     plane(backdrop,W,H,tile,0,back-.003,H/2,true);
+    const sideTile=porcelain(D,H,0xd1c4b3,D/.6,H/1.2);
+    for(const [parent,x,angle] of [[bathLeftWall,-W/2+.003,Math.PI/2],[side,W/2-.003,-Math.PI/2]]){
+      const mesh=new THREE.Mesh(new THREE.PlaneGeometry(D,H),sideTile);
+      mesh.rotation.set(Math.PI/2,0,angle,'ZYX');mesh.position.set(x,midY,H/2);mesh.receiveShadow=true;parent.add(mesh);
+    }
+    floor.map.dispose();floor.map=studioMap('white_plaster_02',W/1.2,D/1.2);floor.color.set(0xb8aa98);floor.bumpMap=floor.map;floor.bumpScale=.002;floor.roughness=.73;
     // Exact 1000 mm outside diameter, thin black profile, planar live reflection.
     const mirrorZ=Math.max(1.55,sillZ+.69),mirrorY=back-.040;
     const rim=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.022,96),black);
@@ -2763,7 +2789,7 @@ function orbitBuildModel(points,cfg){
   const topGeo=new THREE.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:false,steps:1,curveSegments:1});topGeo.computeVertexNormals();orbitStoneUV(topGeo,[0,0,topZ]);const top=new THREE.Mesh(topGeo,stoneMat);top.position.z=topZ;top.castShadow=true;top.receiveShadow=!windowActive;group.add(top);
   if(bath){
     if(!s.bathOakTexture)s.bathOakTexture=studioMap('kitchen_wood',.72,1);
-    frontMat.map=s.bathOakTexture;frontMat.color.set(0xb79c7c);frontMat.roughness=.58;caseMat.color.set(0x76533a);
+    frontMat.map=s.bathOakTexture;frontMat.color.set(0xb79c7c);frontMat.roughness=.46;caseMat.color.set(0x76533a);
   }
   const golaMat=new THREE.MeshStandardMaterial({color:0x202124,metalness:.65,roughness:.38});
   const kitchen=cfg.category==='k'?eggerKitchenMaterials(s,frontMat,caseMat,backMat,shelfMat):{front:frontMat,body:caseMat,back:backMat,shelf:shelfMat};
@@ -2804,7 +2830,7 @@ function orbitBuildModel(points,cfg){
   orbitInterior(s,cfg.category,(maxX-minX)/1000,(maxY-minY)/1000,windowActive?cfg.w/1000:0,(windowActive||bath)?topZ+thick:0,windowActive?cfg.w/2000-centerX:0,windowActive?thick:0,windowActive&&cfg.form==='ears'?{l:Number($('l').value)/1000,r:Number($('r').value)/1000,f:Number($('f').value)/1000}:null);
   orbitWindowShowroomEnvironment(s,windowActive||bath);
   if(bath||windowActive){
-    s.room.traverse(o=>{if(o.material?.isMeshStandardMaterial)o.material.envMapIntensity=.32});
+    s.room.traverse(o=>{if(o.material?.isMeshStandardMaterial)o.material.envMapIntensity=bath?.48:.32});
     group.traverse(o=>{if(o.material?.isMeshStandardMaterial&&o.material!==stoneMat&&!o.material.userData.stonePhysicalUV)o.material.envMapIntensity=Math.min(.42,o.material.envMapIntensity)});
     stoneMat.envMapIntensity=.44;
   }
@@ -2819,7 +2845,7 @@ function orbitBuildModel(points,cfg){
     const reveals=!!$('windowReveals')?.checked;
     for(const mesh of s.room.userData.sideReveals||[])mesh.visible=reveals;
   }
-  const span=windowActive?maxDim:Math.max(maxDim,s.roomSpan||0);s.span=span;const shadowSpan=Math.max(2.2,span*.78+1);const sc=s.key.shadow.camera;sc.left=-shadowSpan;sc.right=shadowSpan;sc.top=shadowSpan;sc.bottom=-shadowSpan;s.key.intensity=bath?.83:windowActive?.51:1.15;s.key.shadow.radius=3;s.key.position.set(-shadowSpan*.8,-shadowSpan*1.1,shadowSpan*1.8);sc.far=shadowSpan*6;sc.updateProjectionMatrix();s.camera.far=Math.max(100,span*20);s.camera.updateProjectionMatrix();
+  const span=windowActive?maxDim:Math.max(maxDim,s.roomSpan||0);s.span=span;const shadowSpan=Math.max(2.2,span*.78+1);const sc=s.key.shadow.camera;sc.left=-shadowSpan;sc.right=shadowSpan;sc.top=shadowSpan;sc.bottom=-shadowSpan;s.key.intensity=bath?1.02:windowActive?.51:1.15;s.key.shadow.radius=3;s.key.position.set(-shadowSpan*.8,-shadowSpan*1.1,shadowSpan*1.8);sc.far=shadowSpan*6;sc.updateProjectionMatrix();s.camera.far=Math.max(100,span*20);s.camera.updateProjectionMatrix();
   s.resize();if(!s.fitted){orbitResetCamera();s.fitted=true;}
   const status=$('orbitStatus');if(status){status.textContent=windowActive?'Подоконник · '+cfg.w+' × '+cfg.d+' мм':(cfg.category==='k'||bath)?(moduleCount?(bath?'Подвесные тумбы: ':'Под столешницей: ')+moduleCount+' модулей · '+Math.max(0,moduleCount-drawerCount)+' с дверцами · '+drawerCount+' с тремя ящиками.':'Для этой формы не хватает места под стандартные модули.'):'Интерактивный вид столешницы.';}
 }
