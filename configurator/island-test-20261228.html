@@ -784,7 +784,7 @@ function draw(){
   const wallBack=!!$('wallBack')?.checked,wallLeft=!!$('wallLeft')?.checked,wallRight=!!$('wallRight')?.checked;
   const wallEnabled=!!$('wall')?.checked, wall=wallEnabled&&(wallBack||wallLeft||wallRight), wallHeight=wall?n('wallHeight'):0, wallThick=wall?n('wallThick'):0;
   for(const [id,on] of [['wallMapBack',wallBack],['wallMapLeft',wallLeft],['wallMapRight',wallRight]]) if($(id)) $(id).setAttribute('stroke',on?'#52675d':'#b8bab5');
-  const bad=(wall&&(wallHeight<1||wallHeight>2000||wallThick<1||wallThick>100||wallThick>=d))||thickness<1||thickness>300||w<=0||d<=0||[...document.querySelectorAll('#dims input')].some(e=>!e.value||!Number.isFinite(+e.value)||+e.value<0)||(['L','U'].includes(form)&&(h<=d||a<=0||a>=w))||(form==='U'&&(j<=d||b<=0||a+b>=w))||(form==='ears'&&(f<=0||f>d));
+  const bad=(wall&&(wallHeight<1||wallHeight>2000||wallThick<1||wallThick>100||wallThick>=d))||thickness<1||thickness>300||w<=0||d<=0||[...document.querySelectorAll('#dims input:not([type="checkbox"])')].some(e=>!e.value||!Number.isFinite(+e.value)||+e.value<0)||(['L','U'].includes(form)&&(h<=d||a<=0||a>=w))||(form==='U'&&(j<=d||b<=0||a+b>=w))||(form==='ears'&&(f<=0||f>d));
   $('error').textContent=bad?'Проверьте размеры.':wallEnabled&&!wall?'Выберите сторону стеновой панели. Столешница показана без панели.':'';
   $('pdf').disabled=$('save').disabled=$('print').disabled=bad;
   const chosenBrand=$('chosenBrand'); chosenBrand.replaceChildren(); if(brandLogos[mat.brand]){const img=document.createElement('img'); img.src=brandLogos[mat.brand]; img.alt=mat.brand; img.dataset.brand=mat.brand; chosenBrand.append(img);} else {chosenBrand.textContent=mat.brand;} $('chosen').textContent=mat.code+(mat.name?' · '+mat.name:'');
