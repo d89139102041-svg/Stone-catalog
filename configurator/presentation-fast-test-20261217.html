@@ -228,7 +228,7 @@ function quartzList(files,src){const seen=new Map();for(const file of files){con
 const quartzFallback={"Avant": ["1111 Аваллон.jpg", "1220_R.jpg", "2060 Грей Тур.jpg", "5700-Калакатта-Амели---Тадж-Махал.jpg", "5750-Калакатта-Шери.jpg", "5751-Калакатта-Бессон.jpg", "5752-Калакатта-Креспен.jpg", "5753-Калакатта-Аверон.jpg", "5754-Калакатта-Вивье.jpg", "5800-Травертин-Супп.jpg", "5900-Патагония-Брив.jpg", "7000-Калакатта-Эно.jpg", "7030-Калакатта-Шенонсо.jpg", "7040 Калакатта Бомениль.jpg", "7060 Калакатта Мон Сен-Мишель_2025.jpg", "7070-Калакатта-Версаль.jpg", "7080 Калакатта Пьерфон.jpg", "7090 Калакатта Рона-Альпы.jpg", "7100_R.jpg", "7200-Аквитания-Бланка.jpg", "7400 Калакатта Дофине.jpg", "7470 Калакатта Берн.jpg", "7500_R.jpg", "7550-Калакатта-Канны-Голд.jpg", "7560-Калакатта-Альби.jpg", "7570-Калакатта-Таланс.jpg", "7630 Калакатта Венсен.jpg", "7670 Калакатта Кассель.jpg", "7700_R.jpg", "7810-Калакатта-Модан.jpg", "7888-Калакатта-Динан.jpg", "7970 Калакатта Труа.jpg", "7980-Ницца-Бланк.jpg", "7985-Ницца-Ноир.jpg", "8011 Нант.jpg", "8033-Каркассон.jpg", "8044-Эври.jpg", "8046-Эсон_new.jpg", "8059-Лаваль.jpg", "8100-Мулен.jpg", "8580-Тарн.jpg", "8800-Кассис.jpg", "8810_1.jpg", "8811-Резе.jpg", "8951-Оникс-Блю (1).jpg", "8952-Оникс-Грей.jpg", "9005_R.jpg", "9006-Лимузен.jpg", "9010-Корсика.jpg", "9023_R.jpg", "9050-Грис-Фонсе.jpg", "9133-Авиньон-Грис.jpg", "9172-Блаве.jpg", "9173-Вилен.jpg", "9212-Сен-Тропе.jpg", "9603-Сен-Мало.jpg", "AVANT Shablon wall 5755UV Калакатта Виола.jpg", "AVANT Shablon wall 7830 Калакатта Шарите.jpg", "AVANT Shablon wall 7840 Калакатта Лаура.jpg", "AVANT Shablon wall 8585 Эльзас.jpg", "Avant 9060 Patagonia Martinica Shablon wall.jpg"], "Ceasarstone": ["1141-Чистый-Белый.jpg", "3100-Ультра-Черный.jpg", "4011-Бетонный-Ливень.jpg", "4023-Бетонный-континент.jpg", "4033-Прочный-Бетон-(1).jpg", "4044-Воздушный-Бетон-(1).jpg", "4130-Ракушечник.jpg", "4230-Шитаке.jpg", "5003-Серый-Камень.jpg", "5043.jpg", "5100-Черная-Ваниль.jpg", "5110-Альпийский-Туман.jpg", "5133-Серая-Симфония.jpg", "5141-Морозная-Каррина.jpg", "5143-Белая-Аттика.jpg", "5212-Тот-Рояль.jpg", "5810-Черный-Храм.jpg", "6003-Прибрежный-Серый.jpg", "6046-Туманная-Пустошь.jpg", "6131-Белый-Дрифт.jpg", "6338-Лесные-Массивы.jpg", "6600.jpg"], "Noblle": ["NOBLLE Shablon wall Q799 Теплая Калакатта_sv.jpg", "Q104-White-Quartz.jpg", "Q117-Белый-нефрит.jpg", "Q122-White-Salt.jpg", "Q131-Черный-песок.jpg", "Q703-Калакатта-Борджини.jpg", "Q707-Черная-Сахара.jpg", "Q715 Carrara.jpg", "Q716-Солнечная-Каррара.jpg", "Q717-Белая-Джойя.jpg", "Q718-Лунная-Каррара.jpg", "Q719-Черная-Каррара.jpg", "Q735-Белый-Венато.jpg", "Q740-Калакатта-Венато.jpg", "Q744-Калакатта-Белая.jpg", "Q757-Калакатта-Золото.jpg", "Q765-Марквина-Черная.jpg", "Q785-Калакатта-Золотая.jpg", "Q790 Venato Royal.jpg", "Q795-Темная-волшебная-калакатта.jpg", "Q796-Белая-волшебная-калакатта.jpg", "Q797-Калакатта-истинный-свет.jpg", "Q798-Элегантная-калакатта.jpg", "Q801-Марквина-Бетон.jpg", "Q810-Серое-свечение.jpg", "Q811-Белый-бетон.jpg", "Q840-Белая-Тайна.jpg", "Q850-Городской-Серый.jpg", "Q859-Бронзовый-бетон.jpg", "Q880-Серый-бетон.jpg", "Q901-Золотая-патагония.jpg", "Q902-Платиновая-Патагония-1.jpg", "Q913-Белая-луна.jpg", "Q921-Черная-Арабескато.jpg", "Q922-Белая-Арабескато.jpg", "Q923-Арабескато-Корхия.jpg", "Q930-Королевский-бежевый.jpg", "Q931-Ореховый.jpg"], "Аварус": ["AR104 Белая Тайга.jpg", "AR112 Соль-Каспия.jpg", "AR122 Алмазы-Якутии.jpg", "AR403 Скалы Карелии.jpg", "AR444 Ай-Петри.jpg", "AR500 Жемчуг приморья.jpg", "AR503 Уральские ГорыA.jpg", "AR510 Черное Море.jpg", "AR511 Лед Байкала.jpg", "AR515 Вулканы Камчатки.jpg", "AR520 Астраханские пески.jpg", "AR522 Золотое кольцо.jpg", "AR531 Донская степь.jpg", "AR538 Горы Кавказа.jpg", "AR541 Снега Сибири.jpg", "AR543 Пик Эльбруса.jpg", "AR555 Балтийский берег.jpg", "AR558 Просторы Поволжья.jpg", "AR677 Московская Ночь.jpg", "AVARUS_wal_705.jpg", "AVARUS_wal_709.jpg", "AVARUS_wal_710.jpg", "AVARUS_wal_778.jpg", "R575-Красная-Поляна.jpg", "R590-Северное-сияние.jpg", "R711-Белое-море.jpg", "R716-Жемчужина-Казани.jpg", "R723-Солнечный-Cочи.jpg", "R727-Амурские-волны.jpg", "R760-Крымские-грозы.jpg", "R777-Москва-Белокаменная (3).jpg", "R797-Янтарный-пляж (3).jpg", "RM560-Золотые-ворота.jpg"], "Vicostone": ["BQ200 ARTIC SNOW — текстура.jpg", "BQ2101 PURE BLACK — текстура.jpg", "BQ2600 VALLEY WHITE — текстура.jpg", "BQ2605 DENALI (H) — текстура.jpg", "BQ2607 SERIZZO MONTEROSA — текстура.jpg", "BQ2612 POLARIS — слэб.webp", "BQ2616 POLARIS GOLD — слэб.webp", "BQ3603 GALILEA (H) — текстура.jpg", "BQ6700 COVELANI — текстура.jpg", "BQ6701 CAMARINA — текстура.jpg", "BQ6702 COSTA NOVA — текстура.jpg", "BQ6716 VITORIA REGIA — текстура.jpg", "BQ6800 GREY MONET (H) — текстура.jpg", "BQ6981 ROXANA — текстура.png", "BQ7702 MOONGLADE — текстура.jpg", "BQ8220 CARRARA — текстура.jpg", "BQ8402 DELTA — текстура.jpg", "BQ8430 BOTTICINO CLASSIC — текстура.jpg", "BQ8440 BIANCO VENATO — текстура.jpg", "BQ8560 DARK EMPERADOR — текстура.jpg", "BQ8583 AKOYA — текстура.jpg", "BQ8590 DOLCE VITA — текстура.jpg", "BQ8614 ALTISSIMO — текстура.jpg", "BQ8628 STATUARIO — текстура.jpg", "BQ8660 VENATINO — текстура.jpg", "BQ8668 ICE LAKE — текстура.jpg", "BQ8730 CEMENTO (B) — текстура.jpg", "BQ8738 GREYLAC — текстура.jpg", "BQ8740 NERO MARQUINA — текстура.jpg", "BQ8780 ARGENTO — текстура.jpg", "BQ8786 THUNDER BLUE — текстура.jpg", "BQ8788 DIAMANTE — текстура.jpg", "BQ8800 BETTOGLIO — текстура.jpg", "BQ8812 JAVA NOIR — текстура.jpg", "BQ8815 MISTERIO — текстура.jpg", "BQ8820 MISTERIO GOLD — текстура.jpg", "BQ8860 CONCRETO (H) — текстура.jpg", "BQ8863 TARTUFO (H) — текстура.jpg", "BQ8864 NAXOS (H) — текстура.jpg", "BQ8870 OLYMPUS WHITE (H) — текстура.jpg", "BQ8881 GAN EDEN — текстура.jpg", "BQ8887 AMADEUS — текстура.jpg", "BQ8891 MADREPEROLA (H) — текстура.jpg", "BQ8918 VIVALIORO — текстура.jpg", "BQ8920 FORZA — текстура.jpg", "BQ8926 CALACATTA CALDIA (H) — текстура.jpg", "BQ9310 SILVER SEA — текстура.jpg", "BQ9453 TAJ MAHAL — текстура.jpg", "BQ9470 AZUL ARAN — текстура.jpg", "BQ9661 MELINDA — текстура.png", "BQ9662 MARILLIE — текстура.png", "BQ9700 SAHARA NOIR — текстура.jpg", "BS124 SATINET — текстура.jpg"]};let materials=[...decorateGrandex(initialFiles),...sources.filter(x=>x.type==='quartz').flatMap(x=>quartzList(quartzFallback[x.path.split('/').pop()]||[],x))];let materialType='acrylic',brandFilter='GRANDEX',seriesFilter='';
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
-<script src="assets/showroom-studio/scene-presentation-realism-test-20261228.js?v=3"></script>
+<script src="assets/showroom-studio/scene-presentation-realism-test-20261228.js?v=4"></script>
 <script>
 const $=id=>document.getElementById(id);
 let cat='k',form='rect',view='3d',mat=materials.find(m=>m.code==='M-701 A')||materials[0];
@@ -1789,7 +1789,7 @@ function orbitCreateScene(){
   return state;
 }
 function orbitResetCamera(){
-  const s=orbit3DState;if(!s)return;s.resize?.();const span=s.span||3;const aspect=Math.max(.2,s.camera.aspect||1);const kitchen=s.cameraKey==='k',isWindow=s.cameraKey==='w',tan=Math.tan(THREE.Math.degToRad(s.camera.fov/2)),distance=s.cameraKey==='b'?Math.max(aspect>1.8?3.11:3.36,(span*.5+.18)/(tan*aspect)*1.14):isWindow?Math.max(aspect>1.8?3.52:3.95,((aspect>=1.2?Math.max(s.windowSpan||1.4,(s.windowContextSpan||1.4)*.94):s.windowSpan||1.4)/2+.15)/(tan*aspect)*1.12):Math.max(kitchen?3:2.65,span*(kitchen?1.57:1.43)/Math.min(1,aspect));const z=kitchen?1.15:s.cameraKey==='b'?(aspect>1.8?1.17:1.13):s.cameraKey==='w'?(s.targetZ||1.43):(s.targetZ??.45),x=kitchen?.25:isWindow?(s.windowFocusX||0):0,y=kitchen?(s.roomTargetY||0):0;s.controls.maxDistance=Math.max(18,distance*2);s.controls.target.set(x,y,z);s.camera.position.set(x-distance*(kitchen?.60:s.cameraKey==='b'?.20:isWindow?.14:.30),y-distance*.90,isWindow?1.65:z+distance*(kitchen?.60:s.cameraKey==='b'?.35:.20));s.controls.update();
+  const s=orbit3DState;if(!s)return;s.resize?.();const span=s.span||3;const aspect=Math.max(.2,s.camera.aspect||1);const kitchen=s.cameraKey==='k',isWindow=s.cameraKey==='w',tan=Math.tan(THREE.Math.degToRad(s.camera.fov/2)),distance=s.cameraKey==='b'?Math.max(aspect>1.8?3.11:3.36,(span*.5+.18)/(tan*aspect)*1.14):isWindow?Math.max(aspect>1.8?3.52:3.95,((aspect>=1.2?Math.max(s.windowSpan||1.4,(s.windowContextSpan||1.4)*.94):s.windowSpan||1.4)/2+.15)/(tan*aspect)*1.12):Math.max(kitchen?3:2.65,span*(kitchen?1.57:1.43)/Math.min(1,aspect));const z=kitchen?1.15:s.cameraKey==='b'?(aspect>1.8?1.17:1.13):s.cameraKey==='w'?(s.targetZ||1.43):(s.targetZ??.45),x=kitchen?.25:isWindow?(s.windowFocusX||0):0,y=kitchen?(s.roomTargetY||0):0;s.controls.maxDistance=Math.max(18,distance*2);s.controls.target.set(x,y,z);s.camera.position.set(x-distance*(kitchen?.60:s.cameraKey==='b'?.20:isWindow?0:.30),y-distance*.90,isWindow?z:z+distance*(kitchen?.60:s.cameraKey==='b'?.35:.20));s.controls.update();
 }
 const eggerKitchenDecors={
  H1385:{url:'https://wsrv.nl/?url=cdn.egger.com%2Fimg%2Fpim%2F8854530424862%2F8854530457630%2Foriginal.png&w=900&h=1800&fit=inside&output=webp&q=88',sourceUrl:'https://cdn.egger.com/img/pim/8854530424862/8854530457630/original.png',color:0xb79a75},
@@ -2120,27 +2120,43 @@ function matSelectionType(){return mat.type;}
  for(const [a,b] of cfg.wallRuns){const vertical=a[0]===b[0],t=cfg.wallThick/1000,h=cfg.wallHeight/1000,len=Math.hypot(b[0]-a[0],b[1]-a[1])/1000;if(!len||!h||!t)continue;orbitAddBox(group,THREE,vertical?[t,len,h]:[len,t,h],[(a[0]+b[0])/2000+(vertical?(a[0]===0?t/2:-t/2):0),(a[1]+b[1])/2000+(vertical?0:t/2),topZ+h/2],stoneMat);}
 }
 function orbitWindowProjection(depth){return Math.min(.065,Math.max(.008,depth*.19));}
-function orbitAddWindow(group,cfg,topZ,stoneMat){
+function orbitAddWindow(group,cfg,topZ,stoneMat,showReveals=!!$('windowReveals')?.checked,cacheReveals=false){
  const W=cfg.w/1000,H=1.4,count=cfg.w>1800?3:2;
- const frame=Math.min(.075,W/(count*5),H/5),depth=Math.min(.07,cfg.d/3000),y=depth/2,z=topZ;
- const white=new THREE.MeshStandardMaterial({color:0x303334,roughness:.53}),rubber=new THREE.MeshStandardMaterial({color:0x454d50,roughness:.8}),glass=new THREE.MeshPhysicalMaterial({color:0xdcecf4,roughness:.08,metalness:.02,clearcoat:.8,transparent:true,opacity:.12,depthWrite:false,envMapIntensity:.65}),handle=new THREE.MeshStandardMaterial({color:0xc5c8c6,roughness:.32,metalness:.25});
+ const frame=Math.min(.052,W/(count*5),H/5),depth=Math.min(.07,cfg.d/3000),y=depth/2,z=topZ;
+ const profile=new THREE.MeshStandardMaterial({color:0x303334,roughness:.53}),rubber=new THREE.MeshStandardMaterial({color:0x454d50,roughness:.8}),glass=new THREE.MeshPhysicalMaterial({color:0xdcecf4,roughness:.12,metalness:0,clearcoat:0,transparent:true,opacity:.065,depthWrite:false,envMapIntensity:.18}),handle=new THREE.MeshStandardMaterial({color:0xc5c8c6,roughness:.48,metalness:.25});
  const box=(dims,pos,mat)=>orbitAddBox(group,THREE,dims,pos,mat,false);
- const edge=new THREE.MeshStandardMaterial({color:0xd8d8d2,roughness:.56});
- for(const x of [frame/2,W-frame/2])box([frame,depth,H],[x,y,z+H/2],white);
- for(const h of [frame/2,H-frame/2])box([W-2*frame,depth,frame],[W/2,y,z+h],white);
- const pitch=(W-frame)/count;
- for(let i=1;i<count;i++)box([frame,depth,H-2*frame],[frame/2+i*pitch,y,z+H/2],white);
- for(let i=0;i<count;i++){const x=frame/2+(i+.5)*pitch,sw=pitch-frame,sh=H-2*frame,b=Math.min(.026,sw/5,sh/5);if(sw<=0||sh<=0)continue;
- box([sw-2*b,.006,sh-2*b],[x,y+.006,z+H/2],glass);for(const sign of [-1,1]){box([.005,.018,sh],[x+sign*(sw/2-b),y+.014,z+H/2],rubber);box([sw-2*b,.018,.005],[x,y+.014,z+H/2+sign*(sh/2-b)],rubber);}
- for(const sign of [-1,1]){box([b,.035,sh],[x+sign*(sw-b)/2,y+.025,z+H/2],white);box([sw-2*b,.035,b],[x,y+.025,z+H/2+sign*(sh-b)/2],white);}
- if(i===0||i===count-1){const hx=x+(i===0?1:-1)*(sw/2-b/2);box([.023,.009,.078],[hx,y+.047,z+H/2],edge);box([.018,.033,.017],[hx,y+.064,z+H/2+.023],handle);box([.016,.018,.084],[hx,y+.079,z+H/2-.012],white);}
+ // A symmetric frame, including outer jambs and inner mullions.
+ for(const x of [frame/2,W-frame/2])box([frame,depth,H],[x,y,z+H/2],profile);
+ for(const zz of [frame/2,H-frame/2])box([W-2*frame,depth,frame],[W/2,y,z+zz],profile);
+ const clear=(W-(count+1)*frame)/count,pitch=clear+frame,sh=H-2*frame;
+ for(let i=1;i<count;i++)box([frame,depth,sh],[frame/2+i*pitch,y,z+H/2],profile);
+ for(let i=0;i<count;i++){
+   const left=frame+i*pitch,x=left+clear/2,b=Math.min(.018,clear/5,sh/5);
+   if(clear<=0||sh<=0)continue;
+   box([clear-2*b,.006,sh-2*b],[x,y+.004,z+H/2],glass);
+   for(const sign of [-1,1]){
+     box([.004,.018,sh],[x+sign*(clear/2-b),y+.014,z+H/2],rubber);
+     box([clear-2*b,.018,.004],[x,y+.014,z+H/2+sign*(sh/2-b)],rubber);
+     box([b,.028,sh],[x+sign*(clear-b)/2,y+.018,z+H/2],profile);
+     box([clear-2*b,.028,b],[x,y+.018,z+H/2+sign*(sh-b)/2],profile);
+   }
+   if(i===0||i===count-1){
+     const hx=x+(i===0?1:-1)*(clear/2-b/2);
+     box([.016,.009,.078],[hx,y+.036,z+H/2],profile);
+     box([.013,.019,.015],[hx,y+.050,z+H/2+.023],handle);
+     box([.012,.015,.078],[hx,y+.062,z+H/2-.012],handle);
+   }
  }
- if($('windowReveals')?.checked){const front=Math.max(.003,cfg.d/1000-orbitWindowProjection(cfg.d/1000)),backEdge=Math.min(front-.001,depth+.001),D=Math.max(.001,front-backEdge-.001),T=Math.min(.012,W/8),mid=backEdge+D/2;
- // All three liners lie inside the opening, not inside the wall above it.
- box([T,D,H-T],[T/2,mid,z+(H-T)/2],stoneMat);
- box([T,D,H-T],[W-T/2,mid,z+(H-T)/2],stoneMat);
- box([W-.001,D,T],[W/2,mid,z+H-T/2-.0005],stoneMat);
+ const revealMeshes=[];
+ if(showReveals||cacheReveals){
+   const front=Math.max(.003,cfg.d/1000-orbitWindowProjection(cfg.d/1000)),backEdge=Math.min(front-.001,depth+.001),D=front-backEdge-.001,T=Math.min(.012,W/8);
+   if(D>.001){
+     const mid=backEdge+D/2;
+     revealMeshes.push(box([T,D,H-T],[T/2,mid,z+(H-T)/2],stoneMat),box([T,D,H-T],[W-T/2,mid,z+(H-T)/2],stoneMat),box([W-.001,D,T],[W/2,mid,z+H-T/2-.0005],stoneMat));
+     for(const mesh of revealMeshes)if(mesh)mesh.visible=showReveals;
+   }
  }
+ return revealMeshes;
 }
 function orbitCityTexture(s){
     const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1024;
@@ -2185,25 +2201,12 @@ function orbitCityTexture(s){
 let summerForestMap;
 function orbitSummerForestMap(){
  if(summerForestMap)return summerForestMap;
- const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1024;
- const q=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
- const sky=q.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#8cb0cc');sky.addColorStop(.46,'#d2dfd4');sky.addColorStop(.52,'#758866');sky.addColorStop(1,'#39462e');q.fillStyle=sky;q.fillRect(0,0,W,H);
- let seed=91837;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
- for(let layer=0;layer<4;layer++){
-  for(let i=0;i<70-layer*11;i++){
-   const x=rand()*W,base=H*(.51+layer*.028)+rand()*18,h=65+layer*37+rand()*50,w=h*(.18+rand()*.12);
-   q.fillStyle=['#737e65','#526c48','#405a35','#344c2d'][layer];q.fillRect(x-2-layer,base-h*.95,4+layer*2,h*.96);
-   for(let j=0;j<7;j++){const y=base-h+j*h*.12,span=w*(.15+j*.13);q.beginPath();q.moveTo(x,y-h*.12);q.lineTo(x-span,y+h*.28);q.lineTo(x+span,y+h*.28);q.closePath();q.fill();}
-  }
- }
- summerForestMap=new THREE.CanvasTexture(canvas);summerForestMap.encoding=THREE.sRGBEncoding;
- const target=summerForestMap;
- const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
- const apply=loaded=>{target.image=loaded.image;target.needsUpdate=true;loaded.dispose();};
- // Meadow by Sergej Majboroda, CC0, Poly Haven: ground-level clearing with trees behind the lawn.
- loader.load('https://cdn.polyhaven.com/asset_img/primary/meadow.png?height=760&quality=95&v=0c1fe483',apply,undefined,()=>{});
-
- return target;
+ const loader=new THREE.TextureLoader();
+ summerForestMap=loader.load('assets/rooms/sill-summer-panorama-test-20261228.jpg');
+ summerForestMap.encoding=THREE.sRGBEncoding;
+ summerForestMap.wrapS=summerForestMap.wrapT=THREE.ClampToEdgeWrapping;
+ summerForestMap.anisotropy=4;
+ return summerForestMap;
 }
 // Far cylindrical panorama in world space (Z up).
 function winterLandscape(parent,x,y,z,sign,heading,opening,summer=false,extraOpenings=[]){
@@ -2472,7 +2475,6 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
       edge=b;
     }
     masonry(W/2-edge,upper-bottom,(edge+W/2)/2,(bottom+upper)/2);
-    const neutralFrame=finish(0x303334,.53);
     // Independent material instance with a borrowed copy of the current stone texture.
     // The room is cached across material selections, so update this material on every redraw.
     const sideStone=new THREE.MeshPhysicalMaterial({color:0xd1c9bb,roughness:.46,side:THREE.DoubleSide});
@@ -2480,54 +2482,41 @@ function orbitInterior(s, category, width, depth, windowWidth, sillZ, windowX=0,
     sideStone.userData.borrowedStoneMap=true;
     room.userData.sideStone=sideStone;
     room.userData.sideReveals=[];
-    const glazing=new THREE.MeshPhysicalMaterial({color:0xc3dbe3,transparent:true,opacity:.045,roughness:.2,depthWrite:false,side:THREE.DoubleSide});
-    const fy=outer-.065,frameH=upper-lower;
+    // All three windows use the same physical frame profile and reveal depth.
     for(const [a,b] of [leftSide,rightSide]){
       const x=(a+b)/2,w=b-a,sillBottom=Math.max(bottom,lower-.032);
       masonry(w,sillBottom-bottom,x,(sillBottom+bottom)/2);
       const sillD=depth, t=sillThick||.032, rear=back+depth;
       rb(w,sillD,t,x,rear-sillD/2,lower-t/2,sideStone,false);
       if(ears){const f=Math.min(sillD,ears.f);if(ears.l>0)rb(ears.l,f,t,a-ears.l/2,back+f/2,lower-t/2,sideStone,false);if(ears.r>0)rb(ears.r,f,t,b+ears.r/2,back+f/2,lower-t/2,sideStone,false);}
-      // Same 12 mm stone reveals as the central opening. Stop at the frame,
-      // leaving glazing and frame unobstructed.
-      const revealT=.012,revealBack=fy-.045,revealDepth=revealBack-face;
-      if(revealDepth>.002){
-        const revealY=(face+revealBack)/2;
-        const revealMeshes=[
-          rb(revealT,revealDepth,frameH-revealT,a+revealT/2,revealY,lower+(frameH-revealT)/2,sideStone,false),
-          rb(revealT,revealDepth,frameH-revealT,b-revealT/2,revealY,lower+(frameH-revealT)/2,sideStone,false),
-          rb(w-2*revealT,revealDepth,revealT,x,revealY,upper-revealT/2,sideStone,false)
-        ];
-        for(const mesh of revealMeshes)if(mesh){mesh.visible=false;room.userData.sideReveals.push(mesh);}
-      }
-      for(const xp of [a+.025,x,b-.025])rb(.045,.085,frameH,xp,fy,(lower+upper)/2,neutralFrame,false);
-      for(const zp of [lower+.025,upper-.025])rb(w,.085,.045,x,fy,zp,neutralFrame,false);
-      plane(backdrop,w-.082,frameH-.082,glazing,x,fy+.025,(lower+upper)/2,true);
-      rb(.014,.038,.095,x+.05,fy-.055,lower+.68,neutralFrame,false);
+      const sash=new THREE.Group();
+      sash.position.set(a,back+depth,0);sash.scale.y=-1;backdrop.add(sash);
+      room.userData.sideReveals.push(...orbitAddWindow(sash,{w:w*1000,d:sillD*1000},lower,sideStone,false,true));
     }
-    // One world-space panorama spans all three openings, without repeated scenery.
-    rb(windowWidth,.010,.004,windowX,outer-.016,upper+.002,joint,false);
+    // An ordinary rectilinear panorama, cropped with its native aspect ratio.
+    // Every window samples the same continuous image across the entire facade.
     const summerView=orbitSummerForestMap();
-    summerView.wrapS=summerView.wrapT=THREE.ClampToEdgeWrapping;
     const viewMat=new THREE.MeshBasicMaterial({map:summerView,side:THREE.DoubleSide,toneMapped:false});
     viewMat.userData.borrowedStoneMap=true;
     const sceneWidth=rightSide[1]-leftSide[0],sceneHeight=upper-lower;
     const localEye=new THREE.Vector3();
     for(const [a,b] of openings){
-      const g=new THREE.PlaneGeometry(b-a+.002,sceneHeight+.002);
+      const g=new THREE.PlaneGeometry(b-a,sceneHeight);
       const uv=g.attributes.uv;
-      for(let n=0;n<uv.count;n++)uv.setX(n,(a-.001+uv.getX(n)*(b-a+.002)-leftSide[0])/sceneWidth);
+      for(let n=0;n<uv.count;n++)uv.setX(n,(a+uv.getX(n)*(b-a)-leftSide[0])/sceneWidth);
+      uv.needsUpdate=true;
       const pane=new THREE.Mesh(g,viewMat);
       pane.position.set((a+b)/2,outer-.001,(upper+lower)/2);
       pane.rotation.x=Math.PI/2;
       pane.onBeforeRender=(_r,_s,eye)=>{
         backdrop.worldToLocal(localEye.setFromMatrixPosition(eye.matrixWorld));
-        const img=summerView.image,aspect=img.width/img.height||2;
+        const img=summerView.image,aspect=img?.width&&img?.height?img.width/img.height:2;
         const ratio=sceneWidth/(sceneHeight*aspect);
-        const u=.88*Math.min(1,ratio),v=.88*Math.min(1,1/ratio);
+        const u=.94*Math.min(1,ratio),v=.94*Math.min(1,1/ratio);
         const dist=Math.max(.2,outer-localEye.y);
         summerView.repeat.set(u,v);
-        summerView.offset.set((1-u)*(.5+.27*Math.atan((windowX-localEye.x)/dist)),(1-v)*(.5+.24*Math.atan(((upper+lower)/2-localEye.z)/dist)));
+        // Keep the natural horizon visible and prevent the crop leaving the photo.
+        summerView.offset.set((1-u)*(.5+.25*Math.atan((windowX-localEye.x)/dist)),(1-v)*(.5+.20*Math.atan(((upper+lower)/2-localEye.z)/dist)));
         summerView.updateMatrix();
       };
       backdrop.add(pane);
