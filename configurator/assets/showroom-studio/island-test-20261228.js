@@ -567,6 +567,17 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     return roof;
   }
 
+  const golaH=.035;
+  function gola(parent,x,y,angle,length,z) {
+    if(length<=0)return;
+    const g=new T.Group();
+    g.position.set(x,y,z);g.rotation.z=angle;parent.add(g);
+    // Local +Y points out of the cabinet. Recessed back and folded upper lip.
+    box(g,blackTrim,0,-.018,-golaH/2,length,.003,golaH);
+    box(g,blackTrim,0,-.009,-.001,length,.018,.002);
+    box(g,blackTrim,0,-.001,-.003,length,.002,.004);
+  }
+
   function cabinetry(room, cfg, top, topBase) {
     const w = cfg.w/1000;
     const d = cfg.d/1000;
@@ -608,6 +619,17 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       const contact = plane(room, occlusion, x, y, .001, horizontal ? length+.22 : .58, horizontal ? .58 : length+.22);
       contact.renderOrder = 1;
     }
+    const faceLine=r=>front(r)+(r.side==='right'?-.065:.065);
+    const leftRun=baseRuns.find(r=>r.side==='left'),rightLeg=baseRuns.find(r=>r.side==='right');
+    for(const r of baseRuns){
+      if(r.main){
+        const lo=leftRun?faceLine(leftRun)-.018:0,hi=rightLeg?faceLine(rightLeg)+.018:w;
+        gola(room,(lo+hi)/2,faceLine(r),0,hi-lo,topBase);
+      }else{
+        const lo=faceLine(mainRun)-.0195,hi=(r.start+r.length)/1000;
+        gola(room,faceLine(r),(lo+hi)/2,r.side==='left'?-Math.PI/2:Math.PI/2,hi-lo,topBase);
+      }
+    }
     for (const m of modules) {
       const { run } = m;
       const a = m.width/1000, b = run.depth, along = (m.start + m.width/2)/1000;
@@ -627,21 +649,19 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       const ovenHere = m === showOven || (cooker && !m.corner && m.width >= 590 && b > .45 &&
         cooker.zone === (main ? 'main' : run.side) && hobAlong >= m.start && hobAlong < m.start+m.width);
       const faceY = b/2-.011;
-      const faceZ = .095+cabinetHeight/2;
+      const faceZ = .095+(cabinetHeight-golaH)/2;
       if (ovenHere) {
         const ovenW = Math.min(.60, faceW);
-        const ovenHeight = Math.min(.595, cabinetHeight-.028);
-        const shelf = topBase-.018-ovenHeight;
+        const ovenHeight = Math.min(.595, cabinetHeight-golaH-.01);
+        const shelf = topBase-golaH-.002-ovenHeight;
         fixture(guide, 'Oven', faceX, faceY+.002, shelf+ovenHeight/2, 0, [ovenW/.60, 1, ovenHeight/.595]);
         const panelHeight = shelf-.095;
         box(guide, lower, faceX, faceY, .095+panelHeight/2, faceW-.003, .025, panelHeight-.003);
-        box(guide, lower, faceX, faceY, topBase-.008, faceW-.003, .025, .014);
         for (const side of [-1, 1]) {
-          box(guide, lower, faceX+side*(faceW+ovenW)/4, faceY, faceZ, (faceW-ovenW)/2-.002, .025, cabinetHeight-.003);
+          box(guide, lower, faceX+side*(faceW+ovenW)/4, faceY, faceZ, (faceW-ovenW)/2-.002, .025, cabinetHeight-golaH-.003);
         }
       } else {
-        const bottom = .095, rail = .028, frontTop = topBase-rail;
-        box(guide, blackTrim, faceX, faceY-.012, topBase-rail/2, faceW-.003, .022, rail);
+        const bottom = .095, frontTop = topBase-golaH;
         if (m.drawer) {
           const gap = .025, h = (frontTop-bottom-2*gap)/3;
           for(let i=0;i<3;i++){
@@ -655,14 +675,14 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         // The blind part of a U-kitchen corner module is closed with a matching lower-front insert.
         if (m.corner && blind > .02) {
           const fillerX = m.corner === 'left' ? -faceW/2 : faceW/2;
-          box(guide, lower, fillerX, faceY, faceZ, blind-.004, .025, cabinetHeight-.003);
+          box(guide, lower, fillerX, faceY, faceZ, blind-.004, .025, cabinetHeight-golaH-.003);
         }
       }
     }
 
     // Close residual module-fit gaps with full-height inserts in the lower-front colour.
     for (const run of runs(cfg)) {
-      const occupied = modules.filter(m => m.run === run).sort((a,b) => a.start-b.start);
+      const occupied = modules.filter(m => m.run.side === run.side).sort((a,b) => a.start-b.start);
       const gaps = [];
       let cursor = run.start;
       for (const m of occupied) {
@@ -677,8 +697,8 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
         filler.position.set(horizontal ? along : run.centerX, horizontal ? run.centerY : along, 0);
         filler.rotation.z = horizontal ? 0 : run.side === 'left' ? -Math.PI/2 : Math.PI/2;
         room.add(filler);
-        box(filler, lower, 0, run.depth/2-.011, .095+cabinetHeight/2,
-          (to-from)/1000-.004, .025, cabinetHeight-.003);
+        box(filler, lower, 0, run.depth/2-.011, .095+(cabinetHeight-golaH)/2,
+          (to-from)/1000-.004, .025, cabinetHeight-golaH-.003);
       }
     }
 
@@ -815,11 +835,11 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
       stoneUV(slab,[x,y+.45,(top+topBase)/2]);
       mesh(root,slab,stone,x,y+.45,(top+topBase)/2);
       box(root,blackTrim,x,y+.31,.0475,1.72,.50,.095);
-      box(root,blackTrim,x,y+.018,topBase-.017,1.796,.032,.034);
+      gola(root,x,y,Math.PI,1.8,topBase);
       for(let i=-1;i<=1;i++){
         const cx=x+i*.6;
         box(root,lower,cx,y+.31,.095+h/2,.6,.58,h);
-        box(root,lower,cx,y+.01,.097+(h-.037)/2,.597,.020,h-.037);
+        box(root,lower,cx,y+.01,.0965+(h-golaH-.003)/2,.597,.020,h-golaH-.003);
       }
     }else if (width >= 2.3 && end < 4.1) {
       const x = Math.max(1.25, width*(enclosedReturns ? .50 : .29)), y = end+(enclosedReturns ? 1.85 : 1.46);
