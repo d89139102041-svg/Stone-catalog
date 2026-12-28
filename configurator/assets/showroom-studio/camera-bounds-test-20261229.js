@@ -471,7 +471,7 @@ window.createKitchenStudio = function ({ host, status, reset, contour, stoneUV, 
     const rightPanel = cfg.wallRuns.find(([a,b]) => a[0] === cfg.w && b[0] === cfg.w);
     const H = Math.max(2.72, .90 + (cfg.wallRuns.length ? cfg.wallHeight/1000 : 0) + .12), L = -.08;
     const R = w + (enclosedReturns || (cfg.form === 'L' && cfg.rightWing) ? .08 : .88), F = end + 2.8;
-    room.userData.cameraBounds={min:[L+.18,-F+.12,.18],max:[R-.18,-.12,H-.15]};
+    room.userData.cameraBounds={min:[L+.18,-F+.12,.18],max:[R-.18,-Math.min(F-.3,d+.18),H-.15]};
     const width = R - L, length = F + .16, center = (R + L) / 2, roomMidY = (F-.16)/2;
     // Solid rear wall; the window is on the left side of the kitchen.
     const lo = Math.min(1.20, Math.max(.99, d + .3)), hi = 2.38;
